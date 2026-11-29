@@ -1,0 +1,50 @@
+{
+  "status": "hold_rgb_strip_mismatch",
+  "name": "DSCF1424.RAF",
+  "plan_sha256": "55c605358d7ff967e869949bf29e3c50a1237221580d910499294ca140b0f386",
+  "exports": [
+    {
+      "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-a/DSCF1424.tif",
+      "sha256": "a5953d16286e5992e9ab897507f8ec7bab591aba5d64072045f586a97b7ed7a7",
+      "rgb_strip_sha256": "39e645823861593062d7f38584e67b5c13801bbc7f05982d7bbfb30f66daeb37",
+      "pass": "pass-a",
+      "output_profile_sha256": "77ae3a5604ce36f306fd274e85af26939447fbb71817ac13807b3fb2cec89227"
+    },
+    {
+      "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-b/DSCF1424.tif",
+      "sha256": "1ffe1d4ee369b2ceac33103c010bdf9cdcda2bfe65d080849b1e6672fb960a1b",
+      "rgb_strip_sha256": "4e37f5f32d312a768bd965ee1b9335fad9d9717476c24f003cd002f0f6863f42",
+      "pass": "pass-b",
+      "output_profile_sha256": "77ae3a5604ce36f306fd274e85af26939447fbb71817ac13807b3fb2cec89227"
+    }
+  ],
+  "training_admission": false,
+  "protected_access": false,
+  "schema": "dr100-candidate-reference-fresh-exact-repeat-result-v1",
+  "renderer": {
+    "software": "FUJIFILM X RAW STUDIO 1.28.0",
+    "camera": "FUJIFILM X100VI",
+    "firmware": "1.32"
+  },
+  "renderer_observation_sha256": "30e018e7e0741be46f66f5414eb0d6df2c91580762d932923cc2109ee1d2c0ee",
+  "pass_a_integrity_receipt_sha256": "d4f2e8e148bb64994aec8ba9bdc5f79af48c246fbd7f0a8498d5bd6e9c009cdd",
+  "boundary_receipt_sha256": "80fce3dffaafd6d34f6f1d1a108e27e5e5ada7d6f05e3814d125b704ad4869f1",
+  "comparison_rule": "exact_native_rgb_strip_sha256",
+  "attempt": "Two separately operated standalone conversions of the same existing RAW into fresh pass folders.",
+  "integrity_checks_passed_for_both": true,
+  "output_profiles_byte_identical": true,
+  "whole_file_sha256_equal": false,
+  "native_rgb_strip_sha256_equal": false,
+  "tested_pair_count": 1,
+  "not_exported_or_compared": [
+    "DSCF1426.RAF",
+    "DSCF1428.RAF",
+    "DSCF1430.RAF",
+    "DSCF1432.RAF",
+    "DSCF1434.RAF",
+    "DSCF1436.RAF",
+    "DSCF1438.RAF",
+    "DSCF1440.RAF"
+  ],
+  "disposition": "Stopped at the first exact-mismatch pair. Both original TIFFs are preserved. Full-set reference qualification remains held independently of session and protected-set clearance."
+}
