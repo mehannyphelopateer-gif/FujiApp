@@ -33,6 +33,16 @@
     "capture_time_source": "The passing Provia color audit recorded TIFF DateTimeOriginal after checking equality with the embedded RAF preview DateTimeOriginal. The later source inventory verified that same preview digest and recorded the full RAW digest. All 583 rows match the approved scope by name, shoot, role and session. Audit and approved rows agree on the three archived artifact digests. The inventory, G manifest and G verification agree with the approved full RAW records.",
     "prior_sidecar_audit": "The G-input JSON sidecars contain decoder provenance and capture settings. This separate committed archive supplies capture timestamps."
   },
+  "approved_scene_sidecar_filename_audit": {
+    "directories_checked": 583,
+    "capture_sidecars_matching_exact_source_stems": 0,
+    "recognized_metadata_subdirectories": 0,
+    "generic_json_files_by_name": {
+      "raw-highlight-topology.json": 199,
+      "raw-sensor-features.json": 75
+    },
+    "scope": "Enumerated immediate filenames in the exact approved scene directories, checking common metadata and editor-sidecar suffixes. The two generic JSON types have sensor-feature schemas without capture time or offset fields. Their contents were outside this audit."
+  },
   "candidate_ledger_rows": [
     {
       "name": "DSCF1424.RAF",
