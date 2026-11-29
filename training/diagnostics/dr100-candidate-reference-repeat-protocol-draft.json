@@ -1,0 +1,42 @@
+{
+  "schema": "dr100-candidate-reference-repeat-protocol-draft-v1",
+  "status": "draft_not_ready_for_acquisition",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-manifest.json": "4727c23e219fa0e50823e320e9b4facabf22ee958fe3b4795bdd49b6c5aa2745",
+    "training/diagnostics/dr100-candidate-reference-verification.json": "4add13c5641e034b7ded134e5967c52a3930c576cb6d53e7655f8d75a5978e86",
+    "training/diagnostics/dr100-candidate-reference-standalone-working-scale.json": "cae06ef99244744fe6cc689e56e49fb12b9e978cb60eca79ae900bc63ea218f7",
+    "training/diagnostics/dr100-candidate-reference-boundary.json": "80fce3dffaafd6d34f6f1d1a108e27e5e5ada7d6f05e3814d125b704ad4869f1",
+    "training/diagnostics/dr100-candidate-input-verification.json": "5814a098358418481e7b2aa14b660ed5757f6cb4e524435e7f2d2d0974bfc8ab",
+    "training/target_tiff.py": "58c8742603373081391e4d2613d05ff8b29dfdd7e9264c0a09caf07668095e52",
+    "training/color_metrics.py": "c8a797a0804811740409738fa55eb51ecd3d3f7aab865a04dfe76c5db1984ca6"
+  },
+  "purpose": "Test standalone camera-reference repeatability at the existing Provia working resolution.",
+  "development_evidence": "Already measured DSCF1424 exports are diagnostic evidence. They are excluded from any fresh-pair confirmation result and from the basis for choosing limits.",
+  "scope": {
+    "source_allowlist": "training/diagnostics/dr100-candidate-reference-manifest.json",
+    "coverage": "Freeze the exact source list before collection. Report only sources with two verified fresh standalone exports. Extending a claim to the full nine requires coverage of all nine.",
+    "output": "Local Git-ignored reference namespace, with fresh isolated paths for each export.",
+    "training_admission": false,
+    "protected_access": false
+  },
+  "procedure": [
+    "Verify the frozen RAF hash for every covered source.",
+    "Use the same X100VI, firmware, X RAW Studio version and exact conversion settings for both passes. Record the actual renderer identity, the recipe from the acquisition record, and any deviation.",
+    "Convert one RAF at a time twice with fresh output paths. Preserve the untouched TIFF and output profile for each pass. Record each attempt and any incomplete output.",
+    "Check the pair's source association, TIFF/ICC metadata, geometry, orientation, rendered recipe and file hashes. Hold a pair with missing or mismatched integrity evidence.",
+    "Report native RGB-strip SHA-256 equality separately. Use the verified G seal's working dimensions as metadata, then apply the existing Provia loader to both references: sRGB linearization, EXIF rotation, and linear-light area resize.",
+    "Compute dense per-pixel CIEDE2000 in CIELAB D65. Report each scene's mean, p95, p99.9 and maximum, with maximum coordinates for outlier review. Do not pool scenes for a qualification decision."
+  ],
+  "decision_to_seal_before_collection": {
+    "intended_use": null,
+    "repeatability_rule": null,
+    "choices": {
+      "exact": "Require matching native RGB-strip SHA-256 for each verified pair. Report file metadata differences separately.",
+      "working_scale_tolerance": "Require every fresh pair to meet independent, predeclared scene-level \u0394E00 limits for typical error and rare outliers. Derive limits from the intended use's error budget, and freeze the per-scene pass logic and limits before acquiring or inspecting fresh pairs."
+    },
+    "numerical_limits": null,
+    "confirmation_source_list": null,
+    "freeze_record": null
+  },
+  "release_boundary": "A repeatability result alone does not establish reference-to-G alignment, clearance of source/session overlap, or training admission. The current hold is unchanged."
+}
