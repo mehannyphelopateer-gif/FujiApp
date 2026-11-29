@@ -1,0 +1,64 @@
+{
+  "schema": "dr100-candidate-reference-exact-repeat-plan-v1",
+  "status": "sealed_exact_protocol_camera_pending",
+  "rule": "exact_native_rgb_strip_sha256",
+  "scope": "Renderer repeatability on the existing candidate RAWs. No sensor captures, condition choice, role or admission.",
+  "coverage": [
+    "DSCF1424.RAF",
+    "DSCF1426.RAF",
+    "DSCF1428.RAF",
+    "DSCF1430.RAF",
+    "DSCF1432.RAF",
+    "DSCF1434.RAF",
+    "DSCF1436.RAF",
+    "DSCF1438.RAF",
+    "DSCF1440.RAF"
+  ],
+  "coverage_note": "This is the maximum frozen set for a full-nine claim. Stop at a failed pair. Completed individual pairs and any unmeasured sources must be reported separately.",
+  "prior_evidence": "Earlier TIFFs are immutable diagnostic evidence. A fresh pair only characterizes its own two renders and cannot erase the observed DSCF1424 exact failures or reverse the qualification hold.",
+  "tolerance_adopted": false,
+  "training_admission": false,
+  "protected_access": false,
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-manifest.json": "4727c23e219fa0e50823e320e9b4facabf22ee958fe3b4795bdd49b6c5aa2745",
+    "training/diagnostics/dr100-candidate-reference-verification.json": "4add13c5641e034b7ded134e5967c52a3930c576cb6d53e7655f8d75a5978e86",
+    "training/diagnostics/dr100-candidate-reference-repeat-protocol-draft.json": "4b573795e73f3dbf55b50c9bbe180cc09f206df3cf02dd8cf885ab71ea1e4001",
+    "training/diagnostics/dr100-candidate-reference-offline-readiness.json": "18e7f540e7d0b1c341b41eb082abd7a1be8ce9f0ece4798e622bb9629219fb33",
+    "training/diagnostics/dr100-candidate-reference-boundary.json": "80fce3dffaafd6d34f6f1d1a108e27e5e5ada7d6f05e3814d125b704ad4869f1",
+    "training/diagnostics/dr100-candidate-reference-standalone-pixel-comparison.json": "0bf2507f317abca6c56b53192ebbfdbd0a470b9a9ee1cdab3d68d8d9e387bfb9",
+    "training/verify_dr100_candidate_repeats.py": "96599bd827654ed064a923c1d8fb42097caaa56a0fc231785365f98ea7f228ce",
+    "training/cuban_exports.py": "b7edae81165be62dc4e8d9d562237e433cc5ad0dfa62eff1b83f298ff8c2e25c",
+    "training/tiff_wb_header.py": "332817b34fac7a92aa5d7d34dee3012a70804a188ff05a992a3d96b8c4a972da"
+  },
+  "renderer": {
+    "software": "FUJIFILM X RAW STUDIO 1.28.0",
+    "camera": "FUJIFILM X100VI",
+    "firmware": "1.32"
+  },
+  "icc_sha256": "3f6d674174f3804eb0dabdac90ae17486e898c5063a66f861c116ea033da8301",
+  "staging_receipt_sha256": "fb62245ee3565b286e19abff3f05983bd6c3be0b030834c3ff4473a03cef8d19",
+  "before_first_export": {
+    "offline_preflight": "python3 -B training/verify_dr100_candidate_repeats.py preflight",
+    "renderer_observation_path": "calibration-input/dr100-candidate-references/repeat-preflight/renderer-observation.json",
+    "renderer_observation_template": {
+      "schema": "dr100-repeat-renderer-observation-v1",
+      "plan_sha256": "SHA-256 printed by preflight",
+      "renderer": "Copy the expected renderer object only after observing the actual matching software, camera and firmware",
+      "observed_before_first_export": true
+    },
+    "operation": "Record the two independent conversions from the existing RAF before verification. Check the exact breadcrumb, one selected RAW and TIFF 16bit. Use the verified profile from the correct isolated folder.",
+    "fail_conditions": "Settings, camera/version, folder or TIFF mismatch are held. Preserve any failed or incomplete attempt, do not overwrite or continue silently."
+  },
+  "run_order": [
+    "Run ready SCENE pass-a, make one standalone export, and run verify SCENE pass-a before attempting the mate.",
+    "Run ready SCENE pass-b, make a separate standalone export, and run verify SCENE pair. Persist operator observations with the verifier output.",
+    "The pair verifier reports whole-file hashes and primary native RGB strip hashes for each file. Only the RGB-strip hashes determine exact repeatability once both sets of integrity checks pass.",
+    "Stop the exact full-set run at an integrity failure or any RGB mismatch. Report metadata differences separately, and preserve both files."
+  ],
+  "verifier_status_codes": {
+    "0": "preflight, ready, single verified or exact pair pass (see printed status)",
+    "1": "integrity or provenance hold",
+    "2": "pair RGB mismatch; argparse also uses 2 for invalid arguments"
+  },
+  "separate_boundary": "Candidate/approved-pool SHA-256 disjointness is already recorded. Capture-session clearance and protected-source clearance require independent evidence. Passing a new pair does not grant training admission."
+}
