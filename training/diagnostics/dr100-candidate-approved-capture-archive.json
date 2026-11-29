@@ -12,6 +12,7 @@
     "training/diagnostics/provia-v2-source-qualification.json": "3706faaeeca8945dd1ba6a1740b878f6dc1707eac9ca48ed19e7cdb9be4ef2c5",
     "training/inventory_provia_v2_sources.py": "405098d25fece122bd8bf9e799c916b201a6a97dd544a83a2ba80b761b5f43a4",
     "training/diagnostics/dr100-candidate-input-manifest.json": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+    "training/diagnostics/dr100-training-candidates-phaseB.json": "3743bccf5b822458cd02150029f1fd3443da3d0ab4bfe1bf832ea53f713c455c",
     "training/provia_color_prep.py": "8a7a9b4dfc4cce647920e6d42705c6d3aee88f066d3657ba0eccd2d1b6b84891",
     "training/diagnostics/dr100-candidate-reference-evidence-intake.json": "d64442f53cf6089d08ac4bfa958facc432a119aa7db5288cb6db9c81f8f8a764",
     "training/check_dr100_candidate_session_ledger.py": "90bdc8938d94017f8ef4e0358ee627fc7c2aa15ba788922acb2a0322c1f5dcd4"
@@ -24,10 +25,61 @@
     "candidate_wall_clock_capture_times": 9,
     "candidate_capture_date": "2026-11-16",
     "approved_rows_with_recorded_utc_offsets": 0,
-    "candidate_rows_with_recorded_utc_offsets": 0,
+    "candidate_rows_with_recorded_utc_offsets": 9,
+    "candidate_recorded_offset_counts": {
+      "+02:00": 9
+    },
+    "candidate_offset_source": "Phase B's Exif OffsetTimeOriginal is bound to the exact nine RAW hashes. The input manifest preserved the wall-clock times and omitted the offset field. The embedded offset establishes the camera's recorded setting. Independent clock accuracy remains unverified.",
     "capture_time_source": "The passing Provia color audit recorded TIFF DateTimeOriginal after checking equality with the embedded RAF preview DateTimeOriginal. The later source inventory verified that same preview digest and recorded the full RAW digest. All 583 rows match the approved scope by name, shoot, role and session. Audit and approved rows agree on the three archived artifact digests. The inventory, G manifest and G verification agree with the approved full RAW records.",
     "prior_sidecar_audit": "The G-input JSON sidecars contain decoder provenance and capture settings. This separate committed archive supplies capture timestamps."
   },
+  "candidate_ledger_rows": [
+    {
+      "name": "DSCF1424.RAF",
+      "raf_sha256": "1cc1634a1422884f035e055007ccf7e33945775fd5c91cbf8b03af85820df814",
+      "capture_time": "2026-11-16T19:12:12+02:00"
+    },
+    {
+      "name": "DSCF1426.RAF",
+      "raf_sha256": "dbd7ac1258f40e0d9070ebd0fa314a889dde9f4e41b472061f167d2fec9ffbd3",
+      "capture_time": "2026-11-16T20:08:50+02:00"
+    },
+    {
+      "name": "DSCF1428.RAF",
+      "raf_sha256": "74dabb4db0cefc18e84f0e1235608f47ae0090ff17bb0edcba16892dc836c2dd",
+      "capture_time": "2026-11-16T20:13:58+02:00"
+    },
+    {
+      "name": "DSCF1430.RAF",
+      "raf_sha256": "167dcd2bc764ca5e0c47aa23155e96e19121b9341dc222d42003180dee3e0024",
+      "capture_time": "2026-11-16T20:39:21+02:00"
+    },
+    {
+      "name": "DSCF1432.RAF",
+      "raf_sha256": "d2c24146bb9839088f0c810bb4894e8451a1246b821a410f7eda63b54016e1ed",
+      "capture_time": "2026-11-16T21:25:51+02:00"
+    },
+    {
+      "name": "DSCF1434.RAF",
+      "raf_sha256": "bdb3fbfad77c6e4b79ac69a989fc4db28278811443eea436bf21d6da6525f5f6",
+      "capture_time": "2026-11-16T23:27:58+02:00"
+    },
+    {
+      "name": "DSCF1436.RAF",
+      "raf_sha256": "1eec08367c459f203b8136b6dc050a21aebd525863c7a75e3b98ab9d50ebe355",
+      "capture_time": "2026-11-16T23:28:56+02:00"
+    },
+    {
+      "name": "DSCF1438.RAF",
+      "raf_sha256": "0a7848dd04688a3b335ff02f2969cf54221378b45663764544ef73b4da7a1836",
+      "capture_time": "2026-11-16T23:30:18+02:00"
+    },
+    {
+      "name": "DSCF1440.RAF",
+      "raf_sha256": "fae46e92f072776b2f1bff323af46579e8b5d77c51b289403aedea618d71df79",
+      "capture_time": "2026-11-16T23:31:25+02:00"
+    }
+  ],
   "wall_clock_gap": {
     "minimum_required_actual_capture_gap_seconds": 10800,
     "groups": {
@@ -49,18 +101,19 @@
     "interpretation": "Distances come from the recorded local camera clocks. Exactly three hours is overlap under the existing rule."
   },
   "offset_only_sensitivity": {
-    "assumption": "The capture clocks recorded accurate local dates and times, apart from the unknown UTC offsets. The calculation uses the current checker's maximum accepted absolute offset as a deliberately wide arithmetic bound for each side.",
-    "maximum_absolute_single_offset_seconds": 86340,
-    "maximum_relative_offset_correction_seconds": 172680,
+    "assumption": "The local capture clocks recorded accurate dates and times and the candidate offsets are correct. The checker permits an absolute offset of up to 23 hours 59 minutes for an approved row. That bound is used for sensitivity only.",
+    "candidate_recorded_offset_seconds": 7200,
+    "maximum_absolute_approved_offset_seconds": 86340,
+    "maximum_relative_offset_correction_seconds": 93540,
     "conditional_minimum_gap_seconds": {
-      "fit": 182966,
-      "development": 238253
+      "fit": 262106,
+      "development": 317393
     },
     "interpretation": "Applying a relative offset can shrink the observed gap. The conditional lower bound subtracts the largest permitted correction. A camera date setting error or time-base error beyond the offset assumption remains unbounded by these records."
   },
   "disposition": {
     "approved_pool_capture_separation": "unverified_pending_documented_capture_clock_time_base",
-    "next_approved_evidence": "Use the archived, RAW-bound wall-clock values for the approved-pool ledger once capture offsets and clock alignment are documented for all required sources.",
+    "next_approved_evidence": "Use the candidate rows here and the archived, RAW-bound wall-clock values for the approved-pool ledger. Recover approved-pool capture offsets from source-bound metadata or documented contemporaneous records. Document compatible clock accuracy across the required sources before clearing the gap.",
     "protected_scope": "unverified_pending_sanitized_custodian_attestation",
     "reference_repeatability": "held_after_first_exact_native_rgb_mismatch",
     "training_admission": false

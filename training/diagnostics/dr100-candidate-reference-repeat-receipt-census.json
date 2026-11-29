@@ -1,0 +1,68 @@
+{
+  "schema": "dr100-candidate-reference-repeat-receipt-census-v1",
+  "status": "held",
+  "scene": "DSCF1424.RAF",
+  "evidence_bindings": {
+    "training/diagnostics/dr100-candidate-reference-repeat-audit.json": "c08f896fab6a35756649ee0cb7a58eba6f5fdd5b4a45f01dff5b637362c708c7",
+    "training/diagnostics/dr100-candidate-reference-standalone-repeat.json": "403411525957f0b002a6e9a760c9b2d9baf3fcad6acc9b94c0910510a9b7e10d",
+    "training/diagnostics/dr100-candidate-reference-fresh-exact-repeat-result.json": "e6d6e17b1410687e242cac79f3d6222fde45eca3c6b7cc05359480cbb4baf80d",
+    "training/diagnostics/dr100-candidate-reference-standalone-working-scale.json": "cae06ef99244744fe6cc689e56e49fb12b9e978cb60eca79ae900bc63ea218f7",
+    "training/diagnostics/dr100-candidate-reference-standalone-spatial-diagnostics.json": "afeaa202367dd67c04dc5a3abda9a2dd1f373734afa7e58b37947549cd6c3824",
+    "training/diagnostics/dr100-candidate-reference-verification.json": "4add13c5641e034b7ded134e5967c52a3930c576cb6d53e7655f8d75a5978e86"
+  },
+  "exports": [
+    {
+      "file": "calibration-input/dr100-candidate-references/first-conversion/DSCF1424.tif",
+      "whole_file_sha256": "c0f153ccb8c824097ccf61814c8d9c8fdc2b1f9311f3f8df691ab984b77c85ef",
+      "native_rgb_strip_sha256": "f5b50cabace1426cbe531196b7d8dbf4ff72c40a7f2445245f9b62e1212cbe1c"
+    },
+    {
+      "file": "calibration-input/dr100-candidate-references/DSCF1424.tif",
+      "whole_file_sha256": "39d4f2de8f3714a20abbd9bf0fd108996781e4b355a4f87b29a24eee8bcdde61",
+      "native_rgb_strip_sha256": "e5fa5072645824d5c0a5c201960e2bd3d6a3fb62ef8563a8289d6366d11c38d4"
+    },
+    {
+      "file": "calibration-input/dr100-candidate-references/raf-staging/DSCF1424.tif",
+      "whole_file_sha256": "ba504a128985c11fb10f843e3acf34f6486df56e6c1fc20213d0869654dde197",
+      "native_rgb_strip_sha256": "58b1a1ef6e8d0b0fa83971cd960a13168d49dfbf4a367ba1262d4084c0e1f516"
+    },
+    {
+      "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-a/DSCF1424.tif",
+      "whole_file_sha256": "a5953d16286e5992e9ab897507f8ec7bab591aba5d64072045f586a97b7ed7a7",
+      "native_rgb_strip_sha256": "39e645823861593062d7f38584e67b5c13801bbc7f05982d7bbfb30f66daeb37"
+    },
+    {
+      "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-b/DSCF1424.tif",
+      "whole_file_sha256": "1ffe1d4ee369b2ceac33103c010bdf9cdcda2bfe65d080849b1e6672fb960a1b",
+      "native_rgb_strip_sha256": "4e37f5f32d312a768bd965ee1b9335fad9d9717476c24f003cd002f0f6863f42"
+    }
+  ],
+  "native_rgb_chunks_differing_in_first_vs_batch": 57,
+  "old_standalone_pair": {
+    "pixels": 39814656,
+    "native_pixels_with_any_change_fraction": 0.904043651664352,
+    "native_tail_pixels_above_1024_in_any_channel": 3035,
+    "native_tail_fraction_in_highest_contrast_bin": 0.8507413509060956,
+    "native_pixel_fraction_in_highest_contrast_bin": 0.5383188793593997,
+    "working_delta_E00": {
+      "mean": 0.07391343874847181,
+      "p95": 0.16661898851179807,
+      "p99_9": 0.3086743124090476,
+      "max": 3.1231926185927428
+    }
+  },
+  "recorded_export_count": 5,
+  "recorded_standalone_export_count": 4,
+  "distinct_native_rgb_strip_digest_count": 5,
+  "exact_matching_export_pairs": 0,
+  "interpretation": "Five dated, previously verified exports of this source have five distinct recorded native RGB strip digests. Four were standalone conversions. Earlier spatial measurements of one standalone pair show changes across the raster, with the strongest differences disproportionately in high-contrast areas. These observations narrow the issue beyond file metadata or a single export and do not identify a renderer cause.",
+  "diagnostic_path": {
+    "if_previously_approved_use_case_requires_a_new_diagnostic": "Keep the RAW, camera and saved recipe fixed. Compare two separate conversions within each of two X RAW Studio launches using isolated output paths. Record restart and connection events. Check saved profile, source identity and strip integrity for each output. Persistent differences within a launch establish that a restart is unnecessary for the mismatch. Within-launch agreement and between-launch differences make launch-dependent state a candidate for follow-up.",
+    "existing_validation": "Apply the native strip comparison to the archived receipt digests. The same digest must pass with a changed file digest. Two different native strip digests must hold.",
+    "constraints": "This is a possible root-cause diagnostic. A new acceptance test still requires an independently justified downstream decision and error budget before confirmation pixels are inspected."
+  },
+  "fresh_pair_pixel_access": false,
+  "camera_exports": 0,
+  "protected_evidence_used": false,
+  "training_admission": false
+}
