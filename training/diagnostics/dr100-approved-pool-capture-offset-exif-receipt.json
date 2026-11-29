@@ -1,0 +1,63 @@
+{
+  "schema": "dr100-approved-pool-capture-offset-exif-receipt-v1",
+  "status": "recorded_offsets_complete_independent_clock_evidence_pending",
+  "bindings": {
+    "training/diagnostics/matched-gamma-training-manifest-v2.json": "ff0fad18b4fd6ca9e8ca36e728e526b95bf975b6dd07f88da844db50089e62b2",
+    "training/diagnostics/provia-color-data-audit.json": "793836706da13618ffe444c72d73a8c8d8406b4f12e7ac7360b85a8a94ce4cf1",
+    "training/diagnostics/dr100-candidate-approved-capture-archive.json": "669bd8cb4dbd9c4ccad46097f3fc8ecd0f882a086d0b39a8ef09afac520ada6c",
+    "training/check_dr100_candidate_session_ledger.py": "90bdc8938d94017f8ef4e0358ee627fc7c2aa15ba788922acb2a0322c1f5dcd4"
+  },
+  "scope": "The exact 583 approved FIT/development RAW paths from the pinned manifest. Nine candidate times reused from the pinned archive.",
+  "read_boundary": {
+    "logical_paths_validated": 583,
+    "validated_links_to_original_files": 555,
+    "maximum_bytes_per_raf_per_pass": 891,
+    "method": "Positional RAF header reads, JPEG marker headers through SOS, bounded EXIF IFD tables and selected capture time fields. A second pass looked for the GPS date and time tags only. Verified file identity and link state around each read.",
+    "identity_limit": "The current wall-clock timestamps match the hash-pinned archive exactly. Current path and archived source identities are corroborated by this match. Full RAW and preview hashes were carried forward from archived records.",
+    "synthetic_parser_checks": [
+      "Little- and big-endian with and without offsets",
+      "Out-of-range pointer refused",
+      "Normal fixture reads stop before image payload"
+    ],
+    "decoded_media": false,
+    "fresh_full_raw_or_preview_hash_computed": false,
+    "protected_access": false
+  },
+  "results": {
+    "approved_rows": 583,
+    "approved_wall_clock_times_matching_archive": 583,
+    "approved_rows_with_usable_offset": 583,
+    "approved_offset_distribution": {
+      "-04:00": 7,
+      "+02:00": 576
+    },
+    "candidate_rows_with_usable_offset": 9,
+    "approved_gps_time_probe": {
+      "GPS directory absent": 583
+    },
+    "recorded_utc_minimum_gap_seconds_by_existing_role": {
+      "development": 410933,
+      "fit": 355646
+    },
+    "strict_required_gap_seconds": 10800,
+    "minimum_recorded_margin_above_gap_seconds": 344846,
+    "candidate_rows_passed_existing_ledger_row_validator": 9,
+    "approved_rows_passed_existing_ledger_row_validator": 583,
+    "issues": {}
+  },
+  "local_readout": {
+    "path": "training/coordination/.local/dr100-approved-583-exif-offset-readout.json",
+    "sha256": "9dedd828d151c2f6585820cb5b4aad18baaf14b7cbe870a54072d395bd34efd8",
+    "description": "Local per-source capture time and offset readout. The formal ledger awaits independent evidence for clock alignment."
+  },
+  "next_evidence": {
+    "clock_alignment": "Use contemporaneous capture-time evidence that bounds relative clock error across the relevant dates and any clock changes. Equivalently, independent time anchors may directly bracket the latest approved capture and the earliest candidate capture more than three hours apart. An ingestion record can bound capture above and needs a separate lower-bound anchor on the candidate side.",
+    "protected_boundary": "Separate sanitized custodian attestation for protected source and capture-session separation.",
+    "repeatability": "Existing exact-native RGB mismatch remains held. Downstream acceptance decision and independent repeatability budget remain outstanding."
+  },
+  "peer_review": "Claude Code reviewed the distinction between a capture-time anchor and an ingestion upper bound using a text summary. A contemporaneously documented shared event could constrain relative clock error if its coverage and clock continuity can be established.",
+  "time_base_independently_verified": false,
+  "approved_session_clearance": "unverified",
+  "training_admission": false,
+  "camera_exports": 0
+}
