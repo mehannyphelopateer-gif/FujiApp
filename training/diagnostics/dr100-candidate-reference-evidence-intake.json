@@ -1,0 +1,77 @@
+{
+  "schema": "dr100-candidate-reference-evidence-intake-v1",
+  "status": "held",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-next-decision.json": "b772b1e6e87c8d9b73f2d547960218f0760c4d092364cdfe8b4b33685eb6c039",
+    "training/diagnostics/dr100-candidate-reference-fresh-exact-repeat-result.json": "e6d6e17b1410687e242cac79f3d6222fde45eca3c6b7cc05359480cbb4baf80d",
+    "training/diagnostics/dr100-candidate-reference-standalone-repeat.json": "403411525957f0b002a6e9a760c9b2d9baf3fcad6acc9b94c0910510a9b7e10d",
+    "training/diagnostics/dr100-candidate-reference-exact-repeat-plan.json": "55c605358d7ff967e869949bf29e3c50a1237221580d910499294ca140b0f386",
+    "training/diagnostics/dr100-candidate-reference-standalone-working-scale.json": "cae06ef99244744fe6cc689e56e49fb12b9e978cb60eca79ae900bc63ea218f7",
+    "training/diagnostics/dr100-candidate-reference-boundary.json": "80fce3dffaafd6d34f6f1d1a108e27e5e5ada7d6f05e3814d125b704ad4869f1",
+    "training/diagnostics/dr100-candidate-input-manifest.json": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+    "training/diagnostics/dr100-candidate-reference-manifest.json": "4727c23e219fa0e50823e320e9b4facabf22ee958fe3b4795bdd49b6c5aa2745",
+    "training/diagnostics/matched-gamma-training-manifest-v2.json": "ff0fad18b4fd6ca9e8ca36e728e526b95bf975b6dd07f88da844db50089e62b2"
+  },
+  "approved_capture_metadata_audit": {
+    "scope": "Exact hash-pinned 583-source FIT/development manifest and its named G-input JSON sidecars.",
+    "manifest_hash_and_source_identity_verified_sidecars": 583,
+    "sidecars_with_capture_time_or_offset_fields": 0,
+    "approved_scene_directories_checked_for_named_metadata_files": 583,
+    "hits_for_named_metadata_files": 0,
+    "filenames_probed": [
+      "exif.json",
+      "source-exif.json",
+      "source-metadata.json",
+      "capture-metadata.json",
+      "metadata.json",
+      "<source filename>.json",
+      "<source stem>.json"
+    ],
+    "expected_local_capture_ledger_present": false,
+    "finding": "These sidecars carry decoder provenance and capture settings. They provide no capture timestamps for the three-hour boundary check. The directory check was limited to the listed filenames in the approved scene directories."
+  },
+  "standalone_renderer_audit": {
+    "same_nine_source_identities": 9,
+    "fp4_profiles_hash_verified": 4,
+    "identical_fp4_sha256": "77ae3a5604ce36f306fd274e85af26939447fbb71817ac13807b3fb2cec89227",
+    "renderer": {
+      "software": "FUJIFILM X RAW STUDIO 1.28.0",
+      "camera": "FUJIFILM X100VI",
+      "firmware": "1.32"
+    },
+    "exact_mismatch_persists_in_record": true,
+    "scope": "Rehashed the four saved FP4 output settings files for DSCF1424 and checked the existing raw-identity, roster, renderer and result receipt bindings.",
+    "interpretation": "Recorded camera, firmware and software versions and saved FP4 bytes agree across both pairs. The repeat failed the exact native RGB strip rule. The recorded evidence leaves the render mismatch unexplained. One fresh scene was tested, and eight remain untested."
+  },
+  "missing_evidence": {
+    "downstream_reference_decision": {
+      "current_use": "Existing diagnostic use within its reviewed scope.",
+      "owner_input": "Identify the downstream consumer and decision, its diagnostic or release use, and an independently justified acceptable effect of reference variation on that decision.",
+      "design_after_intake": "Evaluate how reference variation affects the downstream score. Prespecify scale, metrics, aggregate and tail limits, scene coverage and independent confirmation before inspecting the reserved repeat pixels for that purpose."
+    },
+    "approved_pool_capture_separation": {
+      "intake_path": "training/coordination/.local/dr100-approved-583-capture-ledger.json",
+      "checker": "python3 -B training/check_dr100_candidate_session_ledger.py",
+      "evidence": "Supply source-hash-bound capture times for the exact nine candidates and 583 approved sources, with explicit UTC offsets, documented time-base evidence and its receipt hash. Require credible clock bounds to establish that the nearest cross-pool capture gap exceeds three hours. A gap of exactly three hours is overlap. Unresolved offsets or uncertainty spanning the cutoff leave clearance unverified."
+    },
+    "protected_boundary": {
+      "evidence": "Request a scoped, sanitized result from the data custodian, bound to the exact candidate manifest digest and a protected scope version. Record source identity and capture-time separation as separate statuses and report unknown when coverage or time-base evidence is incomplete.",
+      "required_outcomes": [
+        "Source hashes are disjoint, including known aliases.",
+        "Minimum cross-boundary capture-time gap exceeds three hours under a verified compatible time base."
+      ],
+      "intake_contents": "Scope identifiers, statuses and the custodian's attestation receipt. Keep protected paths, hashes, timestamps and assets inside the protected boundary."
+    }
+  },
+  "peer_review": {
+    "reviewer": "Claude Code",
+    "input": "A text-only summary of the protocol and open decisions.",
+    "integrated_findings": "Derive an error budget from a named decision, assess error propagation, require source-bound offset evidence, and use a sanitized custodian attestation. The custodian attestation must cover both source identity and timing."
+  },
+  "fresh_tiff_pixel_access": false,
+  "camera_exports": 0,
+  "numerical_tolerance_adopted": false,
+  "historical_study_result_changed": false,
+  "training_admission": false,
+  "protected_access": false
+}
