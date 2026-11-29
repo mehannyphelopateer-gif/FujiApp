@@ -1,0 +1,67 @@
+{
+  "schema": "dr100-candidate-reference-offline-readiness-v1",
+  "status": "offline_ready_acquisition_held",
+  "peer_review": {
+    "reviewer": "Claude Code, restricted text-only review",
+    "material_shared": "A protocol summary without local files, images, or protected data.",
+    "incorporated": [
+      "Separate mechanical preparation from pass-rule selection.",
+      "Use two renders of the same existing RAF and record TIFF and output-profile read-back.",
+      "Check renderer versions and metric bindings at execution.",
+      "Require a sanitized, independently scoped data-boundary attestation."
+    ],
+    "scope_corrections": "No new photos or scene-illumination checks are part of this renderer test. Earlier DSCF1424 exports cannot serve as fresh confirmation. A fresh pair from the same source would still be a previously studied scene."
+  },
+  "staging": {
+    "receipt": "calibration-input/dr100-candidate-references/repeat-preflight/local-preflight-receipt.json",
+    "sha256": "fb62245ee3565b286e19abff3f05983bd6c3be0b030834c3ff4473a03cef8d19",
+    "prepared_source_count": 9,
+    "separate_single_raf_pass_folders": 18,
+    "prepared_raf_and_profile_pairs_verified": true,
+    "existing_exports_overwritten": false,
+    "camera_exports": 0,
+    "confirmation_source_list_frozen": false
+  },
+  "renderer": {
+    "expected": {
+      "software": "FUJIFILM X RAW STUDIO 1.28.0",
+      "camera": "FUJIFILM X100VI",
+      "firmware": "1.32"
+    },
+    "check": "Read the connected camera firmware and X RAW Studio version before first export. Record and hold any mismatch for review."
+  },
+  "synthetic_pipeline_check": {
+    "fixture": "synthetic 16-bit TIFF plus 8-bit preview; orientation 8; half-scale in linear light",
+    "whole_tiff_hash_changes_with_date": true,
+    "rgb_strip_hash_unchanged_when_only_date_changes": true,
+    "identical_working_pixels_zero_delta_e00": true,
+    "changed_fixture_working_pixels_with_nonzero_delta_e00": 1,
+    "ciede2000_reference_fixture_max_abs_error": 4.9498977271467126e-05,
+    "runtime": {
+      "numpy": "2.3.1",
+      "opencv": "5.0.0",
+      "tifffile": "2026.9.9"
+    }
+  },
+  "fresh_pair_instructions": [
+    "After the acquisition conditions are sealed, both passes use the same existing RAW SHA-256. There is no shutter capture or recipe choice.",
+    "Use the isolated one-RAF folder for each pass. Confirm its exact breadcrumb, one selected RAF, and TIFF 16bit before converting. A folder jump, crash, overwrite prompt, or partial output stops that attempt.",
+    "Validate the first pass before launching its mate. Check the untouched TIFF and its output profile against the recorded source and settings, including the rendered Provia, as-shot WB and coefficients, zero shift, output DR100, full RGB sample depth, orientation and ICC. Preserve failed or partial attempts.",
+    "Use the bound Provia loader and CIEDE2000 code with runtime versions recorded. Compare the native RGB strips separately; apply only the predeclared rule to verified pairs."
+  ],
+  "remaining_decision": {
+    "state": "not_frozen",
+    "exact_rule": "The existing RGB-strip identity hold remains. A verified raster mismatch fails exact repeatability.",
+    "tolerance_rule": "Requires an intended use, an independent error-budget source, numerical per-scene limits including an outlier rule, and a predeclared confirmation set and pass logic. Record the basis before acquiring or inspecting any new pairs.",
+    "diagnostic_firewall": "The known DSCF1424 measurements and protected data cannot supply or tune the error budget."
+  },
+  "data_boundary": {
+    "current_receipt_sha256": "80fce3dffaafd6d34f6f1d1a108e27e5e5ada7d6f05e3814d125b704ad4869f1",
+    "approved_fit_development_pool_overlap": "Source identity checked. Session overlap unresolved because capture times are missing from the approved manifests.",
+    "protected_scope_overlap": "Unverified; protected manifests remained closed.",
+    "sanitized_attestation_contract": "Bind the candidate manifest digest and opaque approved scope version. For each scope provide source SHA-256 disjointness and greater-than-three-hour minimum capture gap as separate pass/fail/unverified fields, with evidence coverage, time-base compatibility and a verification digest. Missing or incomparable timestamps are unverified. Do not expose protected names, raw hashes, timestamps, paths, or counts."
+  },
+  "qualification_status": "held",
+  "training_admission": false,
+  "protected_access": false
+}
