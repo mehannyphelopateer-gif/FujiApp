@@ -1,0 +1,67 @@
+{
+  "schema": "dr100-candidate-reference-next-decision-v1",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-fresh-exact-repeat-result.json": "e6d6e17b1410687e242cac79f3d6222fde45eca3c6b7cc05359480cbb4baf80d",
+    "training/diagnostics/dr100-candidate-reference-boundary.json": "80fce3dffaafd6d34f6f1d1a108e27e5e5ada7d6f05e3814d125b704ad4869f1",
+    "training/diagnostics/dr100-candidate-reference-standalone-working-scale.json": "cae06ef99244744fe6cc689e56e49fb12b9e978cb60eca79ae900bc63ea218f7",
+    "training/coordination/dr100-support-data-proposal.md": "8f4fcedd6b469345813d78dd04186a0e0d081490e5a7714138b1da9a1808bec7",
+    "training/coordination/neutral-wb-paired-study-proposal.md": "1efba12794453d4f42ed9d87bfefb4a78edaa9cb60c501df67b765ecbd880a5d",
+    "training/cuban_repeat_floor.py": "7d8d043f6cbb7ac11ac536af595930c0167003ee198ba9cc2a8daaa0504fe6e0",
+    "training/color_metrics.py": "c8a797a0804811740409738fa55eb51ecd3d3f7aab865a04dfe76c5db1984ca6",
+    "training/check_dr100_candidate_session_ledger.py": "90bdc8938d94017f8ef4e0358ee627fc7c2aa15ba788922acb2a0322c1f5dcd4"
+  },
+  "status": "held",
+  "current_disposition": "Retain the nine as held reference candidates. Existing TIFFs may serve as diagnostic evidence within their already reviewed scope.",
+  "exact_repeat": "The first fresh pair failed. Both outputs are preserved and the remaining eight sources remain untested.",
+  "independent_tolerance_review": {
+    "existing_wb_margin": "The frozen original study's +0.10 is a model-comparison retention margin on its unchanged subset. It is not a candidate reference repeatability budget.",
+    "existing_cuban_repeat_limits": "Those caps are derived from a different film-simulation study's decision rules and do not transfer to these references.",
+    "synthetic_counterexample": {
+      "prediction_L_star": 20,
+      "references_L_star": [
+        80,
+        80.1
+      ],
+      "reference_pair_delta_e00": 0.06916395883810061,
+      "induced_absolute_score_change": 0.09949608189894832
+    },
+    "interpretation": "Even for a small synthetic reference change, reference-to-reference \u0394E00 did not upper-bound the change in \u0394E00 score to a fixed third color. This example uses no Fuji pixels or predictions.",
+    "prerequisite": "A different gate first needs a named downstream decision and independent error budget, including how reference variation affects that decision. Freeze the metrics, outlier limits, coverage and tests before any follow-up acquisition or inspection used for confirmation.",
+    "numerical_tolerance_adopted": false
+  },
+  "approved_capture_ledger": {
+    "status_now": {
+      "candidate_manifest_sha256": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+      "approved_manifest_sha256": "ff0fad18b4fd6ca9e8ca36e728e526b95bf975b6dd07f88da844db50089e62b2",
+      "approved_source_sha256_disjoint": true,
+      "gap_rule_seconds": 10800,
+      "session_overlap": "unverified",
+      "protected_scope": "unverified",
+      "qualification_status": "held",
+      "training_admission": false,
+      "reason": "Approved capture-time ledger absent."
+    },
+    "intake_path": "training/coordination/.local/dr100-approved-583-capture-ledger.json",
+    "command": "python3 -B training/check_dr100_candidate_session_ledger.py",
+    "schema": "dr100-approved-583-capture-ledger-v1",
+    "row_fields": [
+      "name",
+      "raf_sha256",
+      "capture_time"
+    ],
+    "top_level_requirements": "Bind both manifest hashes. Provide independently sourced timestamp evidence by receipt SHA-256 and a verified compatible time base. Include only the exact nine candidate and 583 approved-pool records with ISO 8601 timestamps and an explicit UTC offset.",
+    "verified_synthetic_cases": [
+      "missing ledger stays unverified",
+      "3 hours is overlap",
+      "3 hours plus one second is separated",
+      "incompatible or unknown offset refused",
+      "wrong identity refused"
+    ],
+    "review_note": "A checker result is conditional on the sourced time ledger. It does not authenticate the underlying clock-offset evidence."
+  },
+  "protected_boundary": "Needs a separately scoped sanitized attestation. The approved-pool checker has no protected input.",
+  "fresh_tiff_pixel_access": false,
+  "camera_exports": 0,
+  "training_admission": false,
+  "protected_access": false
+}
