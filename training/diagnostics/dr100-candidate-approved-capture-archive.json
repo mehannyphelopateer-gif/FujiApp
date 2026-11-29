@@ -1,0 +1,72 @@
+{
+  "schema": "dr100-candidate-approved-capture-archive-v1",
+  "status": "source_bound_wall_clock_evidence_time_base_unverified",
+  "bindings": {
+    "training/diagnostics/matched-gamma-training-manifest-v2.json": "ff0fad18b4fd6ca9e8ca36e728e526b95bf975b6dd07f88da844db50089e62b2",
+    "training/diagnostics/provia-color-data-audit.json": "793836706da13618ffe444c72d73a8c8d8406b4f12e7ac7360b85a8a94ce4cf1",
+    "training/diagnostics/provia-color-pilot-plan.json": "8dac1a02baa884bbc0aa1040e05f87c03fd746bd3fe3f581c8b9a6afc0355df1",
+    "training/diagnostics/provia-v2-train-export-manifest.json": "5655c9b3918c3428e741d02b31425ba2368d36812f1b2eee5a08621748a1af37",
+    "training/diagnostics/provia-v2-train-export-verification.json": "a4a40c9ed5d465141d8100c24d3911d7e9502415344f8b78ad4006507e426de7",
+    "training/diagnostics/provia-v2-source-inventory.json": "1b855ebb4b31467c9ea0b45e951b253240293de6f613b6893de66a2a7e93b373",
+    "training/diagnostics/provia-v2-source-inventory-manifest.json": "cff9fb3f4c9a46b7b73b19102fd24974137a9f2b2c8c1e78cd4ea52575c37de0",
+    "training/diagnostics/provia-v2-source-qualification.json": "3706faaeeca8945dd1ba6a1740b878f6dc1707eac9ca48ed19e7cdb9be4ef2c5",
+    "training/inventory_provia_v2_sources.py": "405098d25fece122bd8bf9e799c916b201a6a97dd544a83a2ba80b761b5f43a4",
+    "training/diagnostics/dr100-candidate-input-manifest.json": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+    "training/provia_color_prep.py": "8a7a9b4dfc4cce647920e6d42705c6d3aee88f066d3657ba0eccd2d1b6b84891",
+    "training/diagnostics/dr100-candidate-reference-evidence-intake.json": "d64442f53cf6089d08ac4bfa958facc432a119aa7db5288cb6db9c81f8f8a764",
+    "training/check_dr100_candidate_session_ledger.py": "90bdc8938d94017f8ef4e0358ee627fc7c2aa15ba788922acb2a0322c1f5dcd4"
+  },
+  "scope": "Exact nine candidates and the separately approved 583 FIT/development sources. Archived metadata and record digests only.",
+  "evidence": {
+    "approved_capture_times_recovered": 583,
+    "approved_full_raw_digest_matches": 583,
+    "archived_preview_digest_matches": 583,
+    "candidate_wall_clock_capture_times": 9,
+    "candidate_capture_date": "2026-11-16",
+    "approved_rows_with_recorded_utc_offsets": 0,
+    "candidate_rows_with_recorded_utc_offsets": 0,
+    "capture_time_source": "The passing Provia color audit recorded TIFF DateTimeOriginal after checking equality with the embedded RAF preview DateTimeOriginal. The later source inventory verified that same preview digest and recorded the full RAW digest. All 583 rows match the approved scope by name, shoot, role and session. Audit and approved rows agree on the three archived artifact digests. The inventory, G manifest and G verification agree with the approved full RAW records.",
+    "prior_sidecar_audit": "The G-input JSON sidecars contain decoder provenance and capture settings. This separate committed archive supplies capture timestamps."
+  },
+  "wall_clock_gap": {
+    "minimum_required_actual_capture_gap_seconds": 10800,
+    "groups": {
+      "development": {
+        "rows": 116,
+        "earliest_date": "2026-07-17",
+        "latest_date": "2026-11-12",
+        "minimum_recorded_wall_clock_gap_seconds": 410933,
+        "distance_above_three_hours_seconds": 400133
+      },
+      "fit": {
+        "rows": 467,
+        "earliest_date": "2026-07-09",
+        "latest_date": "2026-11-12",
+        "minimum_recorded_wall_clock_gap_seconds": 355646,
+        "distance_above_three_hours_seconds": 344846
+      }
+    },
+    "interpretation": "Distances come from the recorded local camera clocks. Exactly three hours is overlap under the existing rule."
+  },
+  "offset_only_sensitivity": {
+    "assumption": "The capture clocks recorded accurate local dates and times, apart from the unknown UTC offsets. The calculation uses the current checker's maximum accepted absolute offset as a deliberately wide arithmetic bound for each side.",
+    "maximum_absolute_single_offset_seconds": 86340,
+    "maximum_relative_offset_correction_seconds": 172680,
+    "conditional_minimum_gap_seconds": {
+      "fit": 182966,
+      "development": 238253
+    },
+    "interpretation": "Applying a relative offset can shrink the observed gap. The conditional lower bound subtracts the largest permitted correction. A camera date setting error or time-base error beyond the offset assumption remains unbounded by these records."
+  },
+  "disposition": {
+    "approved_pool_capture_separation": "unverified_pending_documented_capture_clock_time_base",
+    "next_approved_evidence": "Use the archived, RAW-bound wall-clock values for the approved-pool ledger once capture offsets and clock alignment are documented for all required sources.",
+    "protected_scope": "unverified_pending_sanitized_custodian_attestation",
+    "reference_repeatability": "held_after_first_exact_native_rgb_mismatch",
+    "training_admission": false
+  },
+  "peer_review": "Claude Code reviewed the offset-only scenario using a text summary. The local audit uses a worst-case offset subtraction and preserves the independent clearance gates.",
+  "new_media_reads": false,
+  "camera_exports": 0,
+  "protected_access": false
+}
