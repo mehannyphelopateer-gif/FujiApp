@@ -1,0 +1,72 @@
+{
+  "schema": "dr100-candidate-reference-offline-followup-v1",
+  "status": "held",
+  "bindings": {
+    "training/diagnostics/dr100-approved-pool-capture-offset-exif-receipt.json": "d3ed60f72cb8ffc25d07995fac0daaff4876abec2aa0edca88a06344434926af",
+    "training/diagnostics/dr100-candidate-reference-repeat-receipt-census.json": "798acda74c6a442b842deca686f00237d8e234ce9bf8ca3e0ba1e9f89fbe3243"
+  },
+  "capture_timing": {
+    "approved_recent_batch": {
+      "rows_matched_by_exact_name_and_shoot": 38,
+      "earlier_approved_rows_outside_that_export_roster": 545,
+      "historical_local_manifest": "calibration-input/phase4-capture2-manifest.json",
+      "historical_local_manifest_sha256": "e83797f4c0569a055248335d19418f7a8ba2227be8f1bb4553cd02ea6229ecdf",
+      "historical_manifest_contains_raw_digests": false,
+      "export_record_commit": "ae3cc882d8ba680ea4c0e0c5d50b0d82cc9c6a0a",
+      "export_record_commit_time": "2026-11-12T10:40:50-05:00",
+      "export_record_commit_signed": false,
+      "export_record_document": "docs/phase4-scene-adaptive-scope.md",
+      "export_record_document_sha256_at_commit": "155eab217ce5cbd68a79a637ebc536fb8cf64f84f41a135b60e5340d6e489e75",
+      "early_candidate_status_commit": "b72e78a939a54c3889ed4927586d5bac8ca5ebbb",
+      "export_record_is_ancestor_of_candidate_status_commit": true,
+      "interpretation": "The November 12 project record documents completed exports and matches the newest cohort's name and folder roster. The commit order corroborates the project sequence. A local unsigned commit date and a roster without RAW digests provide supporting provenance."
+    },
+    "minimum_recorded_gap_seconds": 355646,
+    "independent_elapsed_capture_gap_verified": false,
+    "candidate_lower_bound": "The available November 16 project status was recorded after capture and supplies no independently timed pre-capture event. A usable lower bound requires an independently dated event linked to the beginning of the candidate session.",
+    "firmware_release_date_check": {
+      "candidate_exif_firmware": "1.32",
+      "public_source": "https://www.fujifilm-x.com/en-us/support/download/firmware/cameras/x100vi/",
+      "result": "The public history reviewed lists 1.31 and earlier. It supplies no release date for the recorded 1.32 string."
+    }
+  },
+  "acquisition_stability": {
+    "local_crash_report_count": 9,
+    "time_window_utc": [
+      "2026-11-27T17:25:10+00:00",
+      "2026-11-27T19:05:49+00:00"
+    ],
+    "software_and_host": {
+      "app_version": "1.28.0",
+      "app_build": "2",
+      "os_train": "macOS 27.0.1",
+      "cpu": "ARM-64",
+      "translated": false,
+      "reports": 9
+    },
+    "fault_site_counts": [
+      {
+        "exception": "EXC_BREAKPOINT",
+        "module": "libsystem_malloc.dylib",
+        "reports": 6
+      },
+      {
+        "exception": "EXC_BAD_ACCESS",
+        "module": "FUJIFILM X RAW STUDIO",
+        "reports": 3
+      }
+    ],
+    "explicit_allocator_diagnostic_count": 6,
+    "current_local_os_verified": "27.0.1",
+    "public_system_requirements_source": "https://www.fujifilm-x.com/en-us/support/download/software/x-raw-studio/",
+    "public_system_requirements": "The reviewed X RAW Studio 1.28.0 page lists macOS Tahoe 26, 15, 14, 13 and 12.",
+    "interpretation": "The saved crashes document repeated host-process failures. The crash sites leave the cause unresolved. These reports do not link the failures to RGB differences in fully verified exports.",
+    "next_if_acquisition_is_needed": "First isolate host compatibility with one controlled export on a Fujifilm-listed host, holding the camera, RAW and recipe fixed. Keep this diagnostic separate from any reference repeatability criterion."
+  },
+  "peer_review": "Claude Code reviewed a text-only summary. The chronology remains supporting evidence, and crash reports and completed-export differences require separate diagnoses.",
+  "timing_clearance": "unverified",
+  "reference_repeatability": "held",
+  "new_camera_exports": 0,
+  "protected_access": false,
+  "training_admission": false
+}
