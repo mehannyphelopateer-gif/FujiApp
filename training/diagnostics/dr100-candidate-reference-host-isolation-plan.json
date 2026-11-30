@@ -1,0 +1,72 @@
+{
+  "schema": "dr100-candidate-reference-host-isolation-plan-v1",
+  "status": "offline_preflight_verified_hardware_test_pending",
+  "scope": "One repeat of the existing DSCF1424 RAW on a Fujifilm-listed host. Diagnose completion and export integrity. Retain the existing reference hold.",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-exact-repeat-plan.json": "55c605358d7ff967e869949bf29e3c50a1237221580d910499294ca140b0f386",
+    "training/diagnostics/dr100-candidate-reference-verification.json": "4add13c5641e034b7ded134e5967c52a3930c576cb6d53e7655f8d75a5978e86",
+    "training/diagnostics/dr100-candidate-reference-repeat-receipt-census.json": "798acda74c6a442b842deca686f00237d8e234ce9bf8ca3e0ba1e9f89fbe3243",
+    "training/diagnostics/dr100-candidate-reference-offline-followup.json": "b808e82d03b2b209e654b73fb3fa7afe9959a9ced8e9c954c83b0d41839aa764",
+    "training/verify_dr100_candidate_repeats.py": "96599bd827654ed064a923c1d8fb42097caaa56a0fc231785365f98ea7f228ce"
+  },
+  "input": {
+    "source_name": "DSCF1424.RAF",
+    "expected_raw_sha256": "1cc1634a1422884f035e055007ccf7e33945775fd5c91cbf8b03af85820df814",
+    "profile_metadata_path": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-a/DSCF1424.FP2",
+    "expected_fp2_sha256": "1b726b3e063119d64513aa978a96d2fc0c7b5693619c4fc49c9ca16011fbdf4a",
+    "expected_renderer": {
+      "software": "FUJIFILM X RAW STUDIO 1.28.0",
+      "camera": "FUJIFILM X100VI",
+      "firmware": "1.32"
+    },
+    "expected_tiff_structure": {
+      "width": 7728,
+      "height": 5152,
+      "orientation": 8,
+      "byte_order": "<",
+      "bits_per_sample": [
+        16,
+        16,
+        16
+      ],
+      "compression": "none",
+      "sample_format": "unsigned RGB"
+    },
+    "expected_icc_sha256": "3f6d674174f3804eb0dabdac90ae17486e898c5063a66f861c116ea033da8301"
+  },
+  "offline_checks": {
+    "existing_fp2_digest_verified": true,
+    "saved_fp4_accepted_by_pinned_profile_verifier": true,
+    "saved_fp4_sha256": "77ae3a5604ce36f306fd274e85af26939447fbb71817ac13807b3fb2cec89227",
+    "local_app_version_and_build": {
+      "version": "1.28.0",
+      "build": "2"
+    },
+    "earlier_attempt_contains_preserved_output": true,
+    "proposed_scratch_root": "calibration-input/dr100-candidate-references/host-stability-test",
+    "proposed_scratch_root_is_unused": true,
+    "raw_or_tiff_opened": false
+  },
+  "supported_host_test": {
+    "primary_controls": "Prefer an existing Fujifilm-listed macOS host with X RAW Studio 1.28.0 and the same camera, firmware, settings and RAW. Record host OS, app version and build. A supported Windows x64 host can check that environment, with a platform change as an additional variable.",
+    "stage": "Create a fresh one-file local scratch directory on the chosen host. Use a verified copy of the exact RAW and its pinned FP2 only. Check both digests on the host before opening X RAW Studio. Keep the preserved repeat folders separate.",
+    "run": "Select that one RAW, confirm the locked settings and TIFF 16bit, and run one standalone conversion. Preserve completed, partial or missing-output status and the start and end times. Stop at the first outcome or application error.",
+    "verify": "Place the output in a fresh local host-test subfolder. Reuse verify_profile and verify_tiff with the pinned settings, TIFF structure and ICC profile. Record FP4, whole TIFF and native RGB strip digests. Compare the RGB digest with the five completed archived exports, four standalone and one batch. Keep both old and new evidence.",
+    "interpretation": "One verified completion demonstrates one export on that host. A crash is a host-test failure. One completed export cannot establish repeatability, assign the crash cause, or revise the existing five-export result."
+  },
+  "camera_playback_diagnostic": {
+    "availability": "Fujifilm specifies 16-bit RGB TIFF for in-camera RAW conversion. Verify that playback recognizes an existing copy of this exact RAW and offers TIFF 16bit in RAW Conversion for it.",
+    "mode": "Use direct RAW conversion in playback only if the exact source is available and the recorded recipe can be reproduced. The documented HEIF-to-TIFF route starts from 10-bit HEIF and is outside this diagnostic. Preserve the card and the original.",
+    "interpretation": "Playback changes the export path and may change the TIFF layout or profile. Verify the actual geometry, colorspace, bit depth and settings before any comparison. Evaluate playback separately from X RAW Studio and leave the existing exact criterion intact."
+  },
+  "source_links": {
+    "x_raw_studio_requirements": "https://www.fujifilm-x.com/global/support/download/software/x-raw-studio/",
+    "x100vi_format_specifications": "https://www.fujifilm-x.com/en-us/products/cameras/x100vi/specifications/",
+    "x100vi_playback_manual": "https://app.fujifilm-dsc.com/en/manual/x100vi/playback/menu_playback/index.html"
+  },
+  "peer_review": "Claude Code reviewed a text summary. The plan limits the host test to one observed outcome and requires a separate interpretation for playback conversion.",
+  "timing_and_protected_scope": "Pending independently of the export stability diagnostic.",
+  "training_admission": false,
+  "protected_access": false,
+  "camera_exports": 0
+}
