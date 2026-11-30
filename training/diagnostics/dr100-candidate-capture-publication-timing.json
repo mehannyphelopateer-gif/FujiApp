@@ -1,0 +1,63 @@
+{
+  "schema": "dr100-candidate-capture-publication-timing-v1",
+  "status": "documentary_chronology_corroborated",
+  "bindings": {
+    "training/diagnostics/matched-gamma-training-manifest-v2.json": "ff0fad18b4fd6ca9e8ca36e728e526b95bf975b6dd07f88da844db50089e62b2",
+    "training/diagnostics/dr100-training-candidates-phaseA-scope.json": "3446ea4b44128249b129387d61943742c9ca69f17ad38771e1bdfd41ef4fd54b",
+    "training/diagnostics/dr100-approved-pool-capture-offset-exif-receipt.json": "d3ed60f72cb8ffc25d07995fac0daaff4876abec2aa0edca88a06344434926af",
+    "training/diagnostics/dr100-candidate-reference-offline-followup.json": "b808e82d03b2b209e654b73fb3fa7afe9959a9ced8e9c954c83b0d41839aa764"
+  },
+  "publication_source": {
+    "provider": "GitHub repository Events API",
+    "route": "https://api.github.com/repos/mehannyphelopateer-gif/FujiApp/events",
+    "evidence": "PushEvent created_at, exact head commit, refs/heads/master. Page 2 contained the four matching events when read.",
+    "scope": "Server timestamps date publication of the historical records."
+  },
+  "anchors": {
+    "recent_batch_export": {
+      "commit": "ae3cc882d8ba680ea4c0e0c5d50b0d82cc9c6a0a",
+      "event_id": "27120890749",
+      "server_created_at": "2026-11-12T15:41:02Z",
+      "current_approved_matches_by_name_and_folder": 38
+    },
+    "full_approved_roster": {
+      "commit": "6db7a846af0620ef44f0e36ab37dad0d437c6d21",
+      "event_id": "27153005396",
+      "server_created_at": "2026-11-13T15:51:18Z",
+      "file": "training/diagnostics/signed-error-train-survey.json",
+      "file_sha256": "fcd78b09a506a247eee6f84d2bc8aaa6ecdb10297ca74df0fc02651179ba24c3",
+      "exact_approved_filename_matches": 583,
+      "missing_approved_filenames": 0,
+      "field_scope": "The per-scene name field, projected against the pinned approved allowlist.",
+      "interpretation": "The published train-only diagnostic documents measurements for every currently approved source name."
+    },
+    "before_candidate_capture": {
+      "commit": "92dcb40853e3a20f0165bf141eb79dad53af6f2f",
+      "event_id": "27240284657",
+      "server_created_at": "2026-11-14T06:57:01Z",
+      "file": "docs/phase4-scene-adaptive-scope.md",
+      "file_sha256": "a5a4a799c4fbecb2c729ce2bab11ef5c6e94858416f073f0a45ca9ca5e70bcc2",
+      "interpretation": "The published scope explicitly states that the shoot was approved and no frames had been captured."
+    },
+    "after_candidate_capture": {
+      "commit": "b72e78a939a54c3889ed4927586d5bac8ca5ebbb",
+      "event_id": "27551483259",
+      "server_created_at": "2026-11-16T22:07:00Z",
+      "file": "docs/phase4-scene-adaptive-scope.md",
+      "file_sha256": "130ca1144a2f1fab4da47c2fa3235a7e8b2098a4972b38a4ad328477abdf63ac",
+      "interpretation": "The published status reports the first attempt under the November 14 scope. The separate Phase A metadata qualification binds the nine selected sources from that excluded attempt to SHA-256 digests."
+    }
+  },
+  "result": {
+    "elapsed_between_full_roster_and_before_capture_publications_seconds": 54343,
+    "elapsed_between_recent_export_and_before_capture_publications_seconds": 141359,
+    "required_capture_gap_seconds": 10800,
+    "closest_embedded_exif_capture_gap_seconds": 355646,
+    "interpretation": "The historical sequence corroborates separation if the shoot status was contemporaneous and the source lineup retained its identities. GitHub times establish when records were published. The historical roster identifies source names, and later metadata records supply byte digests. Independent alignment of the capture clocks and contemporaneous byte-level membership remain unverified."
+  },
+  "timing_clearance": "documentary_support_formal_time_base_unverified",
+  "protected_scope": "unverified",
+  "repeatability": "held",
+  "training_admission": false,
+  "camera_exports": 0
+}
