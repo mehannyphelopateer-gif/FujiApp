@@ -48,6 +48,34 @@
       "interpretation": "The published status reports the first attempt under the November 14 scope. The separate Phase A metadata qualification binds the nine selected sources from that excluded attempt to SHA-256 digests."
     }
   },
+  "historical_metadata_crosscheck": {
+    "full_approved_pool": {
+      "matched_records": 583,
+      "historical_report": "training/diagnostics/target-exposure-survey-with-exif.json",
+      "report_commit": "6db7a846af0620ef44f0e36ab37dad0d437c6d21",
+      "report_sha256": "629beb7a5d38e012b907c5df6d3fbb737c9518e914a94adcda75f156d0306876",
+      "local_corpus_exif_sha256": "2b7f9c8b848a660ff1167c6fdf65908700befacb81cac91d50b600665926b2e1",
+      "current_local_exif_readout_sha256": "9dedd828d151c2f6585820cb5b4aad18baaf14b7cbe870a54072d395bd34efd8",
+      "matching_fields": "Archived EXIF and the recent bounded readout agree on DateTimeOriginal. The published November 13 exposure report agrees with the archived EXIF on ISO, exposure bias, AutoDynamicRange, DevelopmentDynamicRange, both DynamicRangeSetting fields and FilmMode. Its session index also agrees with the current approved manifest."
+    },
+    "newest_approved_batch": {
+      "commit": "ee769e0c67136796eb50e1b445afdf3924eea3e7",
+      "event_id": "27164177106",
+      "server_created_at": "2026-11-12T15:59:19Z",
+      "historical_report": "training/diagnostics/capture2-structural-diagnosis.json",
+      "report_sha256": "37725c718ffbe084aa7470fe8baf97c657fa6f08b153539f940590beb257d296",
+      "local_batch_exif_sha256": "203ad91fbd14d510c0f7e7e7e11e3e938b923353d322e27e562fc93407218862",
+      "matched_records": 38,
+      "matching_fields": "The server-dated November 12 report matches the current approved roster on scene folder and the current readout on exact wall-clock capture time. It also agrees with the saved batch EXIF dump on ISO and white balance mode."
+    },
+    "mismatches": {},
+    "exact_approved_asset_digests_found_in_four_historical_documents": {
+      "raw": 0,
+      "tiff": 0,
+      "legacy_g": 0
+    },
+    "limits": "The older published metadata further corroborates identity within the approved scope and fixes publication order independently of the camera clocks. The selected documents contain no matching full file digests. Archived and current capture times originate from the camera."
+  },
   "result": {
     "elapsed_between_full_roster_and_before_capture_publications_seconds": 54343,
     "elapsed_between_recent_export_and_before_capture_publications_seconds": 141359,
