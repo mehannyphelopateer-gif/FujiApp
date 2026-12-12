@@ -1,0 +1,80 @@
+{
+  "schema": "dr100-candidate-reference-variation-screen-plan-v1",
+  "scope": "Pairwise comparison of the six known DSCF1424 TIFF exports from the same RAW at the working resolution. The decision under test is whether those references are interchangeable for a coarse whole-frame diagnostic comparison on this scene. Timing, protected scope and training admission remain out of scope.",
+  "baseline_exposure": "An earlier diagnostic measured the first standalone and the raf-staging standalone at working scale. That pair is the reproduction check. The remaining 14 working-scale pair results were unavailable when this screen was fixed.",
+  "bindings": {
+    "training/target_tiff.py": "58c8742603373081391e4d2613d05ff8b29dfdd7e9264c0a09caf07668095e52",
+    "training/color_metrics.py": "c8a797a0804811740409738fa55eb51ecd3d3f7aab865a04dfe76c5db1984ca6",
+    "training/verify_dr100_candidate_repeats.py": "96599bd827654ed064a923c1d8fb42097caaa56a0fc231785365f98ea7f228ce",
+    "training/diagnostics/dr100-candidate-reference-standalone-working-scale.json": "cae06ef99244744fe6cc689e56e49fb12b9e978cb60eca79ae900bc63ea218f7",
+    "training/diagnostics/dr100-candidate-reference-verification.json": "4add13c5641e034b7ded134e5967c52a3930c576cb6d53e7655f8d75a5978e86",
+    "training/diagnostics/dr100-candidate-reference-exact-repeat-plan.json": "55c605358d7ff967e869949bf29e3c50a1237221580d910499294ca140b0f386",
+    "training/diagnostics/dr100-candidate-reference-same-mac-export-result.json": "63212fe2b072014a16c6ccecf0f82281f663c50080db12308a12a2c4b1a1aa3a",
+    "training/diagnostics/dr100-candidate-reference-repeat-receipt-census.json": "798acda74c6a442b842deca686f00237d8e234ce9bf8ca3e0ba1e9f89fbe3243"
+  },
+  "exports": [
+    {
+      "label": "First standalone",
+      "file": "calibration-input/dr100-candidate-references/first-conversion/DSCF1424.tif",
+      "whole_file_sha256": "c0f153ccb8c824097ccf61814c8d9c8fdc2b1f9311f3f8df691ab984b77c85ef",
+      "native_rgb_strip_sha256": "f5b50cabace1426cbe531196b7d8dbf4ff72c40a7f2445245f9b62e1212cbe1c"
+    },
+    {
+      "label": "Batch",
+      "file": "calibration-input/dr100-candidate-references/DSCF1424.tif",
+      "whole_file_sha256": "39d4f2de8f3714a20abbd9bf0fd108996781e4b355a4f87b29a24eee8bcdde61",
+      "native_rgb_strip_sha256": "e5fa5072645824d5c0a5c201960e2bd3d6a3fb62ef8563a8289d6366d11c38d4"
+    },
+    {
+      "label": "Second standalone",
+      "file": "calibration-input/dr100-candidate-references/raf-staging/DSCF1424.tif",
+      "whole_file_sha256": "ba504a128985c11fb10f843e3acf34f6486df56e6c1fc20213d0869654dde197",
+      "native_rgb_strip_sha256": "58b1a1ef6e8d0b0fa83971cd960a13168d49dfbf4a367ba1262d4084c0e1f516"
+    },
+    {
+      "label": "Fresh standalone A",
+      "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-a/DSCF1424.tif",
+      "whole_file_sha256": "a5953d16286e5992e9ab897507f8ec7bab591aba5d64072045f586a97b7ed7a7",
+      "native_rgb_strip_sha256": "39e645823861593062d7f38584e67b5c13801bbc7f05982d7bbfb30f66daeb37"
+    },
+    {
+      "label": "Fresh standalone B",
+      "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-b/DSCF1424.tif",
+      "whole_file_sha256": "1ffe1d4ee369b2ceac33103c010bdf9cdcda2bfe65d080849b1e6672fb960a1b",
+      "native_rgb_strip_sha256": "4e37f5f32d312a768bd965ee1b9335fad9d9717476c24f003cd002f0f6863f42"
+    },
+    {
+      "label": "Same-Mac standalone",
+      "file": "calibration-input/dr100-candidate-references/host-stability-test/same-mac-7ocj8b1b/DSCF1424.tif",
+      "whole_file_sha256": "d6750202cc6b12b1f1acc7fcacceeb40d6a0c32387b1e113033d7fe4a4f99713",
+      "native_rgb_strip_sha256": "74f9b61d72b1c3aec63bdaceebc8d5cb04e806a05cd1c0a90ea8207a8fcae373"
+    }
+  ],
+  "input_checks": "Verify the six whole-TIFF and primary RGB-strip digests, locked recipe and ICC with the existing repeat verifier before reading pixels. Read primary page only. Require uint16 RGB and the recorded stored geometry and orientation.",
+  "working_comparison": {
+    "dimensions_wh": [
+      1026,
+      1536
+    ],
+    "protocol": "Use the project sRGB transfer function, recorded EXIF orientation, linear-light INTER_AREA resize, and project CIEDE2000 with D65 Lab and unit parametric factors. Compare every aligned working-scale pixel across all 15 unordered pairs.",
+    "screen_caps_delta_e00": {
+      "mean": 0.25,
+      "p95": 0.5,
+      "p99_9": 0.8
+    },
+    "coarse_decision": "Pass when each of the 15 pairs meets each cap. Percentile interpolation is linear. Smaller thresholds may be needed for decisions with a finer error budget.",
+    "pixel_local_cap_delta_e00": 1,
+    "pointwise_decision": "Pixel-local interchangeability requires the maximum at working scale to be at most 1.0 on every pair. Count pixels exceeding 1.0 and report the largest 8-connected cluster of those pixels per pair, with the maximum coordinate in oriented working pixels.",
+    "source_and_choice": "Morovic and Morovic report a 0.5 to 0.8 CIEDE2000 perceptibility range for their tested color transitions. Use the lower end for the broad-tail cap and the upper end for the rare-tail cap. The mean cap is half the lower end to constrain frame-wide shifts. The pointwise cap uses the conventional 1.0 unit referenced by their paper. These are chosen engineering screens for this diagnostic, with visibility dependent on the image, observer and display.",
+    "literature": [
+      "https://doi.org/10.2352/CIC.2023.31.1.6",
+      "https://pubmed.ncbi.nlm.nih.gov/23595320/"
+    ]
+  },
+  "native_comparison": "Record exact RGB checksum agreement, the fraction of native pixels with any channel code change, and the maximum absolute native 16-bit channel-code difference. Native exact agreement requires all pairs to have identical RGB-strip digests.",
+  "linear_rgb_l1_bound": "The working-scale mean absolute linear RGB sample difference for a pair bounds change in mean absolute linear RGB error to that reference for any fixed output on the same grid. Twice this bound limits the change in the score difference of two fixed outputs. CIEDE2000-based downstream scores need their own sensitivity check.",
+  "release_scope": "One RAW and an existing, post-acquisition set of renders. This screen evaluates use in diagnostics. Reference qualification for experiments or release depends on the actual downstream score and an independently justified error budget.",
+  "protected_access": false,
+  "training_admission": false,
+  "camera_exports": 0
+}
