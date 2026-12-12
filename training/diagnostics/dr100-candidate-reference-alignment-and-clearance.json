@@ -1,0 +1,432 @@
+{
+  "schema": "dr100-candidate-reference-alignment-and-clearance-v1",
+  "status": "geometry_diagnostic_passed_with_historical_window_qualification_held",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-full-set-readiness.json": "cd0d14c3946a3c8634f90d4efd2b58bdfc1e8e464fc7813a7e307251dee6a041",
+    "training/diagnostics/dr100-candidate-input-verification.json": "5814a098358418481e7b2aa14b660ed5757f6cb4e524435e7f2d2d0974bfc8ab",
+    "training/diagnostics/dr100-candidate-input-manifest.json": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+    "training/diagnostics/dr100-candidate-reference-exact-repeat-plan.json": "55c605358d7ff967e869949bf29e3c50a1237221580d910499294ca140b0f386",
+    "training/fjlrg_v2.py": "c2fc1d2d512cb63bd2f7a312af0965db3ac712de79d2f0ef9e00c0ec15806280",
+    "training/target_tiff.py": "58c8742603373081391e4d2613d05ff8b29dfdd7e9264c0a09caf07668095e52",
+    "training/geometry_registration_metrics.py": "f2728a6aa72c13a9a1393b5af595da4ff0c59f2f85dec37b2dfa70a51f52ba3d",
+    "training/diagnose_common_geometry.py": "43abe69f8e5e4cde1a09202b66bf3511589d489cdbc197aa44e84593eeac46f8",
+    "training/diagnostics/common-geometry-diagnostic-manifest.json": "a389aba20e1d5577baa2d361df08ca358c420a1362656ac67e364c6a4f69e05c",
+    "training/diagnostics/common-geometry-diagnostic-verification.json": "8d4ba672471ea888e131a6c63c9c6bff38ac26178394625cc67f503d20ab886a",
+    "training/check_dr100_candidate_session_ledger.py": "90bdc8938d94017f8ef4e0358ee627fc7c2aa15ba788922acb2a0322c1f5dcd4"
+  },
+  "geometry": {
+    "scope": "Nine verified TIFFs paired by source SHA-256 with the nine pinned working-resolution G inputs.",
+    "working_wh": [
+      1026,
+      1536
+    ],
+    "method": "Linear sRGB, TIFF orientation and area resize. Project gradient-magnitude feature and Hann-windowed phase correlation on a fixed 3 by 3 tile grid. Tile shift components describe G relative to the TIFF. The fixed limits come from the existing common-geometry diagnostic.",
+    "method_source": "https://docs.opencv.org/4.13.0/d7/df3/group__imgproc__motion.html",
+    "thresholds": {
+      "minimum_usable_tiles": 6,
+      "maximum_median_abs_dx": 0.5,
+      "maximum_median_abs_dy": 0.5,
+      "maximum_p95_shift_norm": 1
+    },
+    "runtime": {
+      "opencv": "5.0.0",
+      "numpy": "2.3.1",
+      "tifffile": "2026.9.9"
+    },
+    "synthetic_registration_tests_passed": 11,
+    "all_nine_identity_self_controls_passed": true,
+    "historical_geometry": {
+      "origin": "Earlier verified geometry metadata for matching FIT geometry and TIFF orientation 8. The window was selected from matching dimensions and orientation without using candidate image displacements.",
+      "source_visible_rectangle_then_tiff_crop_xywh": [
+        [
+          0,
+          6,
+          7752,
+          5178
+        ],
+        [
+          12,
+          21,
+          7728,
+          5152
+        ]
+      ],
+      "source_window_xy": [
+        0.0028968713789107765,
+        0.0015479876160990713,
+        0.9978756276554654,
+        0.9984520123839009
+      ],
+      "tiff_window_xy": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "matching_historical_fit_cases": 1,
+      "equivalent_oriented_source_native_margins": {
+        "left": 15,
+        "right": 11,
+        "top": 12,
+        "bottom": 12
+      }
+    },
+    "summary": {
+      "unmodified_working_grid": {
+        "passes": 0,
+        "fails": 9,
+        "p95_tile_shift_range_pixels": [
+          2.4436555683989045,
+          2.941187606041466
+        ]
+      },
+      "centered_native_size_hypothesis": {
+        "passes": 3,
+        "fails": 6,
+        "p95_tile_shift_range_pixels": [
+          0.6324500738404131,
+          0.7522735749111902
+        ]
+      },
+      "historical_geometry_hypothesis": {
+        "passes": 9,
+        "fails": 0,
+        "p95_tile_shift_range_pixels": [
+          0.10575975726169058,
+          0.33157741978364846
+        ]
+      },
+      "largest_historical_window_usable_tile_shift_pixels": 0.34727975554173496
+    },
+    "rows": [
+      {
+        "name": "DSCF1424.RAF",
+        "unmodified_working_grid": {
+          "feature_ncc": 0.6803207687809634,
+          "usable_tiles": 9,
+          "median_dx": 0.390792503713584,
+          "median_dy": 0.11559909413327318,
+          "median_abs_dx": 1.1178960643351559,
+          "median_abs_dy": 1.3324833654938857,
+          "p95_shift_norm": 2.539241442700131,
+          "screen_pass": false
+        },
+        "centered_native_size_hypothesis": {
+          "feature_ncc": 0.9279161233842858,
+          "usable_tiles": 9,
+          "median_dx": 0.6262333856138014,
+          "median_dy": 0.028135292833525227,
+          "median_abs_dx": 0.6262333856138014,
+          "median_abs_dy": 0.030270028142865613,
+          "p95_shift_norm": 0.7435288661409929,
+          "screen_pass": false
+        },
+        "historical_geometry_hypothesis": {
+          "feature_ncc": 0.9662309626799583,
+          "usable_tiles": 9,
+          "median_dx": 0.029405512649503862,
+          "median_dy": 0.004888094970738166,
+          "median_abs_dx": 0.029405512649503862,
+          "median_abs_dy": 0.006240914122770391,
+          "p95_shift_norm": 0.10575975726169058,
+          "screen_pass": true
+        }
+      },
+      {
+        "name": "DSCF1426.RAF",
+        "unmodified_working_grid": {
+          "feature_ncc": 0.7940854470991067,
+          "usable_tiles": 9,
+          "median_dx": 0.3521592040708299,
+          "median_dy": -0.0006653180120110846,
+          "median_abs_dx": 1.0989088096818307,
+          "median_abs_dy": 1.281876774816908,
+          "p95_shift_norm": 2.941187606041466,
+          "screen_pass": false
+        },
+        "centered_native_size_hypothesis": {
+          "feature_ncc": 0.908854191489398,
+          "usable_tiles": 9,
+          "median_dx": 0.4288489070266053,
+          "median_dy": 0.06677972579396396,
+          "median_abs_dx": 0.4288489070266053,
+          "median_abs_dy": 0.0679408953839129,
+          "p95_shift_norm": 0.6977537723995568,
+          "screen_pass": true
+        },
+        "historical_geometry_hypothesis": {
+          "feature_ncc": 0.9223064334685012,
+          "usable_tiles": 9,
+          "median_dx": 0.06632310122168406,
+          "median_dy": 0.07535589331192227,
+          "median_abs_dx": 0.06632310122168406,
+          "median_abs_dy": 0.09036491228314958,
+          "p95_shift_norm": 0.17683661572611228,
+          "screen_pass": true
+        }
+      },
+      {
+        "name": "DSCF1428.RAF",
+        "unmodified_working_grid": {
+          "feature_ncc": 0.6440221247800653,
+          "usable_tiles": 9,
+          "median_dx": 0.6053951493622662,
+          "median_dy": -0.006570022091921146,
+          "median_abs_dx": 0.9518078671110004,
+          "median_abs_dy": 1.2592347499140146,
+          "p95_shift_norm": 2.6669901084956122,
+          "screen_pass": false
+        },
+        "centered_native_size_hypothesis": {
+          "feature_ncc": 0.9170877414846969,
+          "usable_tiles": 9,
+          "median_dx": 0.5680856038760567,
+          "median_dy": 0.0720323318796261,
+          "median_abs_dx": 0.5680856038760567,
+          "median_abs_dy": 0.0720323318796261,
+          "p95_shift_norm": 0.6935846601847844,
+          "screen_pass": false
+        },
+        "historical_geometry_hypothesis": {
+          "feature_ncc": 0.9497196022358616,
+          "usable_tiles": 9,
+          "median_dx": 0.04663093544735375,
+          "median_dy": 0.051152072726836195,
+          "median_abs_dx": 0.04663093544735375,
+          "median_abs_dy": 0.051152072726836195,
+          "p95_shift_norm": 0.11805637888540876,
+          "screen_pass": true
+        }
+      },
+      {
+        "name": "DSCF1430.RAF",
+        "unmodified_working_grid": {
+          "feature_ncc": 0.7442942193397768,
+          "usable_tiles": 9,
+          "median_dx": 0.2821145850157336,
+          "median_dy": -0.09103010592156124,
+          "median_abs_dx": 1.0212058886750413,
+          "median_abs_dy": 1.5571659848100694,
+          "p95_shift_norm": 2.6457632875099706,
+          "screen_pass": false
+        },
+        "centered_native_size_hypothesis": {
+          "feature_ncc": 0.8802634362904508,
+          "usable_tiles": 9,
+          "median_dx": 0.48365703425000106,
+          "median_dy": 0.06756182764658547,
+          "median_abs_dx": 0.48365703425000106,
+          "median_abs_dy": 0.10848289683258372,
+          "p95_shift_norm": 0.6876973168284337,
+          "screen_pass": true
+        },
+        "historical_geometry_hypothesis": {
+          "feature_ncc": 0.9049057817108042,
+          "usable_tiles": 9,
+          "median_dx": 0.07383198188969686,
+          "median_dy": 0.06889349086617358,
+          "median_abs_dx": 0.07476050201819362,
+          "median_abs_dy": 0.06889349086617358,
+          "p95_shift_norm": 0.33157741978364846,
+          "screen_pass": true
+        }
+      },
+      {
+        "name": "DSCF1432.RAF",
+        "unmodified_working_grid": {
+          "feature_ncc": 0.7863289729640895,
+          "usable_tiles": 9,
+          "median_dx": 0.6385316578082723,
+          "median_dy": 0.11993748382079161,
+          "median_abs_dx": 1.1299778727676824,
+          "median_abs_dy": 1.435998477933481,
+          "p95_shift_norm": 2.691003528223269,
+          "screen_pass": false
+        },
+        "centered_native_size_hypothesis": {
+          "feature_ncc": 0.9126361340186386,
+          "usable_tiles": 9,
+          "median_dx": 0.6691852870480943,
+          "median_dy": 0.0751799402486597,
+          "median_abs_dx": 0.6691852870480943,
+          "median_abs_dy": 0.0751799402486597,
+          "p95_shift_norm": 0.7522735749111902,
+          "screen_pass": false
+        },
+        "historical_geometry_hypothesis": {
+          "feature_ncc": 0.9398670619052362,
+          "usable_tiles": 9,
+          "median_dx": 0.03854036077964906,
+          "median_dy": 0.08273036470777129,
+          "median_abs_dx": 0.03854036077964906,
+          "median_abs_dy": 0.08273036470777129,
+          "p95_shift_norm": 0.16026551004447234,
+          "screen_pass": true
+        }
+      },
+      {
+        "name": "DSCF1434.RAF",
+        "unmodified_working_grid": {
+          "feature_ncc": 0.7637626409360427,
+          "usable_tiles": 9,
+          "median_dx": 0.3748310298847457,
+          "median_dy": -0.10050823051784619,
+          "median_abs_dx": 1.165251313835256,
+          "median_abs_dy": 1.28994533254928,
+          "p95_shift_norm": 2.819489372282721,
+          "screen_pass": false
+        },
+        "centered_native_size_hypothesis": {
+          "feature_ncc": 0.8501381796330654,
+          "usable_tiles": 9,
+          "median_dx": 0.6262849173420193,
+          "median_dy": 0.06062092571005451,
+          "median_abs_dx": 0.6262849173420193,
+          "median_abs_dy": 0.06062092571005451,
+          "p95_shift_norm": 0.7334226049702709,
+          "screen_pass": false
+        },
+        "historical_geometry_hypothesis": {
+          "feature_ncc": 0.857844703801697,
+          "usable_tiles": 9,
+          "median_dx": 0.10489620054937632,
+          "median_dy": 0.05916697234431467,
+          "median_abs_dx": 0.10489620054937632,
+          "median_abs_dy": 0.06253933409982437,
+          "p95_shift_norm": 0.19268771730220918,
+          "screen_pass": true
+        }
+      },
+      {
+        "name": "DSCF1436.RAF",
+        "unmodified_working_grid": {
+          "feature_ncc": 0.8345944100787727,
+          "usable_tiles": 9,
+          "median_dx": 0.44431145338521105,
+          "median_dy": 0.03918234119575459,
+          "median_abs_dx": 1.0555883116074654,
+          "median_abs_dy": 1.161450313403975,
+          "p95_shift_norm": 2.505917724127922,
+          "screen_pass": false
+        },
+        "centered_native_size_hypothesis": {
+          "feature_ncc": 0.9445416417941809,
+          "usable_tiles": 9,
+          "median_dx": 0.5562355854215753,
+          "median_dy": 0.0451735647224325,
+          "median_abs_dx": 0.5562355854215753,
+          "median_abs_dy": 0.10298696876049007,
+          "p95_shift_norm": 0.6324500738404131,
+          "screen_pass": false
+        },
+        "historical_geometry_hypothesis": {
+          "feature_ncc": 0.9558748894766831,
+          "usable_tiles": 9,
+          "median_dx": 0.07469506790127411,
+          "median_dy": 0.06152037927654419,
+          "median_abs_dx": 0.07469506790127411,
+          "median_abs_dy": 0.09385211498803869,
+          "p95_shift_norm": 0.21944100364206498,
+          "screen_pass": true
+        }
+      },
+      {
+        "name": "DSCF1438.RAF",
+        "unmodified_working_grid": {
+          "feature_ncc": 0.8341335373228871,
+          "usable_tiles": 9,
+          "median_dx": 0.7712639826106056,
+          "median_dy": 0.07676293866072115,
+          "median_abs_dx": 1.3360936266193164,
+          "median_abs_dy": 1.1378964290483964,
+          "p95_shift_norm": 2.8580519859612963,
+          "screen_pass": false
+        },
+        "centered_native_size_hypothesis": {
+          "feature_ncc": 0.9479917867240392,
+          "usable_tiles": 9,
+          "median_dx": 0.4749746266512034,
+          "median_dy": 0.07602671325795995,
+          "median_abs_dx": 0.4749746266512034,
+          "median_abs_dy": 0.07602671325795995,
+          "p95_shift_norm": 0.6902792051967412,
+          "screen_pass": true
+        },
+        "historical_geometry_hypothesis": {
+          "feature_ncc": 0.9519408047955843,
+          "usable_tiles": 9,
+          "median_dx": 0.0710705063654018,
+          "median_dy": 0.14770110217722277,
+          "median_abs_dx": 0.0710705063654018,
+          "median_abs_dy": 0.14770110217722277,
+          "p95_shift_norm": 0.258530989172338,
+          "screen_pass": true
+        }
+      },
+      {
+        "name": "DSCF1440.RAF",
+        "unmodified_working_grid": {
+          "feature_ncc": 0.8751038732824549,
+          "usable_tiles": 9,
+          "median_dx": 0.19723077012540102,
+          "median_dy": 0.04331013222031288,
+          "median_abs_dx": 1.0784038348984097,
+          "median_abs_dy": 1.0875258204518445,
+          "p95_shift_norm": 2.4436555683989045,
+          "screen_pass": false
+        },
+        "centered_native_size_hypothesis": {
+          "feature_ncc": 0.9410683165979067,
+          "usable_tiles": 9,
+          "median_dx": 0.6178080170737132,
+          "median_dy": 0.034611164487557744,
+          "median_abs_dx": 0.6178080170737132,
+          "median_abs_dy": 0.0449443727438279,
+          "p95_shift_norm": 0.7106425272611343,
+          "screen_pass": false
+        },
+        "historical_geometry_hypothesis": {
+          "feature_ncc": 0.9608383543210867,
+          "usable_tiles": 9,
+          "median_dx": 0.0881378105690942,
+          "median_dy": 0.011833293685128865,
+          "median_abs_dx": 0.0982622027568425,
+          "median_abs_dy": 0.057116841510890026,
+          "p95_shift_norm": 0.22255368375961987,
+          "screen_pass": true
+        }
+      }
+    ],
+    "interpretation": "The matching historical geometry gives all nine pairs an alignment-screen pass at work size. The centered-size check still leaves a systematic horizontal residual. The tested window was applied in memory for this measurement. A quantitative workflow can carry this fixed window into its reference contract after validating its scope and downstream acceptance limits."
+  },
+  "approved_pool_timing": {
+    "draft": "training/coordination/.local/dr100-approved-583-capture-ledger-draft.json",
+    "draft_sha256": "361507e2e34f13419d4bdce2e82a85671e4b58dcf5c4947a48f4d7bb06d81ef0",
+    "approved_count": 583,
+    "candidate_count": 9,
+    "recorded_minimum_gaps_seconds": {
+      "fit": 355646,
+      "development": 410933
+    },
+    "required_gap_seconds": 10800,
+    "relative_clock_error_bound_must_be_strictly_below_seconds": 344846,
+    "formal_ledger_present": false,
+    "protected_scope": "unverified",
+    "draft_time_base_verified": false,
+    "formal_checker_refused_unverified_draft": true,
+    "required_evidence": "Supply an independent capture-clock comparison with a conservative error bound over the relevant captures, or credible independently dated bounds tied to the actual candidate and approved captures. The result must establish a cross-pool capture gap strictly greater than 10800 seconds. Record provenance and the receipt digest before running the formal ledger.",
+    "existing_evidence": "The 592 offset-bearing capture rows and server-dated project history corroborate the timeline. The exact RAW identities and actual interval still require independently supported timing evidence."
+  },
+  "protected_clearance": {
+    "scoped_local_attestation_found": false,
+    "required_from_custodian": [
+      "Bind the attestation to the exact nine-candidate manifest digest, an identified version of the protected scope, and the reviewed identity/date coverage.",
+      "Confirm source SHA-256 separation, including candidate-file aliases, from that scope.",
+      "Confirm that capture sessions are disjoint under the strict three-hour rule using a verified time base.",
+      "Return the two outcomes and the attestation provenance only. Keep protected source rows, paths, hashes, and capture times within the custodian's scope."
+    ]
+  },
+  "camera_exports": 0,
+  "protected_access": false,
+  "training_admission": false
+}
