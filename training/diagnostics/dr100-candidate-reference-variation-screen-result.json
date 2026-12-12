@@ -1,0 +1,537 @@
+{
+  "schema": "dr100-candidate-reference-variation-screen-result-v1",
+  "plan_path": "training/diagnostics/dr100-candidate-reference-variation-screen-plan.json",
+  "plan_sha256": "f536f2c9e9444a7f37880c929a4ffdc57864bf9203c646b1153d27145e582f76",
+  "scope": "All 15 pairs of the six exact saved DSCF1424 TIFFs. One scene.",
+  "runtime": {
+    "numpy": "2.3.1",
+    "opencv": "5.0.0",
+    "tifffile": "2026.9.9"
+  },
+  "metric_self_test_max_absolute_error": 4.9498977271467126e-05,
+  "archived_standalone_metric_reproduction_max_absolute_error": 1.1102230246251565e-16,
+  "six_saved_tiff_inputs": [
+    {
+      "label": "First standalone",
+      "file": "calibration-input/dr100-candidate-references/first-conversion/DSCF1424.tif",
+      "tiff_sha256": "c0f153ccb8c824097ccf61814c8d9c8fdc2b1f9311f3f8df691ab984b77c85ef",
+      "rgb_strip_sha256": "f5b50cabace1426cbe531196b7d8dbf4ff72c40a7f2445245f9b62e1212cbe1c",
+      "working_float32_sha256": "44473de9105ea6152db9f3861c4e467dd567ebb9cfb4057207d0bdf31d407821"
+    },
+    {
+      "label": "Batch",
+      "file": "calibration-input/dr100-candidate-references/DSCF1424.tif",
+      "tiff_sha256": "39d4f2de8f3714a20abbd9bf0fd108996781e4b355a4f87b29a24eee8bcdde61",
+      "rgb_strip_sha256": "e5fa5072645824d5c0a5c201960e2bd3d6a3fb62ef8563a8289d6366d11c38d4",
+      "working_float32_sha256": "29855acef2c98298e5a909a4ff564f5bfb3598031213eabf9d74f1c1a8b845b5"
+    },
+    {
+      "label": "Second standalone",
+      "file": "calibration-input/dr100-candidate-references/raf-staging/DSCF1424.tif",
+      "tiff_sha256": "ba504a128985c11fb10f843e3acf34f6486df56e6c1fc20213d0869654dde197",
+      "rgb_strip_sha256": "58b1a1ef6e8d0b0fa83971cd960a13168d49dfbf4a367ba1262d4084c0e1f516",
+      "working_float32_sha256": "3b3828d38e5ac937540a16b516536d86c9d4e2c614cef3358db9a1a724d21f78"
+    },
+    {
+      "label": "Fresh standalone A",
+      "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-a/DSCF1424.tif",
+      "tiff_sha256": "a5953d16286e5992e9ab897507f8ec7bab591aba5d64072045f586a97b7ed7a7",
+      "rgb_strip_sha256": "39e645823861593062d7f38584e67b5c13801bbc7f05982d7bbfb30f66daeb37",
+      "working_float32_sha256": "6a87880a3c50e79617c256bfb3464a6a656cee9023524978aa452de4e59e1112"
+    },
+    {
+      "label": "Fresh standalone B",
+      "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-b/DSCF1424.tif",
+      "tiff_sha256": "1ffe1d4ee369b2ceac33103c010bdf9cdcda2bfe65d080849b1e6672fb960a1b",
+      "rgb_strip_sha256": "4e37f5f32d312a768bd965ee1b9335fad9d9717476c24f003cd002f0f6863f42",
+      "working_float32_sha256": "1e5e4574c3e30e5b24089c9f5845e90d316e0f0e90d0c1215604202794b897ae"
+    },
+    {
+      "label": "Same-Mac standalone",
+      "file": "calibration-input/dr100-candidate-references/host-stability-test/same-mac-7ocj8b1b/DSCF1424.tif",
+      "tiff_sha256": "d6750202cc6b12b1f1acc7fcacceeb40d6a0c32387b1e113033d7fe4a4f99713",
+      "rgb_strip_sha256": "74f9b61d72b1c3aec63bdaceebc8d5cb04e806a05cd1c0a90ea8207a8fcae373",
+      "working_float32_sha256": "205291c5f472ec16ea9b0049afaa0b911933ff6edc41004dd61224bf6660041f"
+    }
+  ],
+  "working_dimensions_wh": [
+    1026,
+    1536
+  ],
+  "screen_caps_delta_e00": {
+    "mean": 0.25,
+    "p95": 0.5,
+    "p99_9": 0.8
+  },
+  "pixel_local_cap_delta_e00": 1,
+  "summary": {
+    "pairs_checked": 15,
+    "coarse_working_screen_pairs_passed": 15,
+    "pointwise_working_screen_pairs_passed": 0,
+    "native_exact_pairs_passed": 0,
+    "mean_working_delta_e00_range": [
+      0.07385025179495601,
+      0.07397008419372869
+    ],
+    "p95_working_delta_e00_range": [
+      0.16647856640465292,
+      0.1670387493059055
+    ],
+    "p99_9_working_delta_e00_range": [
+      0.3068037000197498,
+      0.30967415090323974
+    ],
+    "maximum_working_delta_e00_range": [
+      1.2638078267921438,
+      3.1231926185927428
+    ],
+    "pixels_above_1_delta_e00_range": [
+      2,
+      22
+    ],
+    "largest_8_connected_above_cap_region_pixels": 7,
+    "native_changed_pixel_fraction_range": [
+      0.9040053743023675,
+      0.9041525814011805
+    ],
+    "native_maximum_code_delta_range": [
+      6892,
+      9360
+    ],
+    "one_score_linear_rgb_l1_shift_bound": 0.0002953950399854824,
+    "two_score_linear_rgb_l1_shift_bound": 0.0005907900799709647,
+    "worst_working_pair_by_max": [
+      "First standalone",
+      "Second standalone"
+    ]
+  },
+  "pairs": [
+    {
+      "exports": [
+        "First standalone",
+        "Batch"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07387657221590066,
+        "p50": 0.06329098870154835,
+        "p95": 0.16675621754093814,
+        "p99": 0.22765680022765009,
+        "p99_9": 0.3090776888577833,
+        "max": 3.098400041418775
+      },
+      "maximum_working_xy": [
+        33,
+        246
+      ],
+      "working_pixels_above_local_cap": 15,
+      "largest_8_connected_above_cap_region_pixels": 7,
+      "working_mean_absolute_linear_rgb_delta": 0.0002950276756031857,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005900553512063714,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35994610,
+      "changed_native_fraction": 0.9040542758927768,
+      "maximum_absolute_native_16bit_code_delta": 8117,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "First standalone",
+        "Second standalone"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07391343874847181,
+        "p50": 0.06328621493059791,
+        "p95": 0.16661898851179807,
+        "p99": 0.22720870055380776,
+        "p99_9": 0.30867431240904747,
+        "max": 3.1231926185927428
+      },
+      "maximum_working_xy": [
+        33,
+        246
+      ],
+      "working_pixels_above_local_cap": 22,
+      "largest_8_connected_above_cap_region_pixels": 7,
+      "working_mean_absolute_linear_rgb_delta": 0.0002953950399854824,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005907900799709647,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35994187,
+      "changed_native_fraction": 0.904043651664352,
+      "maximum_absolute_native_16bit_code_delta": 8942,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "First standalone",
+        "Fresh standalone A"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07390035502582407,
+        "p50": 0.06336459638636954,
+        "p95": 0.16653724991926364,
+        "p99": 0.22732367558042224,
+        "p99_9": 0.3081123840873355,
+        "max": 3.1003891713257024
+      },
+      "maximum_working_xy": [
+        33,
+        246
+      ],
+      "working_pixels_above_local_cap": 10,
+      "largest_8_connected_above_cap_region_pixels": 7,
+      "working_mean_absolute_linear_rgb_delta": 0.0002952298582720257,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005904597165440514,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35992663,
+      "changed_native_fraction": 0.9040053743023675,
+      "maximum_absolute_native_16bit_code_delta": 8927,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "First standalone",
+        "Fresh standalone B"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07385025179495601,
+        "p50": 0.06329131083860028,
+        "p95": 0.16647856640465292,
+        "p99": 0.22707635372243462,
+        "p99_9": 0.30789801502149144,
+        "max": 3.113699809660261
+      },
+      "maximum_working_xy": [
+        33,
+        246
+      ],
+      "working_pixels_above_local_cap": 19,
+      "largest_8_connected_above_cap_region_pixels": 7,
+      "working_mean_absolute_linear_rgb_delta": 0.00029519682034027706,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005903936406805541,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35997096,
+      "changed_native_fraction": 0.9041167152116045,
+      "maximum_absolute_native_16bit_code_delta": 9119,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "First standalone",
+        "Same-Mac standalone"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07394116970846909,
+        "p50": 0.06331983150375695,
+        "p95": 0.16687229886799684,
+        "p99": 0.22783519524937426,
+        "p99_9": 0.3083228982958401,
+        "max": 3.0895531245935164
+      },
+      "maximum_working_xy": [
+        33,
+        246
+      ],
+      "working_pixels_above_local_cap": 17,
+      "largest_8_connected_above_cap_region_pixels": 6,
+      "working_mean_absolute_linear_rgb_delta": 0.000295332241471578,
+      "two_score_linear_rgb_l1_shift_bound": 0.000590664482943156,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35993028,
+      "changed_native_fraction": 0.9040145417807955,
+      "maximum_absolute_native_16bit_code_delta": 7982,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Batch",
+        "Second standalone"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07392137071202659,
+        "p50": 0.06339101582328747,
+        "p95": 0.1665982713639741,
+        "p99": 0.22754362852451024,
+        "p99_9": 0.30967415090323974,
+        "max": 1.844356620874024
+      },
+      "maximum_working_xy": [
+        46,
+        196
+      ],
+      "working_pixels_above_local_cap": 10,
+      "largest_8_connected_above_cap_region_pixels": 6,
+      "working_mean_absolute_linear_rgb_delta": 0.00029526737089191396,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005905347417838279,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35994360,
+      "changed_native_fraction": 0.904047996797963,
+      "maximum_absolute_native_16bit_code_delta": 9183,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Batch",
+        "Fresh standalone A"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07389632239824195,
+        "p50": 0.06336328192568247,
+        "p95": 0.16671997528089638,
+        "p99": 0.22736903139260015,
+        "p99_9": 0.30757694711319356,
+        "max": 1.4744064848784386
+      },
+      "maximum_working_xy": [
+        229,
+        726
+      ],
+      "working_pixels_above_local_cap": 7,
+      "largest_8_connected_above_cap_region_pixels": 3,
+      "working_mean_absolute_linear_rgb_delta": 0.0002948654053563455,
+      "two_score_linear_rgb_l1_shift_bound": 0.000589730810712691,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35995039,
+      "changed_native_fraction": 0.9040650508194771,
+      "maximum_absolute_native_16bit_code_delta": 9168,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Batch",
+        "Fresh standalone B"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07389650861686546,
+        "p50": 0.06328893629429078,
+        "p95": 0.1668824278766509,
+        "p99": 0.22806783565866273,
+        "p99_9": 0.3079463226373532,
+        "max": 1.379154715704487
+      },
+      "maximum_working_xy": [
+        188,
+        756
+      ],
+      "working_pixels_above_local_cap": 5,
+      "largest_8_connected_above_cap_region_pixels": 3,
+      "working_mean_absolute_linear_rgb_delta": 0.0002950221116432505,
+      "two_score_linear_rgb_l1_shift_bound": 0.000590044223286501,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35998524,
+      "changed_native_fraction": 0.9041525814011805,
+      "maximum_absolute_native_16bit_code_delta": 9360,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Batch",
+        "Same-Mac standalone"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07396226851168818,
+        "p50": 0.06340606760411224,
+        "p95": 0.16696890090569158,
+        "p99": 0.22772144554279433,
+        "p99_9": 0.3085200716623855,
+        "max": 1.2638078267921438
+      },
+      "maximum_working_xy": [
+        102,
+        557
+      ],
+      "working_pixels_above_local_cap": 3,
+      "largest_8_connected_above_cap_region_pixels": 3,
+      "working_mean_absolute_linear_rgb_delta": 0.00029494678971136074,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005898935794227215,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35997303,
+      "changed_native_fraction": 0.9041219143021103,
+      "maximum_absolute_native_16bit_code_delta": 7752,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Second standalone",
+        "Fresh standalone A"
+      ],
+      "working_delta_e00": {
+        "mean": 0.0739135184200858,
+        "p50": 0.06337105721044647,
+        "p95": 0.1667759917917138,
+        "p99": 0.22752316704985634,
+        "p99_9": 0.3068037000197498,
+        "max": 1.8629894807501366
+      },
+      "maximum_working_xy": [
+        46,
+        196
+      ],
+      "working_pixels_above_local_cap": 12,
+      "largest_8_connected_above_cap_region_pixels": 6,
+      "working_mean_absolute_linear_rgb_delta": 0.00029500493933973585,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005900098786794717,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35993198,
+      "changed_native_fraction": 0.9040188115652689,
+      "maximum_absolute_native_16bit_code_delta": 6892,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Second standalone",
+        "Fresh standalone B"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07397008419372869,
+        "p50": 0.06339235675612223,
+        "p95": 0.1670387493059055,
+        "p99": 0.2276730964152612,
+        "p99_9": 0.3073914708217534,
+        "max": 1.8572169511058736
+      },
+      "maximum_working_xy": [
+        46,
+        196
+      ],
+      "working_pixels_above_local_cap": 11,
+      "largest_8_connected_above_cap_region_pixels": 6,
+      "working_mean_absolute_linear_rgb_delta": 0.0002952863282364699,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005905726564729398,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35996278,
+      "changed_native_fraction": 0.904096170013374,
+      "maximum_absolute_native_16bit_code_delta": 7509,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Second standalone",
+        "Same-Mac standalone"
+      ],
+      "working_delta_e00": {
+        "mean": 0.0739309196479138,
+        "p50": 0.06336445224579176,
+        "p95": 0.16683532487329444,
+        "p99": 0.22729486751992461,
+        "p99_9": 0.30721971657803915,
+        "max": 1.8245152343093651
+      },
+      "maximum_working_xy": [
+        46,
+        196
+      ],
+      "working_pixels_above_local_cap": 12,
+      "largest_8_connected_above_cap_region_pixels": 6,
+      "working_mean_absolute_linear_rgb_delta": 0.0002952785858362146,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005905571716724292,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35993773,
+      "changed_native_fraction": 0.9040332534833404,
+      "maximum_absolute_native_16bit_code_delta": 8957,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Fresh standalone A",
+        "Fresh standalone B"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07389460662661389,
+        "p50": 0.06330941530670657,
+        "p95": 0.166889522796142,
+        "p99": 0.22745640564442318,
+        "p99_9": 0.30752180037843524,
+        "max": 1.458641383952444
+      },
+      "maximum_working_xy": [
+        229,
+        726
+      ],
+      "working_pixels_above_local_cap": 8,
+      "largest_8_connected_above_cap_region_pixels": 3,
+      "working_mean_absolute_linear_rgb_delta": 0.0002949128358775477,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005898256717550954,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35996938,
+      "changed_native_fraction": 0.9041127468236823,
+      "maximum_absolute_native_16bit_code_delta": 7464,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Fresh standalone A",
+        "Same-Mac standalone"
+      ],
+      "working_delta_e00": {
+        "mean": 0.07392984821126566,
+        "p50": 0.06333945728243984,
+        "p95": 0.1669172908542282,
+        "p99": 0.2277985230883082,
+        "p99_9": 0.3087413359630021,
+        "max": 1.5131963794337733
+      },
+      "maximum_working_xy": [
+        230,
+        727
+      ],
+      "working_pixels_above_local_cap": 10,
+      "largest_8_connected_above_cap_region_pixels": 5,
+      "working_mean_absolute_linear_rgb_delta": 0.00029514721277152306,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005902944255430461,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35994161,
+      "changed_native_fraction": 0.9040429986384914,
+      "maximum_absolute_native_16bit_code_delta": 8942,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    },
+    {
+      "exports": [
+        "Fresh standalone B",
+        "Same-Mac standalone"
+      ],
+      "working_delta_e00": {
+        "mean": 0.0739404843264867,
+        "p50": 0.06334098320180745,
+        "p95": 0.16686991491255349,
+        "p99": 0.22789602720174515,
+        "p99_9": 0.30760674881416405,
+        "max": 1.373601938271938
+      },
+      "maximum_working_xy": [
+        188,
+        756
+      ],
+      "working_pixels_above_local_cap": 2,
+      "largest_8_connected_above_cap_region_pixels": 1,
+      "working_mean_absolute_linear_rgb_delta": 0.00029495206808018403,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005899041361603681,
+      "native_rgb_exact": false,
+      "changed_native_pixels": 35998258,
+      "changed_native_fraction": 0.9041459004442987,
+      "maximum_absolute_native_16bit_code_delta": 9134,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false
+    }
+  ],
+  "coarse_working_diagnostic": "passed_for_this_scene",
+  "pointwise_working_diagnostic": "failed_for_this_scene",
+  "native_exact_repeatability": "failed_for_this_scene",
+  "reference_qualification": "held",
+  "training_admission": false,
+  "protected_access": false,
+  "camera_exports": 0
+}
