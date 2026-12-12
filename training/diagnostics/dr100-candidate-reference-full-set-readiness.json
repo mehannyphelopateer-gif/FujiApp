@@ -1,0 +1,249 @@
+{
+  "schema": "dr100-candidate-reference-full-set-readiness-v1",
+  "scope": "Nine pinned acquisition TIFFs and their approved metadata. Media inventory is limited to the camera-reference directory.",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-exact-repeat-plan.json": "55c605358d7ff967e869949bf29e3c50a1237221580d910499294ca140b0f386",
+    "training/diagnostics/dr100-candidate-input-manifest.json": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+    "training/diagnostics/dr100-candidate-input-verification.json": "5814a098358418481e7b2aa14b660ed5757f6cb4e524435e7f2d2d0974bfc8ab",
+    "training/diagnostics/dr100-candidate-reference-variation-screen-result.json": "295f7a617e4d16fe2191c01de9c83b262a34116ea72cbeba8ac2c501b0d57561",
+    "training/diagnostics/dr100-candidate-capture-publication-timing.json": "269e16c56ebd154a699ce9b6978d0fe606905ac2101f371692af9db740e90ebd",
+    "training/target_tiff.py": "58c8742603373081391e4d2613d05ff8b29dfdd7e9264c0a09caf07668095e52"
+  },
+  "runtime": {
+    "opencv": "5.0.0",
+    "numpy": "2.3.1",
+    "tifffile": "2026.9.9"
+  },
+  "coverage": {
+    "acquisition_tiffs_verified": 9,
+    "scenes_with_saved_repeats": 1,
+    "scenes_with_only_one_tiff": 8,
+    "matching_tiffs_in_scoped_inventory": 14,
+    "unaccounted_tiff_paths": []
+  },
+  "method": "Reverified structural metadata, locked recipe, ICC, and recorded native RGB and file digests. Decoded each verified primary TIFF page to linear sRGB, applied orientation, and resized to the dimensions in the pinned G scene seal. Stored working pixel digests only.",
+  "staging": {
+    "scenes_with_missing_repeat_prepared": 8,
+    "fresh_folders_with_verified_fp2": 16,
+    "check": "The eight single-export scenes each have two empty output slots holding the named source and a checksum-matched FP2. Source-file bytes in these slots were outside this check."
+  },
+  "geometry": "TIFF and G dimensions were compared from existing receipts and sealed metadata. Pixel registration remains unverified.",
+  "rows": [
+    {
+      "name": "DSCF1424.RAF",
+      "reference": "calibration-input/dr100-candidate-references/DSCF1424.tif",
+      "whole_tiff_sha256": "39d4f2de8f3714a20abbd9bf0fd108996781e4b355a4f87b29a24eee8bcdde61",
+      "rgb_strip_sha256": "e5fa5072645824d5c0a5c201960e2bd3d6a3fb62ef8563a8289d6366d11c38d4",
+      "output_profile_sha256": "77ae3a5604ce36f306fd274e85af26939447fbb71817ac13807b3fb2cec89227",
+      "reference_oriented_native_wh": [
+        5152,
+        7728
+      ],
+      "input_oriented_native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "working_linear_rgb_sha256": "29855acef2c98298e5a909a4ff564f5bfb3598031213eabf9d74f1c1a8b845b5",
+      "working_finite_and_nonconstant": true,
+      "recorded_tiff_exports": 6,
+      "repeat_evidence": "coarse_working_pass_pixelwise_and_exact_fail"
+    },
+    {
+      "name": "DSCF1426.RAF",
+      "reference": "calibration-input/dr100-candidate-references/DSCF1426.tif",
+      "whole_tiff_sha256": "1c9d3cd4585fdc484f2e172c9b96f9e120f565fd834196ab9c0b43731fef63c1",
+      "rgb_strip_sha256": "0abd225be8878a4212277a782cf7afc284afb309dd5a8f64a5e5bfcfc6fb3923",
+      "output_profile_sha256": "46e2ac6142e74f381b744de7b98140f70dd7d5cb8a394e75758469202bdfb772",
+      "reference_oriented_native_wh": [
+        5152,
+        7728
+      ],
+      "input_oriented_native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "working_linear_rgb_sha256": "9366a53d4c1b54d81cecd3f9a6d8a5eadc0495261558679cabeaec95f8d5fc14",
+      "working_finite_and_nonconstant": true,
+      "recorded_tiff_exports": 1,
+      "repeat_evidence": "one_saved_export_no_repeat_comparison"
+    },
+    {
+      "name": "DSCF1428.RAF",
+      "reference": "calibration-input/dr100-candidate-references/DSCF1428.tif",
+      "whole_tiff_sha256": "b6d5b29a6b09943843d2a17a233d21499932b2003ada58f6f7e265d23c7ae1c5",
+      "rgb_strip_sha256": "3f0fbd1b98b502acf86d674108849ff2d30fa7704c453452e9ccf423048a2749",
+      "output_profile_sha256": "bcef9e3467467365cc12b21888a76e00ec20e0a60d55175de25a5ee226c28095",
+      "reference_oriented_native_wh": [
+        5152,
+        7728
+      ],
+      "input_oriented_native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "working_linear_rgb_sha256": "89a7ce9c9224f32a353353ab9d085339754e398903d3944f3f886c8015186505",
+      "working_finite_and_nonconstant": true,
+      "recorded_tiff_exports": 1,
+      "repeat_evidence": "one_saved_export_no_repeat_comparison"
+    },
+    {
+      "name": "DSCF1430.RAF",
+      "reference": "calibration-input/dr100-candidate-references/DSCF1430.tif",
+      "whole_tiff_sha256": "578a59a221597328526f8d5ef230e29b9e5fe11376e46cfada59468300d5cedf",
+      "rgb_strip_sha256": "b9eda61b88449c2c8d4037e7e1769f581e981b08de8041b421045dd4509bc138",
+      "output_profile_sha256": "56bf1237704fcd490ff137fc2fc98b09c24c25500850fa3a60f87b5a58a7aefd",
+      "reference_oriented_native_wh": [
+        5152,
+        7728
+      ],
+      "input_oriented_native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "working_linear_rgb_sha256": "9c097f9edc01df20478b07babbcff7231685d4ea21bbf9fed60e5c8500c1dd6c",
+      "working_finite_and_nonconstant": true,
+      "recorded_tiff_exports": 1,
+      "repeat_evidence": "one_saved_export_no_repeat_comparison"
+    },
+    {
+      "name": "DSCF1432.RAF",
+      "reference": "calibration-input/dr100-candidate-references/DSCF1432.tif",
+      "whole_tiff_sha256": "43d8c93419ba4c6853b8581456567dd22a53c61527fc7da31809715ea2e5f617",
+      "rgb_strip_sha256": "8afe33dd90ee1e3d054bd6a9e25bdea9933833ad3cf93feb857f067403fa5d80",
+      "output_profile_sha256": "a11b8cb0cc8fdbf2f2ea33ea2daea3e894feb2f39dc4d2f3ba56c3d59a200741",
+      "reference_oriented_native_wh": [
+        5152,
+        7728
+      ],
+      "input_oriented_native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "working_linear_rgb_sha256": "2b01eac5dd0741a4ee125760688973173f4f431eeff7e3fb37a5b0d8e4ec7cd7",
+      "working_finite_and_nonconstant": true,
+      "recorded_tiff_exports": 1,
+      "repeat_evidence": "one_saved_export_no_repeat_comparison"
+    },
+    {
+      "name": "DSCF1434.RAF",
+      "reference": "calibration-input/dr100-candidate-references/DSCF1434.tif",
+      "whole_tiff_sha256": "005fdceb5497aaa7bc0615f97bb3e14bd2765ae50c980ef721675ea3920118cd",
+      "rgb_strip_sha256": "2f9f3202314ed9ade5407b02c3eb6db5c91b42dad5647ddfa07d5b688f966ade",
+      "output_profile_sha256": "a4bcbc9ab83b68bb9953220cc64e8c016cbd1d990f69b7721255d0d2118004b0",
+      "reference_oriented_native_wh": [
+        5152,
+        7728
+      ],
+      "input_oriented_native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "working_linear_rgb_sha256": "442c1110752a6758f2c52db922ebfaf724c4d4deca03ad24cb49b3622b8c8c21",
+      "working_finite_and_nonconstant": true,
+      "recorded_tiff_exports": 1,
+      "repeat_evidence": "one_saved_export_no_repeat_comparison"
+    },
+    {
+      "name": "DSCF1436.RAF",
+      "reference": "calibration-input/dr100-candidate-references/DSCF1436.tif",
+      "whole_tiff_sha256": "2ef7313ed56ea132638b4c84cbe0f74949d601e6f0e469effa1aa0219a1a1365",
+      "rgb_strip_sha256": "3ace1f6320958541d48bd3e2f805b19ba91a071c00042668888f346a7a2b0394",
+      "output_profile_sha256": "bd6ff5abd558c62f67241d6e95fada6e9cf63fe5eabfe7e50f7fbc7b36e52aca",
+      "reference_oriented_native_wh": [
+        5152,
+        7728
+      ],
+      "input_oriented_native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "working_linear_rgb_sha256": "3ba19e7bedae61764f30dc7785649a89778701755bd17b84aceea6cef6a91650",
+      "working_finite_and_nonconstant": true,
+      "recorded_tiff_exports": 1,
+      "repeat_evidence": "one_saved_export_no_repeat_comparison"
+    },
+    {
+      "name": "DSCF1438.RAF",
+      "reference": "calibration-input/dr100-candidate-references/DSCF1438.tif",
+      "whole_tiff_sha256": "040fb3237f3b2f94a4bf25675a3f52d5a639acfc16278d53facd3d2c89668ad8",
+      "rgb_strip_sha256": "dcdd759b1bc35568c3028c701061d7fb21f521e49e9956b6417b010c78429750",
+      "output_profile_sha256": "235532cefc8c0d004b5d7e14dfbad8bca9cf8067bb5554f2f4d2785f29a14c3c",
+      "reference_oriented_native_wh": [
+        5152,
+        7728
+      ],
+      "input_oriented_native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "working_linear_rgb_sha256": "72017a8fde75d31db200324e56fcaa727c385598b1b93e02ae48b840d499d1c9",
+      "working_finite_and_nonconstant": true,
+      "recorded_tiff_exports": 1,
+      "repeat_evidence": "one_saved_export_no_repeat_comparison"
+    },
+    {
+      "name": "DSCF1440.RAF",
+      "reference": "calibration-input/dr100-candidate-references/DSCF1440.tif",
+      "whole_tiff_sha256": "924176b6dc7d9a527fca53e3f99e642b6fdf56adab9766dd3066268eac92a21a",
+      "rgb_strip_sha256": "404aadeda5c5eabb2375eac0076299e35b02ed24d18851c8a6d19b4b07cb256c",
+      "output_profile_sha256": "64abeaa9324c568f3d7d1fef34ab851f6aa1d2ab48ab993529f7a4a0b0e091ef",
+      "reference_oriented_native_wh": [
+        5152,
+        7728
+      ],
+      "input_oriented_native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "working_linear_rgb_sha256": "a1813ef2ba5af548d553ffba8a498f2470bad9489174d5bb503c85c825055532",
+      "working_finite_and_nonconstant": true,
+      "recorded_tiff_exports": 1,
+      "repeat_evidence": "one_saved_export_no_repeat_comparison"
+    }
+  ],
+  "remaining": {
+    "diagnostic_repeatability": "The existing whole-frame limits were met on 15 pairs for one scene. Eight additional scenes need repeat evidence before making a nine-scene claim.",
+    "quantitative_use": "Eligibility for a quantitative downstream decision requires an error budget for that decision and confirmation of fine spatial alignment if the metric uses corresponding pixels. Exact RGB repeatability failed.",
+    "data_boundary": "The documentary timing evidence still leaves formal capture-time clearance pending. Protected source and capture-session separation await a custodian attestation."
+  },
+  "status": "held",
+  "training_admission": false,
+  "protected_access": false,
+  "camera_exports": 0
+}
