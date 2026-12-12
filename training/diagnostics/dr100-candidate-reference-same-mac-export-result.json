@@ -1,0 +1,50 @@
+{
+  "schema": "dr100-candidate-reference-same-mac-export-result-v1",
+  "status": "one_export_verified_exact_repeatability_failed",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-host-isolation-plan.json": "bfd8fedf831d7a91d53834a28cc856ded764bfe44f0a6f6f1b2e7c965e03ad3a",
+    "training/diagnostics/dr100-candidate-reference-repeat-receipt-census.json": "798acda74c6a442b842deca686f00237d8e234ce9bf8ca3e0ba1e9f89fbe3243"
+  },
+  "source": {
+    "file_name": "DSCF1424.RAF",
+    "sha256": "1cc1634a1422884f035e055007ccf7e33945775fd5c91cbf8b03af85820df814",
+    "input_profile_sha256": "1b726b3e063119d64513aa978a96d2fc0c7b5693619c4fc49c9ca16011fbdf4a"
+  },
+  "observed_environment": {
+    "camera": "FUJIFILM X100VI",
+    "firmware": "1.32",
+    "software": "FUJIFILM X RAW STUDIO 1.28.0",
+    "macos": "27.0.1"
+  },
+  "operation": "The user clicked Convert after the app had been pointed at the isolated folder. The saved TIFF and FP4 were independently verified. The archive copies match the original outputs byte for byte.",
+  "saved_tiff_mtime_utc": "2026-12-12T03:04:52.947174+00:00",
+  "output": {
+    "tiff": {
+      "file": "calibration-input/dr100-candidate-references/host-stability-test/same-mac-7ocj8b1b/DSCF1424.tif",
+      "bytes": 244526912,
+      "sha256": "d6750202cc6b12b1f1acc7fcacceeb40d6a0c32387b1e113033d7fe4a4f99713"
+    },
+    "profile": {
+      "file": "calibration-input/dr100-candidate-references/host-stability-test/same-mac-7ocj8b1b/DSCF1424.FP4",
+      "bytes": 1936,
+      "sha256": "77ae3a5604ce36f306fd274e85af26939447fbb71817ac13807b3fb2cec89227"
+    },
+    "width": 7728,
+    "height": 5152,
+    "bits_per_sample": [
+      16,
+      16,
+      16
+    ],
+    "native_rgb_strip_sha256": "74f9b61d72b1c3aec63bdaceebc8d5cb04e806a05cd1c0a90ea8207a8fcae373",
+    "pinned_tiff_and_profile_checks_passed": true
+  },
+  "native_repeat": {
+    "prior_outputs_compared": 5,
+    "prior_rgb_digests_matched": 0,
+    "distinct_archived_rgb_digests_including_this_export": 6
+  },
+  "disposition": "One export completed on this Mac. The exact-match hold remains in effect. An intended downstream decision and an independently justified error budget are needed before evaluating a tolerance. Capture-time and protected-scope clearance remain separate.",
+  "training_admission": false,
+  "protected_access": false
+}
