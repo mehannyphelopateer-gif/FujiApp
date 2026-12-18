@@ -1,0 +1,43 @@
+{
+  "schema": "dr100-candidate-documented-gap-clearance-v1",
+  "verification_date": "2026-12-17",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-capture-publication-timing.json": "269e16c56ebd154a699ce9b6978d0fe606905ac2101f371692af9db740e90ebd",
+    "training/diagnostics/dr100-candidate-reference-alignment-and-clearance.json": "68dbb2e21df39a0a09e1586db1dbe3c020ecf2edff9a1e7b4877114fce2df3d1",
+    "training/diagnostics/matched-gamma-training-manifest-v2.json": "ff0fad18b4fd6ca9e8ca36e728e526b95bf975b6dd07f88da844db50089e62b2",
+    "training/diagnostics/dr100-candidate-input-manifest.json": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+    "training/coordination/.local/dr100-approved-583-capture-ledger-draft.json": "361507e2e34f13419d4bdce2e82a85671e4b58dcf5c4947a48f4d7bb06d81ef0"
+  },
+  "firsthand_evidence": {
+    "source": "User in the current FujiApp Codex project chat, on December 17, responding to the question whether the original batch was taken on November 16 and the reshoot on November 17.",
+    "confirmation": "Yes, I took them on those dates.",
+    "calendar_basis": "America/New_York, the timezone used in the preceding dated chat review.",
+    "corroboration": "The November 16 checklist was requested at 12:10 p.m. Eastern, the photographer confirmed completion at 4:59 p.m. and transfer at 5:06 p.m. The server-published first-attempt report followed at 5:07 p.m.; the November 17 project chat confirms the reshoot was completed. The existing publication receipt ties the current roster and the original batch history to these records.",
+    "method": "Use full-day lower bounds from the photographer's confirmation, and independent server-publication upper bounds for the preceding known source pool. This is the documented date/boundary route in the original support-data proposal and later alignment receipt."
+  },
+  "approved_pool": {
+    "source_sha256_separation": "pass",
+    "capture_gap_strictly_greater_than_three_hours": "pass",
+    "latest_documented_upper_bound": "2026-11-13T15:51:18+00:00",
+    "earliest_candidate_calendar_bound": "2026-11-16T00:00:00-05:00",
+    "conservative_capture_gap_lower_bound_seconds": 220122,
+    "coverage": "The server-dated survey contains all 583 current approved names. The archived and recent approved metadata crosschecks bind the same roster and dates; historical publications did not contain matching full original-file hashes.",
+    "ledger_timing_basis": "The offset-bearing ledger records camera timestamps. Its time-base verification is for the three-hour separation decision, supported by independently anchored chronological bounds. Exact historical clock accuracy remains unmeasured."
+  },
+  "protected_attestation": {
+    "verifier": "Codex acting under the user's explicit dr100Eval metadata and local RAW checksum authorization.",
+    "scope": "dr100Eval accepted attempt",
+    "opaque_scope_version": "aaa88c4373d833f4e382ac9e071dd43a173d05ef52f217d6f956183e617a24e5",
+    "scope_version_method": "SHA-256 commitment to the ordered manifest, source-path roster and saved EXIF metadata bytes with the dr100Eval-scope-v1 domain prefix; source-level values are retained within the protected boundary.",
+    "source_sha256_separation_including_documented_aliases": "pass",
+    "minimum_capture_gap_strictly_greater_than_three_hours": "pass",
+    "identity_and_time_coverage_complete": true,
+    "identity_verification": "Manifest, source paths and metadata rosters matched exactly. Each original was streamed through SHA-256 locally with stable file identity checks; documented per-shoot and staging symlinks resolved to those originals. All hashes were disjoint from the pinned candidate hashes.",
+    "time_verification": "Bounded capture tag extraction agreed with the saved EXIF and photographer-confirmed shoot dates. The candidate batch's server-dated publication and the next calendar day's lower bound establish the required gap independently of the embedded clock.",
+    "other_protected_scopes": "unverified"
+  },
+  "interpretation": "The approved-pool and dr100Eval separation decisions pass on documented chronological bounds and source identity. Exact clock accuracy was not measured. Reference repeatability, remaining applicable protected scopes, a new study purpose and eligibility remain open. Training admission is false.",
+  "camera_exports": 0,
+  "protected_pixels_decoded": false,
+  "training_admission": false
+}
