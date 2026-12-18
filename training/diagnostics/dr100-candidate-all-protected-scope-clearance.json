@@ -1,0 +1,84 @@
+{
+  "schema": "dr100-candidate-all-protected-scope-clearance-v1",
+  "verification_date": "2026-12-17",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-documented-gap-clearance.json": "7d21c3715916b2fdd5aebf4dfe63cc4a695cd16fcce6b7e8e0cc4eb341858812",
+    "training/diagnostics/dr100-candidate-input-manifest.json": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+    "training/diagnostics/dr100-candidate-capture-publication-timing.json": "269e16c56ebd154a699ce9b6978d0fe606905ac2101f371692af9db740e90ebd",
+    "training/diagnostics/provia-color-pilot-plan.json": "8dac1a02baa884bbc0aa1040e05f87c03fd746bd3fe3f581c8b9a6afc0355df1"
+  },
+  "authorization": "User explicitly authorized local read-only source checksum, documented alias and capture-metadata verification for K, T8, monitor and finalHeldOut. Prior authorization and attestation cover dr100Eval.",
+  "source_scope": "The exact nine pinned candidate hashes and the four protected rosters fixed by the corpus and original K/T8 selection metadata. The earlier authorized scope covers dr100Eval.",
+  "verification": {
+    "identity": "The corpus and K/T8 snapshots agreed with the prior study plan binding. The current protected roster identities and session metadata matched the pre-DR backup. Original trip-library sources, recorded shoot-folder paths, EXIF archive paths where present and documented batch aliases were resolved locally. SHA-256 was computed on each distinct physical RAW with file identity and size checked around the read. All documented copies agreed within each source and all source hashes were disjoint from the candidate hashes. Metadata snapshots remained unchanged.",
+    "timing": "Fresh bounded EXIF capture-time reads had explicit offsets. K, T8 and monitor dates agreed with the stored tag records and their names, sessions, trip and ISO matched independently dated historical exposure-survey records in the November 13 server-published commit. The final-held-out roster matched the historical single-session definition in the same independently dated document and the current original capture dates. All recorded captures preceded that publication. The photographer-confirmed candidate calendar date establishes a conservative gap strictly exceeding three hours. The verdict is based on the documented chronological bounds and consistent metadata rather than a second-precision clock calibration.",
+    "scope_version_method": "The opaque commitments are SHA-256 domain-separated fingerprints of the corpus and, where applicable, the K/T8 selection metadata. The prior receipt defines the DR100 evaluation fingerprint.",
+    "protected_values_retained_locally": true
+  },
+  "approved_pool": {
+    "source_sha256_separation": "pass",
+    "minimum_capture_gap_strictly_greater_than_three_hours": "pass"
+  },
+  "protected_scopes": [
+    {
+      "scope": "K",
+      "opaque_scope_version": "871aec153654970aea05e51e7120aba508d6c5bbfcb77c811fd2d4760cc7e892",
+      "source_sha256_separation": "pass",
+      "minimum_capture_gap_strictly_greater_than_three_hours": "pass",
+      "source_and_alias_coverage_complete": true,
+      "documented_alias_bytes_agree": true,
+      "all_capture_dates_match_historical_authority": true,
+      "complete_explicit_utc_offsets": true,
+      "all_recorded_capture_times_precede_server_upper_bound": true,
+      "historical_scope_matches": true
+    },
+    {
+      "scope": "T8",
+      "opaque_scope_version": "fb12fc477860bb91fb82cfd679f513a361ccd4d8172ad4f782ca45cd0a63c4b9",
+      "source_sha256_separation": "pass",
+      "minimum_capture_gap_strictly_greater_than_three_hours": "pass",
+      "source_and_alias_coverage_complete": true,
+      "documented_alias_bytes_agree": true,
+      "all_capture_dates_match_historical_authority": true,
+      "complete_explicit_utc_offsets": true,
+      "all_recorded_capture_times_precede_server_upper_bound": true,
+      "historical_scope_matches": true
+    },
+    {
+      "scope": "monitor",
+      "opaque_scope_version": "230b6e4078693484ad6bf3d964a8f2712539c992b1c8de691fdf079b92c4030b",
+      "source_sha256_separation": "pass",
+      "minimum_capture_gap_strictly_greater_than_three_hours": "pass",
+      "source_and_alias_coverage_complete": true,
+      "documented_alias_bytes_agree": true,
+      "all_capture_dates_match_historical_authority": true,
+      "complete_explicit_utc_offsets": true,
+      "all_recorded_capture_times_precede_server_upper_bound": true,
+      "historical_scope_matches": true
+    },
+    {
+      "scope": "finalHeldOut",
+      "opaque_scope_version": "1adc0e029e3b86fdd0c5c588db6cf42913f3af7f6450bff3084bd49f263a1509",
+      "source_sha256_separation": "pass",
+      "minimum_capture_gap_strictly_greater_than_three_hours": "pass",
+      "source_and_alias_coverage_complete": true,
+      "documented_alias_bytes_agree": true,
+      "all_capture_dates_match_historical_authority": true,
+      "complete_explicit_utc_offsets": true,
+      "all_recorded_capture_times_precede_server_upper_bound": true,
+      "historical_scope_matches": true
+    },
+    {
+      "scope": "dr100Eval",
+      "opaque_scope_version": "aaa88c4373d833f4e382ac9e071dd43a173d05ef52f217d6f956183e617a24e5",
+      "source_sha256_separation": "pass",
+      "minimum_capture_gap_strictly_greater_than_three_hours": "pass",
+      "source_and_alias_coverage_complete": true,
+      "evidence_receipt_sha256": "7d21c3715916b2fdd5aebf4dfe63cc4a695cd16fcce6b7e8e0cc4eb341858812"
+    }
+  ],
+  "data_boundary_status": "pass_for_exact_candidate_manifest_and_all_five_protected_scope_versions",
+  "remaining_reference_gate": "The eight-scene working-scale diagnostic panel awaits a fresh conversion for each scene. The exact-repeat hold and downstream qualification remain open.",
+  "training_admission": false,
+  "camera_exports": 0
+}
