@@ -1,0 +1,52 @@
+{
+  "schema": "dr100-candidate-reference-panel-plan-v1",
+  "status": "prospective_diagnostic_camera_pending",
+  "intended_use": "Extend coarse working-resolution renderer-variation evidence to the eight previously single-export scenes. Measure local outliers and the effect bound on fixed linear-L1 comparisons. The original exact-repeat outcome and training-admission hold remain in force.",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-full-set-readiness.json": "cd0d14c3946a3c8634f90d4efd2b58bdfc1e8e464fc7813a7e307251dee6a041",
+    "training/diagnostics/dr100-candidate-reference-variation-screen-plan.json": "f536f2c9e9444a7f37880c929a4ffdc57864bf9203c646b1153d27145e582f76",
+    "training/diagnostics/dr100-candidate-reference-exact-repeat-plan.json": "55c605358d7ff967e869949bf29e3c50a1237221580d910499294ca140b0f386",
+    "training/check_dr100_reference_panel.py": "9fc8f70cc136d8857a9dfd571f6bdb26c03d375e59f4bb62d9473c2869eabc84",
+    "training/verify_dr100_candidate_repeats.py": "96599bd827654ed064a923c1d8fb42097caaa56a0fc231785365f98ea7f228ce",
+    "training/target_tiff.py": "58c8742603373081391e4d2613d05ff8b29dfdd7e9264c0a09caf07668095e52",
+    "training/color_metrics.py": "c8a797a0804811740409738fa55eb51ecd3d3f7aab865a04dfe76c5db1984ca6"
+  },
+  "coverage": [
+    "DSCF1426.RAF",
+    "DSCF1428.RAF",
+    "DSCF1430.RAF",
+    "DSCF1432.RAF",
+    "DSCF1434.RAF",
+    "DSCF1436.RAF",
+    "DSCF1438.RAF",
+    "DSCF1440.RAF"
+  ],
+  "fresh_pass": "pass-a",
+  "baseline": "One immutable acquisition TIFF per listed source, already verified and pinned by the full-set readiness record.",
+  "acquisition": "Make one additional standalone render per listed scene in the existing pass-a folder. Check the single selected RAW, unchanged verified FP2, TIFF 16-bit setting, and renderer before conversion. Verify each output and its FP4, retain failures, and use no overrides of the committed exact-provenance verifier.",
+  "renderer_observation": {
+    "path": "calibration-input/dr100-candidate-references/repeat-preflight/panel-renderer-observation.json",
+    "schema": "dr100-panel-renderer-observation-v1",
+    "fields": [
+      "schema",
+      "plan_sha256",
+      "renderer",
+      "observed_before_first_export"
+    ]
+  },
+  "caps": {
+    "mean": 0.25,
+    "p95": 0.5,
+    "p99_9": 0.8
+  },
+  "local_cap": 1,
+  "limit_basis": "Carry the already recorded independently sourced coarse diagnostic limits into a prospective set without any repeat pixel results. Every scene must meet all three coarse caps for a panel-wide coarse pass; preserve local and native-exact outcomes separately.",
+  "commands": {
+    "preflight_each": "python3 -B training/check_dr100_reference_panel.py SCENE.RAF --ready",
+    "verify_each": "python3 -B training/check_dr100_reference_panel.py SCENE.RAF"
+  },
+  "interpretation": "A held-out panel-wide coarse pass would justify further consideration of the fixed working-scale references for study design. It does not establish per-pixel equivalence or bound a trained network response. Do not use the fixed-output linear-L1 score bound as a training or model-selection guarantee. Any new downstream quantitative use requires its own decision and uncertainty budget.",
+  "protected_access": false,
+  "training_admission": false,
+  "camera_exports": 0
+}
