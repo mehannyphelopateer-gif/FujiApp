@@ -1,0 +1,90 @@
+{
+  "schema": "dr100-candidate-reference-panel-progress-v1",
+  "panel_plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+  "status": "partially_complete_waiting_for_camera_ui_recovery",
+  "operation": "The same observed renderer (X RAW Studio 1.28.0 build 2, X100VI firmware 1.32) was used. Eight independent source/profile staging folders on the internal disk were checksum-verified before acquisition. Each completed TIFF and FP4 was copied, verified, and archived with the original saved output preserved. The panel verifier confirmed each completed pair.",
+  "covered": [
+    "DSCF1426.RAF",
+    "DSCF1428.RAF"
+  ],
+  "pending": [
+    "DSCF1430.RAF",
+    "DSCF1432.RAF",
+    "DSCF1434.RAF",
+    "DSCF1436.RAF",
+    "DSCF1438.RAF",
+    "DSCF1440.RAF"
+  ],
+  "rows": [
+    {
+      "name": "DSCF1426.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1426.tif",
+        "sha256": "1c9d3cd4585fdc484f2e172c9b96f9e120f565fd834196ab9c0b43731fef63c1",
+        "rgb_strip_sha256": "0abd225be8878a4212277a782cf7afc284afb309dd5a8f64a5e5bfcfc6fb3923"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1426/pass-a/DSCF1426.tif",
+        "sha256": "8892cb3d70f4b2002ec1ea63089acfa361ddb66764037f1efa89a3bc6acf2720",
+        "rgb_strip_sha256": "ae1a79c046cebac13affbf6aabc40856eb852c43a1846469711bd5536026fb4c",
+        "output_profile_sha256": "46e2ac6142e74f381b744de7b98140f70dd7d5cb8a394e75758469202bdfb772"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.07189185079820304,
+        "p95": 0.16709330788878157,
+        "p99_9": 0.33190832549909727,
+        "max": 2.060930377158871
+      },
+      "maximum_working_xy": [
+        471,
+        1481
+      ],
+      "working_pixels_above_local_cap": 9,
+      "largest_8_connected_above_cap_region_pixels": 4,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false,
+      "one_score_linear_rgb_l1_shift_bound": 0.0002628709927577974,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005257419855155948,
+      "training_admission": false
+    },
+    {
+      "name": "DSCF1428.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1428.tif",
+        "sha256": "b6d5b29a6b09943843d2a17a233d21499932b2003ada58f6f7e265d23c7ae1c5",
+        "rgb_strip_sha256": "3f0fbd1b98b502acf86d674108849ff2d30fa7704c453452e9ccf423048a2749"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1428/pass-a/DSCF1428.tif",
+        "sha256": "3c9b06859fa9d5dc23598071e29d19205ffa7df5fa17b23f4b1cf02ddf438df9",
+        "rgb_strip_sha256": "db88a2b7f0b0e88d844266539feefc6dc1d682ced7efc29d28897d7c4846ee4e",
+        "output_profile_sha256": "bcef9e3467467365cc12b21888a76e00ec20e0a60d55175de25a5ee226c28095"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.07135516430946118,
+        "p95": 0.1596378316914269,
+        "p99_9": 0.2965186903282385,
+        "max": 3.216239121970221
+      },
+      "maximum_working_xy": [
+        52,
+        705
+      ],
+      "working_pixels_above_local_cap": 47,
+      "largest_8_connected_above_cap_region_pixels": 6,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false,
+      "one_score_linear_rgb_l1_shift_bound": 0.00030809109299030337,
+      "two_score_linear_rgb_l1_shift_bound": 0.0006161821859806067,
+      "training_admission": false
+    }
+  ],
+  "observed_blocker": "X RAW Studio intermittently reverted to the Macintosh HD root and closed after verified saves or during navigation. The third source was opened but no conversion file had been produced.",
+  "camera_exports_verified": 2,
+  "protected_access": false,
+  "training_admission": false
+}
