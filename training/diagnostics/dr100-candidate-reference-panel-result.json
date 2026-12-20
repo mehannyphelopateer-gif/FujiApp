@@ -1,0 +1,373 @@
+{
+  "schema": "dr100-candidate-reference-panel-result-v1",
+  "status": "all_eight_exports_verified_coarse_screen_pass",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-reference-panel-plan.json": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+    "training/diagnostics/dr100-candidate-reference-variation-screen-result.json": "295f7a617e4d16fe2191c01de9c83b262a34116ea72cbeba8ac2c501b0d57561",
+    "training/diagnostics/dr100-candidate-reference-full-set-readiness.json": "cd0d14c3946a3c8634f90d4efd2b58bdfc1e8e464fc7813a7e307251dee6a041",
+    "training/diagnostics/dr100-candidate-all-protected-scope-clearance.json": "0a271a4674e1ad73f1e1f93ab37fed4aba7e9a26c023d9e30bf6e566221a9c32",
+    "training/diagnostics/dr100-candidate-reference-panel-progress.json": "281acde4f907579921c73dcca4bf162120698b2f9e18bf5338f9d5bc090ba30c"
+  },
+  "local_staging_receipt_sha256": "2db68e32fe58274aff7772c20a44a8811bdb52edd081fff317456ad5d1148343",
+  "local_renderer_observation_sha256": "bfcc6001c8a3c6b86d9688059ef2d341b05d3fbbf12106a0efb9e825a3fb9079",
+  "renderer": {
+    "software": "FUJIFILM X RAW STUDIO 1.28.0",
+    "build": "2",
+    "camera": "FUJIFILM X100VI",
+    "firmware": "1.32"
+  },
+  "operation": "External-drive folder navigation repeatedly reset. The preflight pass-a RAWs and FP2s were copied to eight separate fresh local folders and verified by SHA-256. The camera converted each one separately. Completed TIFF and FP4 bytes were copied into their pinned pass-a destinations and checked with the existing panel verifier. Each original local export was preserved in a separate archive. Two conversions were initiated through app automation; the user completed the remaining six manually after repeated app navigation closures.",
+  "new_panel": {
+    "scenes": 8,
+    "verified_exports": 8,
+    "coarse_working_passes": 8,
+    "pointwise_working_passes": 2,
+    "native_exact_passes": 0,
+    "mean_delta_e00_range": [
+      0.06837630265034451,
+      0.08118708952495846
+    ],
+    "p95_delta_e00_range": [
+      0.1481945334939701,
+      0.17628418915612892
+    ],
+    "p99_9_delta_e00_range": [
+      0.28535316704902947,
+      0.33254264567163233
+    ],
+    "maximum_delta_e00_range": [
+      0.6197823943884748,
+      3.216239121970221
+    ],
+    "max_fixed_output_linear_l1_shift": 0.00030809109299030337,
+    "max_fixed_two_output_linear_l1_difference_shift": 0.0006161821859806067
+  },
+  "combined_nine_scene_diagnostic": {
+    "source_scenes": 9,
+    "pairs": 23,
+    "coarse_working_passes": 23,
+    "pointwise_working_passes": 2,
+    "native_exact_passes": 0,
+    "coverage_note": "The earlier scene contributes 15 pairs across six renders; each of the eight new scenes contributes one pair against its pinned acquisition TIFF. Pair counts are descriptive; the per-scene coarse conclusion requires every scene to pass.",
+    "max_fixed_two_output_linear_l1_difference_shift": 0.0006161821859806067
+  },
+  "rows": [
+    {
+      "name": "DSCF1426.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1426.tif",
+        "sha256": "1c9d3cd4585fdc484f2e172c9b96f9e120f565fd834196ab9c0b43731fef63c1",
+        "rgb_strip_sha256": "0abd225be8878a4212277a782cf7afc284afb309dd5a8f64a5e5bfcfc6fb3923"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1426/pass-a/DSCF1426.tif",
+        "sha256": "8892cb3d70f4b2002ec1ea63089acfa361ddb66764037f1efa89a3bc6acf2720",
+        "rgb_strip_sha256": "ae1a79c046cebac13affbf6aabc40856eb852c43a1846469711bd5536026fb4c",
+        "output_profile_sha256": "46e2ac6142e74f381b744de7b98140f70dd7d5cb8a394e75758469202bdfb772"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.07189185079820304,
+        "p95": 0.16709330788878157,
+        "p99_9": 0.33190832549909727,
+        "max": 2.060930377158871
+      },
+      "maximum_working_xy": [
+        471,
+        1481
+      ],
+      "working_pixels_above_local_cap": 9,
+      "largest_8_connected_above_cap_region_pixels": 4,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false,
+      "one_score_linear_rgb_l1_shift_bound": 0.0002628709927577974,
+      "two_score_linear_rgb_l1_shift_bound": 0.0005257419855155948,
+      "training_admission": false,
+      "local_evidence_sha256": {
+        "measurement": "fc9648d3ead21bf53fe8948c23134acae6b6530113364e093181bd48ca7dc93b",
+        "import": "1cbc6d45bcc65bd6db636149232f1cd7a1cec8a66b38b0747d0a2b604187f680",
+        "archive": "c93f7107f7bb099dbd97e7b8f19879d99b31f5dd5671cefd8e6f246009ac2870"
+      },
+      "export_method": "single RAW on the same Mac through X RAW Studio; output integrity and exact-copy verification completed"
+    },
+    {
+      "name": "DSCF1428.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1428.tif",
+        "sha256": "b6d5b29a6b09943843d2a17a233d21499932b2003ada58f6f7e265d23c7ae1c5",
+        "rgb_strip_sha256": "3f0fbd1b98b502acf86d674108849ff2d30fa7704c453452e9ccf423048a2749"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1428/pass-a/DSCF1428.tif",
+        "sha256": "3c9b06859fa9d5dc23598071e29d19205ffa7df5fa17b23f4b1cf02ddf438df9",
+        "rgb_strip_sha256": "db88a2b7f0b0e88d844266539feefc6dc1d682ced7efc29d28897d7c4846ee4e",
+        "output_profile_sha256": "bcef9e3467467365cc12b21888a76e00ec20e0a60d55175de25a5ee226c28095"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.07135516430946118,
+        "p95": 0.1596378316914269,
+        "p99_9": 0.2965186903282385,
+        "max": 3.216239121970221
+      },
+      "maximum_working_xy": [
+        52,
+        705
+      ],
+      "working_pixels_above_local_cap": 47,
+      "largest_8_connected_above_cap_region_pixels": 6,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false,
+      "one_score_linear_rgb_l1_shift_bound": 0.00030809109299030337,
+      "two_score_linear_rgb_l1_shift_bound": 0.0006161821859806067,
+      "training_admission": false,
+      "local_evidence_sha256": {
+        "measurement": "350dfd96f46197f476a4bc444d818e816fca174162bd6588b5eb0fd4ea020dc2",
+        "import": "f0793323121c7b5750b88e18e9bccf77e813c9b2a3bbeeabb0ea5aeae6db5ea2",
+        "archive": "258d5edf4a10c39239da5bf428ca403159b6056e76632902a3955b674b5d6bc2"
+      },
+      "export_method": "single RAW on the same Mac through X RAW Studio; output integrity and exact-copy verification completed"
+    },
+    {
+      "name": "DSCF1430.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1430.tif",
+        "sha256": "578a59a221597328526f8d5ef230e29b9e5fe11376e46cfada59468300d5cedf",
+        "rgb_strip_sha256": "b9eda61b88449c2c8d4037e7e1769f581e981b08de8041b421045dd4509bc138"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1430/pass-a/DSCF1430.tif",
+        "sha256": "5eec95c499ca09f56a5889620f47e259f508d825aa514ee44646183cbb040550",
+        "rgb_strip_sha256": "995807ffddcd5beb8a1ddb576ec0864ac1775d2f0c6596293eb539dbfe91afd7",
+        "output_profile_sha256": "56bf1237704fcd490ff137fc2fc98b09c24c25500850fa3a60f87b5a58a7aefd"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.07213487026448656,
+        "p95": 0.1667304239355849,
+        "p99_9": 0.33254264567163233,
+        "max": 1.1942672449236256
+      },
+      "maximum_working_xy": [
+        722,
+        64
+      ],
+      "working_pixels_above_local_cap": 1,
+      "largest_8_connected_above_cap_region_pixels": 1,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false,
+      "one_score_linear_rgb_l1_shift_bound": 0.0001622549749501824,
+      "two_score_linear_rgb_l1_shift_bound": 0.0003245099499003648,
+      "training_admission": false,
+      "local_evidence_sha256": {
+        "measurement": "d3018768d88b48f3943b43840e4ef2016c18f3ab1098eb619da9221abc8c6971",
+        "import": "2eaeede8a6db028935e3df7f79462778af63ec0c9aefb759bd7e8f4790f58567",
+        "archive": "5d4b36c498dfe4207602a43bd98bdc5b96e097b2ddda1bb2ab0329d4759c0373"
+      },
+      "export_method": "single RAW on the same Mac through X RAW Studio; output integrity and exact-copy verification completed"
+    },
+    {
+      "name": "DSCF1432.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1432.tif",
+        "sha256": "43d8c93419ba4c6853b8581456567dd22a53c61527fc7da31809715ea2e5f617",
+        "rgb_strip_sha256": "8afe33dd90ee1e3d054bd6a9e25bdea9933833ad3cf93feb857f067403fa5d80"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1432/pass-a/DSCF1432.tif",
+        "sha256": "35bda7c9aa1d581d92984e28560e0f23b264b9d89d14c7476814e0a917eea7cd",
+        "rgb_strip_sha256": "ebc948df7021f6fba1d9b492cf0c73745c2eeba2264470a805e9d85b075fb815",
+        "output_profile_sha256": "a11b8cb0cc8fdbf2f2ea33ea2daea3e894feb2f39dc4d2f3ba56c3d59a200741"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.08118708952495846,
+        "p95": 0.17628418915612892,
+        "p99_9": 0.32473884619173904,
+        "max": 1.0063093296912153
+      },
+      "maximum_working_xy": [
+        746,
+        739
+      ],
+      "working_pixels_above_local_cap": 1,
+      "largest_8_connected_above_cap_region_pixels": 1,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false,
+      "one_score_linear_rgb_l1_shift_bound": 0.0002036257122085193,
+      "two_score_linear_rgb_l1_shift_bound": 0.0004072514244170386,
+      "training_admission": false,
+      "local_evidence_sha256": {
+        "measurement": "ec88e50371397f38ab41a5ea40e459e62a30be236ebad53f73eae33cef3e3d89",
+        "import": "8e6dabde72497604756f505adc42b9464448b5551eae7a49520843c9721e0317",
+        "archive": "94db2b01c7c3686fd5938ffa9813c79b9975b3ed11217aff49febaa8ce99ed87"
+      },
+      "export_method": "single RAW on the same Mac through X RAW Studio; output integrity and exact-copy verification completed"
+    },
+    {
+      "name": "DSCF1434.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1434.tif",
+        "sha256": "005fdceb5497aaa7bc0615f97bb3e14bd2765ae50c980ef721675ea3920118cd",
+        "rgb_strip_sha256": "2f9f3202314ed9ade5407b02c3eb6db5c91b42dad5647ddfa07d5b688f966ade"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1434/pass-a/DSCF1434.tif",
+        "sha256": "0fb34e9d8df4ae2d39f794fd335322470c26c631b4d30f31f6ac0e876f72aac5",
+        "rgb_strip_sha256": "4c6b71788b5dde78bc4fb6b7107320002cc643bdc6c60865a2fd7afeb48b5748",
+        "output_profile_sha256": "a4bcbc9ab83b68bb9953220cc64e8c016cbd1d990f69b7721255d0d2118004b0"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.06972437924362603,
+        "p95": 0.15865615195516009,
+        "p99_9": 0.30309310598316097,
+        "max": 1.1839539184674837
+      },
+      "maximum_working_xy": [
+        92,
+        921
+      ],
+      "working_pixels_above_local_cap": 1,
+      "largest_8_connected_above_cap_region_pixels": 1,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false,
+      "one_score_linear_rgb_l1_shift_bound": 0.00018204567424503617,
+      "two_score_linear_rgb_l1_shift_bound": 0.00036409134849007234,
+      "training_admission": false,
+      "local_evidence_sha256": {
+        "measurement": "1f3039c8672697d60e2c10cc52f43ff3ce82ee74ccee93b15c02555773859e64",
+        "import": "ee9d9e750fdf7c1337558f0abedcb8c1df746b563325eb64a602612b5ab5db93",
+        "archive": "23246cac340b864c0fbd7e599d5d9219cc3effec81bc573902a81443a94a8e0f"
+      },
+      "export_method": "single RAW on the same Mac through X RAW Studio; output integrity and exact-copy verification completed"
+    },
+    {
+      "name": "DSCF1436.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1436.tif",
+        "sha256": "2ef7313ed56ea132638b4c84cbe0f74949d601e6f0e469effa1aa0219a1a1365",
+        "rgb_strip_sha256": "3ace1f6320958541d48bd3e2f805b19ba91a071c00042668888f346a7a2b0394"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1436/pass-a/DSCF1436.tif",
+        "sha256": "e28c3f60d37c0bd4f8f2832ca05394acfec88e4433ebf26de222e19939548226",
+        "rgb_strip_sha256": "e34ec95fa69fbd451d990dc98af07955462653acfd0a8496bc0598f3dbfeb270",
+        "output_profile_sha256": "bd6ff5abd558c62f67241d6e95fada6e9cf63fe5eabfe7e50f7fbc7b36e52aca"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.07253203118259235,
+        "p95": 0.16409909978814163,
+        "p99_9": 0.32242144217494584,
+        "max": 1.0392344270082188
+      },
+      "maximum_working_xy": [
+        613,
+        1039
+      ],
+      "working_pixels_above_local_cap": 1,
+      "largest_8_connected_above_cap_region_pixels": 1,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": false,
+      "one_score_linear_rgb_l1_shift_bound": 0.00015961606502185477,
+      "two_score_linear_rgb_l1_shift_bound": 0.00031923213004370955,
+      "training_admission": false,
+      "local_evidence_sha256": {
+        "measurement": "e485612a1a0852ece89515d3e3d4287b707bea82def9e41ae67f2f8ab70850ed",
+        "import": "9f7b4053fbff2ed119b220a3bba96d49d3f635df5575ccd0a34be3e5a6ac6db2",
+        "archive": "1a99924078e3cb1eb7d33fa94f2295f87f69b1bd27038a46d1dd8d85db56f8b8"
+      },
+      "export_method": "single RAW on the same Mac through X RAW Studio; output integrity and exact-copy verification completed"
+    },
+    {
+      "name": "DSCF1438.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1438.tif",
+        "sha256": "040fb3237f3b2f94a4bf25675a3f52d5a639acfc16278d53facd3d2c89668ad8",
+        "rgb_strip_sha256": "dcdd759b1bc35568c3028c701061d7fb21f521e49e9956b6417b010c78429750"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1438/pass-a/DSCF1438.tif",
+        "sha256": "cbdcec8f509244c47af44d17fd59b8a756c0b5835f241249ad1b04d10e2a31e8",
+        "rgb_strip_sha256": "5b2d8d049de9d07409ec56ede453cb40045d17bb19dc6b0515e023286ff0cc7d",
+        "output_profile_sha256": "235532cefc8c0d004b5d7e14dfbad8bca9cf8067bb5554f2f4d2785f29a14c3c"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.06837630265034451,
+        "p95": 0.1481945334939701,
+        "p99_9": 0.28535316704902947,
+        "max": 0.6550677532786118
+      },
+      "maximum_working_xy": [
+        109,
+        1045
+      ],
+      "working_pixels_above_local_cap": 0,
+      "largest_8_connected_above_cap_region_pixels": 0,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": true,
+      "one_score_linear_rgb_l1_shift_bound": 0.00021208808594094987,
+      "two_score_linear_rgb_l1_shift_bound": 0.00042417617188189973,
+      "training_admission": false,
+      "local_evidence_sha256": {
+        "measurement": "85575d4cb0e9e10b2913c510865a9d688586b27941377b55778583cd31e9946d",
+        "import": "2dae85eb306662b5d3a374e9d8c96e21ff307d507012cd1a76df397d031cbd2c",
+        "archive": "4dc097a1af2f74d9776e32dfde2d983845dfd2bd32130ce87ae613c518e58ef0"
+      },
+      "export_method": "single RAW on the same Mac through X RAW Studio; output integrity and exact-copy verification completed"
+    },
+    {
+      "name": "DSCF1440.RAF",
+      "plan_sha256": "7e57728954303bbe1a524b4d1aba50d78321865a92151c25507393358d9f7201",
+      "baseline": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1440.tif",
+        "sha256": "924176b6dc7d9a527fca53e3f99e642b6fdf56adab9766dd3066268eac92a21a",
+        "rgb_strip_sha256": "404aadeda5c5eabb2375eac0076299e35b02ed24d18851c8a6d19b4b07cb256c"
+      },
+      "repeat": {
+        "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1440/pass-a/DSCF1440.tif",
+        "sha256": "2ce652f0badb1d802fd12e47275fd5afa12f0c02caaa7a32bb0578180eee33b0",
+        "rgb_strip_sha256": "20468b476fbb8d016ded497a16f568b952abe86ca9410bedbf81916ca465a298",
+        "output_profile_sha256": "64abeaa9324c568f3d7d1fef34ab851f6aa1d2ab48ab993529f7a4a0b0e091ef"
+      },
+      "native_exact_repeat": false,
+      "working_delta_e00": {
+        "mean": 0.06846119250777805,
+        "p95": 0.14956828301226996,
+        "p99_9": 0.3044970118314384,
+        "max": 0.6197823943884748
+      },
+      "maximum_working_xy": [
+        882,
+        1342
+      ],
+      "working_pixels_above_local_cap": 0,
+      "largest_8_connected_above_cap_region_pixels": 0,
+      "coarse_working_screen_pass": true,
+      "pointwise_working_screen_pass": true,
+      "one_score_linear_rgb_l1_shift_bound": 0.00016304134478839724,
+      "two_score_linear_rgb_l1_shift_bound": 0.0003260826895767945,
+      "training_admission": false,
+      "local_evidence_sha256": {
+        "measurement": "9a682f444266e6bb18757522cd54beaf2138bc3d5be781d67f5a5014dda385fc",
+        "import": "c5ccd0c118b821935f0f29100edfe3b94778b03ab25d824e6e291518eacfb659",
+        "archive": "ce40beffa45e58cad380940af596454153121e0499489e454fef72aa5c51a81c"
+      },
+      "export_method": "single RAW on the same Mac through X RAW Studio; output integrity and exact-copy verification completed"
+    }
+  ],
+  "interpretation": "All planned reference exports are present and passed acquisition checks. The coarse working-scale diagnostic limits are met across all nine scenes. Exact native RGB repeatability and the full-panel pointwise cap fail. The observed reference-to-reference linear L1 differences bound shifts in fixed-output scores on the same working grid. A new experiment or admission needs a stated downstream decision and validated uncertainty treatment for the training and evaluation use; these diagnostics do not certify a trained response.",
+  "camera_exports_verified": 8,
+  "additional_camera_exports_pending": 0,
+  "protected_access": false,
+  "training_admission": false
+}
