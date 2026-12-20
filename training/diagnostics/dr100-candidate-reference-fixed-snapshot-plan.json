@@ -1,0 +1,270 @@
+{
+  "schema": "dr100-reference-fixed-snapshot-plan-v1",
+  "bindings": {
+    "training/diagnostics/dr100-candidate-input-manifest.json": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+    "training/diagnostics/dr100-candidate-input-verification.json": "5814a098358418481e7b2aa14b660ed5757f6cb4e524435e7f2d2d0974bfc8ab",
+    "training/diagnostics/dr100-candidate-reference-manifest.json": "4727c23e219fa0e50823e320e9b4facabf22ee958fe3b4795bdd49b6c5aa2745",
+    "training/diagnostics/dr100-candidate-reference-verification.json": "4add13c5641e034b7ded134e5967c52a3930c576cb6d53e7655f8d75a5978e86",
+    "training/diagnostics/dr100-candidate-reference-full-set-readiness.json": "cd0d14c3946a3c8634f90d4efd2b58bdfc1e8e464fc7813a7e307251dee6a041",
+    "training/diagnostics/dr100-candidate-reference-alignment-and-clearance.json": "68dbb2e21df39a0a09e1586db1dbe3c020ecf2edff9a1e7b4877114fce2df3d1",
+    "training/diagnostics/dr100-candidate-reference-variation-screen-result.json": "295f7a617e4d16fe2191c01de9c83b262a34116ea72cbeba8ac2c501b0d57561",
+    "training/diagnostics/dr100-candidate-reference-panel-result.json": "7b58d00b3ca539bffbd77af6a11e23e1936d2af16f28147307a8428a9d30ef74",
+    "training/diagnostics/dr100-candidate-all-protected-scope-clearance.json": "0a271a4674e1ad73f1e1f93ab37fed4aba7e9a26c023d9e30bf6e566221a9c32",
+    "training/diagnose_dr100_reference_sensitivity.py": "31dc40d536d53554ddda33edb741b9de2c88fb17c33cfec8d76d839a036e236e",
+    "training/fjlrg_v2.py": "c2fc1d2d512cb63bd2f7a312af0965db3ac712de79d2f0ef9e00c0ec15806280",
+    "training/target_tiff.py": "58c8742603373081391e4d2613d05ff8b29dfdd7e9264c0a09caf07668095e52",
+    "training/geometry_registration_metrics.py": "f2728a6aa72c13a9a1393b5af595da4ff0c59f2f85dec37b2dfa70a51f52ba3d",
+    "training/color_metrics.py": "c8a797a0804811740409738fa55eb51ecd3d3f7aab865a04dfe76c5db1984ca6",
+    "training/verify_dr100_candidate_repeats.py": "96599bd827654ed064a923c1d8fb42097caaa56a0fc231785365f98ea7f228ce",
+    "training/data/ciede2000-sharma-testdata.txt": "44aebb39107128328add54fbef5ac8ee89909e50508f448a1580adea2058a4b8"
+  },
+  "purpose": "Quantify observed render-choice sensitivity of fixed-output mean linear-RGB L1 on the prior common geometry, with G as a fixed source-only diagnostic comparator.",
+  "working_wh": [
+    1026,
+    1536
+  ],
+  "source_window_xy": [
+    0.0028968713789107765,
+    0.0015479876160990713,
+    0.9978756276554654,
+    0.9984520123839009
+  ],
+  "target_window_xy": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "registration_limits": {
+    "minimum_usable_tiles": 6,
+    "maximum_median_abs_dx": 0.5,
+    "maximum_median_abs_dy": 0.5,
+    "maximum_p95_shift_norm": 1
+  },
+  "wasm_sha256": "8947f7e668e488461c3e9defe7007583aa8477b4886aa603b36b407f2f0846ff",
+  "scenes": [
+    {
+      "name": "DSCF1424.RAF",
+      "source_sha256": "1cc1634a1422884f035e055007ccf7e33945775fd5c91cbf8b03af85820df814",
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1424/G.fjlrg",
+        "container_sha256": "b6c7937bee5c09c5c5c96027a92ec3e532094fd73c67483521ac16ac792b4b88",
+        "sidecar_sha256": "409393599df4ea707d0811cc7c5815a72ec45083f10ab0c58762d44097d57ed9"
+      },
+      "reference_variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1424.tif",
+          "sha256": "39d4f2de8f3714a20abbd9bf0fd108996781e4b355a4f87b29a24eee8bcdde61",
+          "working_sha256": "29855acef2c98298e5a909a4ff564f5bfb3598031213eabf9d74f1c1a8b845b5"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/first-conversion/DSCF1424.tif",
+          "sha256": "c0f153ccb8c824097ccf61814c8d9c8fdc2b1f9311f3f8df691ab984b77c85ef",
+          "working_sha256": "44473de9105ea6152db9f3861c4e467dd567ebb9cfb4057207d0bdf31d407821"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/raf-staging/DSCF1424.tif",
+          "sha256": "ba504a128985c11fb10f843e3acf34f6486df56e6c1fc20213d0869654dde197",
+          "working_sha256": "3b3828d38e5ac937540a16b516536d86c9d4e2c614cef3358db9a1a724d21f78"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-a/DSCF1424.tif",
+          "sha256": "a5953d16286e5992e9ab897507f8ec7bab591aba5d64072045f586a97b7ed7a7",
+          "working_sha256": "6a87880a3c50e79617c256bfb3464a6a656cee9023524978aa452de4e59e1112"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-b/DSCF1424.tif",
+          "sha256": "1ffe1d4ee369b2ceac33103c010bdf9cdcda2bfe65d080849b1e6672fb960a1b",
+          "working_sha256": "1e5e4574c3e30e5b24089c9f5845e90d316e0f0e90d0c1215604202794b897ae"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/host-stability-test/same-mac-7ocj8b1b/DSCF1424.tif",
+          "sha256": "d6750202cc6b12b1f1acc7fcacceeb40d6a0c32387b1e113033d7fe4a4f99713",
+          "working_sha256": "205291c5f472ec16ea9b0049afaa0b911933ff6edc41004dd61224bf6660041f"
+        }
+      ]
+    },
+    {
+      "name": "DSCF1426.RAF",
+      "source_sha256": "dbd7ac1258f40e0d9070ebd0fa314a889dde9f4e41b472061f167d2fec9ffbd3",
+      "source_wb_mode": 4080,
+      "source_kelvin": 5600,
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1426/G.fjlrg",
+        "container_sha256": "3b61498f638eb71a70d6e4af6e19aede84e5e00eda9bac7f2c82008f1c66fef3",
+        "sidecar_sha256": "c164ca84d07433eeea4b8e774cda2a05425f4a14132f2d29228ed3360445d7d5"
+      },
+      "reference_variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1426.tif",
+          "sha256": "1c9d3cd4585fdc484f2e172c9b96f9e120f565fd834196ab9c0b43731fef63c1",
+          "working_sha256": "9366a53d4c1b54d81cecd3f9a6d8a5eadc0495261558679cabeaec95f8d5fc14"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1426/pass-a/DSCF1426.tif",
+          "sha256": "8892cb3d70f4b2002ec1ea63089acfa361ddb66764037f1efa89a3bc6acf2720"
+        }
+      ]
+    },
+    {
+      "name": "DSCF1428.RAF",
+      "source_sha256": "74dabb4db0cefc18e84f0e1235608f47ae0090ff17bb0edcba16892dc836c2dd",
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1428/G.fjlrg",
+        "container_sha256": "bed85249067511c202a14c2a236493f12e4b5d35ce78b55d9eccfca767fcae23",
+        "sidecar_sha256": "686313f62c4522308151eadf1d502c05a1869c2e3717d8b10f7f7ae5e8cf7d51"
+      },
+      "reference_variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1428.tif",
+          "sha256": "b6d5b29a6b09943843d2a17a233d21499932b2003ada58f6f7e265d23c7ae1c5",
+          "working_sha256": "89a7ce9c9224f32a353353ab9d085339754e398903d3944f3f886c8015186505"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1428/pass-a/DSCF1428.tif",
+          "sha256": "3c9b06859fa9d5dc23598071e29d19205ffa7df5fa17b23f4b1cf02ddf438df9"
+        }
+      ]
+    },
+    {
+      "name": "DSCF1430.RAF",
+      "source_sha256": "167dcd2bc764ca5e0c47aa23155e96e19121b9341dc222d42003180dee3e0024",
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1430/G.fjlrg",
+        "container_sha256": "8da1ca1f9b01159dbb4724b60412b0bb286190aeccb255aa4ed9ce400068a7f2",
+        "sidecar_sha256": "3070f2a9a2f5bfd24447936df925b990994d5b37dd2729c6fd245ffc64285e3b"
+      },
+      "reference_variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1430.tif",
+          "sha256": "578a59a221597328526f8d5ef230e29b9e5fe11376e46cfada59468300d5cedf",
+          "working_sha256": "9c097f9edc01df20478b07babbcff7231685d4ea21bbf9fed60e5c8500c1dd6c"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1430/pass-a/DSCF1430.tif",
+          "sha256": "5eec95c499ca09f56a5889620f47e259f508d825aa514ee44646183cbb040550"
+        }
+      ]
+    },
+    {
+      "name": "DSCF1432.RAF",
+      "source_sha256": "d2c24146bb9839088f0c810bb4894e8451a1246b821a410f7eda63b54016e1ed",
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1432/G.fjlrg",
+        "container_sha256": "a0d0d0e2031d42f82ba0f8a177ecd1245d375d67ca18e3e3708abcc97e7aa7f7",
+        "sidecar_sha256": "7f1666e3820ebffa7d5fa4aaecfeb138e80026cdd16dd2551bf5170822e3dfca"
+      },
+      "reference_variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1432.tif",
+          "sha256": "43d8c93419ba4c6853b8581456567dd22a53c61527fc7da31809715ea2e5f617",
+          "working_sha256": "2b01eac5dd0741a4ee125760688973173f4f431eeff7e3fb37a5b0d8e4ec7cd7"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1432/pass-a/DSCF1432.tif",
+          "sha256": "35bda7c9aa1d581d92984e28560e0f23b264b9d89d14c7476814e0a917eea7cd"
+        }
+      ]
+    },
+    {
+      "name": "DSCF1434.RAF",
+      "source_sha256": "bdb3fbfad77c6e4b79ac69a989fc4db28278811443eea436bf21d6da6525f5f6",
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1434/G.fjlrg",
+        "container_sha256": "07d2d688f20d5a30274c0894b2ddd670fbf15e9b06c416e3cbcd408ad220a359",
+        "sidecar_sha256": "0a8b0c0d27c5f5e4fcb1f893e96bd7b3a8e857c86f4a67d824ecf14427924064"
+      },
+      "reference_variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1434.tif",
+          "sha256": "005fdceb5497aaa7bc0615f97bb3e14bd2765ae50c980ef721675ea3920118cd",
+          "working_sha256": "442c1110752a6758f2c52db922ebfaf724c4d4deca03ad24cb49b3622b8c8c21"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1434/pass-a/DSCF1434.tif",
+          "sha256": "0fb34e9d8df4ae2d39f794fd335322470c26c631b4d30f31f6ac0e876f72aac5"
+        }
+      ]
+    },
+    {
+      "name": "DSCF1436.RAF",
+      "source_sha256": "1eec08367c459f203b8136b6dc050a21aebd525863c7a75e3b98ab9d50ebe355",
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1436/G.fjlrg",
+        "container_sha256": "7ed00b66e9c3adef5205487ac2912917a00dcc7f203424d7231db60bc4d6aabb",
+        "sidecar_sha256": "4ae53777b2f6c63ed9753e204878f94ce8de9088cba6744006a45da256356640"
+      },
+      "reference_variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1436.tif",
+          "sha256": "2ef7313ed56ea132638b4c84cbe0f74949d601e6f0e469effa1aa0219a1a1365",
+          "working_sha256": "3ba19e7bedae61764f30dc7785649a89778701755bd17b84aceea6cef6a91650"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1436/pass-a/DSCF1436.tif",
+          "sha256": "e28c3f60d37c0bd4f8f2832ca05394acfec88e4433ebf26de222e19939548226"
+        }
+      ]
+    },
+    {
+      "name": "DSCF1438.RAF",
+      "source_sha256": "0a7848dd04688a3b335ff02f2969cf54221378b45663764544ef73b4da7a1836",
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1438/G.fjlrg",
+        "container_sha256": "ea3ab540c0bb1a8227b7a7c5d41a3cd7888086c0fa7941fcceb5662bb1228280",
+        "sidecar_sha256": "0bff01db1d8570fbc1060bbe311516ce2ed6f4b0aeb4ba3aea130f1e7af461d7"
+      },
+      "reference_variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1438.tif",
+          "sha256": "040fb3237f3b2f94a4bf25675a3f52d5a639acfc16278d53facd3d2c89668ad8",
+          "working_sha256": "72017a8fde75d31db200324e56fcaa727c385598b1b93e02ae48b840d499d1c9"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1438/pass-a/DSCF1438.tif",
+          "sha256": "cbdcec8f509244c47af44d17fd59b8a756c0b5835f241249ad1b04d10e2a31e8"
+        }
+      ]
+    },
+    {
+      "name": "DSCF1440.RAF",
+      "source_sha256": "fae46e92f072776b2f1bff323af46579e8b5d77c51b289403aedea618d71df79",
+      "source_wb_mode": 4080,
+      "source_kelvin": 3000,
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1440/G.fjlrg",
+        "container_sha256": "5ea2ee58b9b1741df3503246b54cadd9c0121d2e65f8c78b7d89b10d5e933449",
+        "sidecar_sha256": "aebc5468b5497b85d213ecbefcb4d440f2dcba9c8acd7427ac0503171dbc0eff"
+      },
+      "reference_variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1440.tif",
+          "sha256": "924176b6dc7d9a527fca53e3f99e642b6fdf56adab9766dd3066268eac92a21a",
+          "working_sha256": "a1813ef2ba5af548d553ffba8a498f2470bad9489174d5bb503c85c825055532"
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1440/pass-a/DSCF1440.tif",
+          "sha256": "2ce652f0badb1d802fd12e47275fd5afa12f0c02caaa7a32bb0578180eee33b0"
+        }
+      ]
+    }
+  ],
+  "selection": "The original acquisition is the fixed snapshot, selected before measuring G-reference discrepancies. Every previously verified alternate is included.",
+  "decision_rule": "For two fixed outputs, an absolute L1 score difference strictly greater than twice the acquisition-to-alternate L1 bound preserves its ordering for the observed alternatives. Equal scene weighting uses the mean of the scene bounds. Report all pairwise distances, the actual G-score range and whether G discrepancy exceeds its reference sensitivity. Reapply existing registration limits to every variant.",
+  "limits": "Observed variants only. CIEDE2000 changes are measured for G only. No bound on training response or future renders, no model or protected media access, and no role, conditioning, or admission decision.",
+  "training_admission": false
+}
