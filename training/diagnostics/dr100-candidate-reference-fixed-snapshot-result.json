@@ -1,0 +1,794 @@
+{
+  "schema": "dr100-reference-fixed-snapshot-result-v1",
+  "plan_sha256": "bb10cc93d86ed336d4fd1b8c40f9468fecca1beec8eb8c139655d265f63598bf",
+  "runtime": {
+    "numpy": "2.3.1",
+    "opencv": "5.0.0",
+    "tifffile": "2026.9.9"
+  },
+  "metric_self_test_max_error": 4.9498977271467126e-05,
+  "completed": true,
+  "coverage": {
+    "scenes": 9,
+    "tiffs": 22,
+    "pairs": 23,
+    "registration_screen_passes": 22
+  },
+  "equal_scene_weighted_one_score_bound": 0.00021654459042166012,
+  "equal_scene_weighted_two_score_bound": 0.00043308918084332025,
+  "max_scene_one_score_bound": 0.00030809109299030337,
+  "g_discrepancy_exceeds_sensitivity_scenes": 9,
+  "rows": [
+    {
+      "name": "DSCF1424.RAF",
+      "aligned_source_working_sha256": "161cd7ae974a95df120fcd9ef7deffcc5b698055789f1ba0b844ab78e159715c",
+      "variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1424.tif",
+          "sha256": "39d4f2de8f3714a20abbd9bf0fd108996781e4b355a4f87b29a24eee8bcdde61",
+          "working_sha256": "29855acef2c98298e5a909a4ff564f5bfb3598031213eabf9d74f1c1a8b845b5",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.029405512649418597,
+            "median_abs_dy": 0.0062409141227419695,
+            "p95_shift_norm": 0.10575975726170682,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.13231027868105125,
+            "mean_delta_e00": 13.662156685702813,
+            "p95_delta_e00": 25.88973121784673
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/first-conversion/DSCF1424.tif",
+          "sha256": "c0f153ccb8c824097ccf61814c8d9c8fdc2b1f9311f3f8df691ab984b77c85ef",
+          "working_sha256": "44473de9105ea6152db9f3861c4e467dd567ebb9cfb4057207d0bdf31d407821",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.029525297351256086,
+            "median_abs_dy": 0.006302415908749026,
+            "p95_shift_norm": 0.10556181470012267,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.1323096358217577,
+            "mean_delta_e00": 13.662063914340596,
+            "p95_delta_e00": 25.889840591711526
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/raf-staging/DSCF1424.tif",
+          "sha256": "ba504a128985c11fb10f843e3acf34f6486df56e6c1fc20213d0869654dde197",
+          "working_sha256": "3b3828d38e5ac937540a16b516536d86c9d4e2c614cef3358db9a1a724d21f78",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.02947726532914885,
+            "median_abs_dy": 0.006266240970546733,
+            "p95_shift_norm": 0.10580058733326969,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.13230992486848656,
+            "mean_delta_e00": 13.662124893184961,
+            "p95_delta_e00": 25.889543600533603
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-a/DSCF1424.tif",
+          "sha256": "a5953d16286e5992e9ab897507f8ec7bab591aba5d64072045f586a97b7ed7a7",
+          "working_sha256": "6a87880a3c50e79617c256bfb3464a6a656cee9023524978aa452de4e59e1112",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.02970563354151068,
+            "median_abs_dy": 0.006242658597784612,
+            "p95_shift_norm": 0.10566364882876458,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.13230995422344233,
+            "mean_delta_e00": 13.6621125309938,
+            "p95_delta_e00": 25.889881959319915
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1424/pass-b/DSCF1424.tif",
+          "sha256": "1ffe1d4ee369b2ceac33103c010bdf9cdcda2bfe65d080849b1e6672fb960a1b",
+          "working_sha256": "1e5e4574c3e30e5b24089c9f5845e90d316e0f0e90d0c1215604202794b897ae",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.029304898030090953,
+            "median_abs_dy": 0.006060892154522435,
+            "p95_shift_norm": 0.10559689832432616,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.13230960374392964,
+            "mean_delta_e00": 13.662070683425931,
+            "p95_delta_e00": 25.889675817404395
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/host-stability-test/same-mac-7ocj8b1b/DSCF1424.tif",
+          "sha256": "d6750202cc6b12b1f1acc7fcacceeb40d6a0c32387b1e113033d7fe4a4f99713",
+          "working_sha256": "205291c5f472ec16ea9b0049afaa0b911933ff6edc41004dd61224bf6660041f",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.029691726171478194,
+            "median_abs_dy": 0.006208414869860235,
+            "p95_shift_norm": 0.10559653086578938,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.13230981565202013,
+            "mean_delta_e00": 13.662108323869527,
+            "p95_delta_e00": 25.889225319364314
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "variant_indices": [
+            0,
+            1
+          ],
+          "mean_linear_rgb_l1": 0.0002950276756031857
+        },
+        {
+          "variant_indices": [
+            0,
+            2
+          ],
+          "mean_linear_rgb_l1": 0.00029526737089191396
+        },
+        {
+          "variant_indices": [
+            0,
+            3
+          ],
+          "mean_linear_rgb_l1": 0.0002948654053563455
+        },
+        {
+          "variant_indices": [
+            0,
+            4
+          ],
+          "mean_linear_rgb_l1": 0.0002950221116432505
+        },
+        {
+          "variant_indices": [
+            0,
+            5
+          ],
+          "mean_linear_rgb_l1": 0.00029494678971136074
+        },
+        {
+          "variant_indices": [
+            1,
+            2
+          ],
+          "mean_linear_rgb_l1": 0.0002953950399854824
+        },
+        {
+          "variant_indices": [
+            1,
+            3
+          ],
+          "mean_linear_rgb_l1": 0.0002952298582720257
+        },
+        {
+          "variant_indices": [
+            1,
+            4
+          ],
+          "mean_linear_rgb_l1": 0.00029519682034027706
+        },
+        {
+          "variant_indices": [
+            1,
+            5
+          ],
+          "mean_linear_rgb_l1": 0.000295332241471578
+        },
+        {
+          "variant_indices": [
+            2,
+            3
+          ],
+          "mean_linear_rgb_l1": 0.00029500493933973585
+        },
+        {
+          "variant_indices": [
+            2,
+            4
+          ],
+          "mean_linear_rgb_l1": 0.0002952863282364699
+        },
+        {
+          "variant_indices": [
+            2,
+            5
+          ],
+          "mean_linear_rgb_l1": 0.0002952785858362146
+        },
+        {
+          "variant_indices": [
+            3,
+            4
+          ],
+          "mean_linear_rgb_l1": 0.0002949128358775477
+        },
+        {
+          "variant_indices": [
+            3,
+            5
+          ],
+          "mean_linear_rgb_l1": 0.00029514721277152306
+        },
+        {
+          "variant_indices": [
+            4,
+            5
+          ],
+          "mean_linear_rgb_l1": 0.00029495206808018403
+        }
+      ],
+      "acquisition_to_alternate_one_score_bound": 0.00029526737089191396,
+      "acquisition_to_alternate_two_score_bound": 0.0005905347417838279,
+      "any_observed_pair_one_score_bound": 0.0002953950399854824,
+      "fixed_g_score_ranges": {
+        "mean_linear_rgb_l1": [
+          0.13230960374392964,
+          0.13231027868105125
+        ],
+        "mean_delta_e00": [
+          13.662063914340596,
+          13.662156685702813
+        ],
+        "p95_delta_e00": [
+          25.889225319364314,
+          25.889881959319915
+        ]
+      },
+      "g_discrepancy_exceeds_reference_sensitivity": true
+    },
+    {
+      "name": "DSCF1426.RAF",
+      "aligned_source_working_sha256": "e9dbfdb08f86e41dd67f6f59dc84240399028226a56a22adf0dc3709f4e599f8",
+      "variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1426.tif",
+          "sha256": "1c9d3cd4585fdc484f2e172c9b96f9e120f565fd834196ab9c0b43731fef63c1",
+          "working_sha256": "9366a53d4c1b54d81cecd3f9a6d8a5eadc0495261558679cabeaec95f8d5fc14",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.06632310122176932,
+            "median_abs_dy": 0.09036491228312116,
+            "p95_shift_norm": 0.1768366157261143,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.1401581581704942,
+            "mean_delta_e00": 12.42222375825929,
+            "p95_delta_e00": 22.392527477703254
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1426/pass-a/DSCF1426.tif",
+          "sha256": "8892cb3d70f4b2002ec1ea63089acfa361ddb66764037f1efa89a3bc6acf2720",
+          "working_sha256": "f05bd435f4e8624a366eaac6ae4e59f8f89dd9e4e4dd2e1b069198a8cf3b7926",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.06626075070741422,
+            "median_abs_dy": 0.08988333709748986,
+            "p95_shift_norm": 0.18065145495947432,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.14015813659743986,
+            "mean_delta_e00": 12.422270585310816,
+            "p95_delta_e00": 22.391971281528246
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "variant_indices": [
+            0,
+            1
+          ],
+          "mean_linear_rgb_l1": 0.0002628709927577974
+        }
+      ],
+      "acquisition_to_alternate_one_score_bound": 0.0002628709927577974,
+      "acquisition_to_alternate_two_score_bound": 0.0005257419855155948,
+      "any_observed_pair_one_score_bound": 0.0002628709927577974,
+      "fixed_g_score_ranges": {
+        "mean_linear_rgb_l1": [
+          0.14015813659743986,
+          0.1401581581704942
+        ],
+        "mean_delta_e00": [
+          12.42222375825929,
+          12.422270585310816
+        ],
+        "p95_delta_e00": [
+          22.391971281528246,
+          22.392527477703254
+        ]
+      },
+      "g_discrepancy_exceeds_reference_sensitivity": true
+    },
+    {
+      "name": "DSCF1428.RAF",
+      "aligned_source_working_sha256": "553f1a0a812566ebff2152eae0dd669cbd87e0eb36330adf26e9da0f9bc196cc",
+      "variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1428.tif",
+          "sha256": "b6d5b29a6b09943843d2a17a233d21499932b2003ada58f6f7e265d23c7ae1c5",
+          "working_sha256": "89a7ce9c9224f32a353353ab9d085339754e398903d3944f3f886c8015186505",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.04663093544732533,
+            "median_abs_dy": 0.051152072726836195,
+            "p95_shift_norm": 0.1180563788853853,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.13905123665917432,
+            "mean_delta_e00": 13.710462478785946,
+            "p95_delta_e00": 25.62338355483047
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1428/pass-a/DSCF1428.tif",
+          "sha256": "3c9b06859fa9d5dc23598071e29d19205ffa7df5fa17b23f4b1cf02ddf438df9",
+          "working_sha256": "06922a9ce522694a5159b8e8da8cbe7ed8becbfc2625731a46c78750817674a1",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.04647882286286631,
+            "median_abs_dy": 0.05116774764258025,
+            "p95_shift_norm": 0.11799532651378368,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.1390512284997769,
+            "mean_delta_e00": 13.710444151588925,
+            "p95_delta_e00": 25.623946388228614
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "variant_indices": [
+            0,
+            1
+          ],
+          "mean_linear_rgb_l1": 0.00030809109299030337
+        }
+      ],
+      "acquisition_to_alternate_one_score_bound": 0.00030809109299030337,
+      "acquisition_to_alternate_two_score_bound": 0.0006161821859806067,
+      "any_observed_pair_one_score_bound": 0.00030809109299030337,
+      "fixed_g_score_ranges": {
+        "mean_linear_rgb_l1": [
+          0.1390512284997769,
+          0.13905123665917432
+        ],
+        "mean_delta_e00": [
+          13.710444151588925,
+          13.710462478785946
+        ],
+        "p95_delta_e00": [
+          25.62338355483047,
+          25.623946388228614
+        ]
+      },
+      "g_discrepancy_exceeds_reference_sensitivity": true
+    },
+    {
+      "name": "DSCF1430.RAF",
+      "aligned_source_working_sha256": "61571956d5a2b198a9fb28df407e6e165ab4d62a2033b87b6c761ac526a0492b",
+      "variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1430.tif",
+          "sha256": "578a59a221597328526f8d5ef230e29b9e5fe11376e46cfada59468300d5cedf",
+          "working_sha256": "9c097f9edc01df20478b07babbcff7231685d4ea21bbf9fed60e5c8500c1dd6c",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.07476050201827888,
+            "median_abs_dy": 0.06889349086611674,
+            "p95_shift_norm": 0.3315774197836219,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.06094614243015957,
+            "mean_delta_e00": 7.030732423864415,
+            "p95_delta_e00": 18.61986984980659
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1430/pass-a/DSCF1430.tif",
+          "sha256": "5eec95c499ca09f56a5889620f47e259f508d825aa514ee44646183cbb040550",
+          "working_sha256": "064f67e94ef92d929997da138bd814690f50f709159b06f1cc0e45d63328dec9",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.07529819133250726,
+            "median_abs_dy": 0.06879668295755437,
+            "p95_shift_norm": 0.3318153119510842,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.060946325328673306,
+            "mean_delta_e00": 7.03075484529886,
+            "p95_delta_e00": 18.619816826292983
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "variant_indices": [
+            0,
+            1
+          ],
+          "mean_linear_rgb_l1": 0.0001622549749501824
+        }
+      ],
+      "acquisition_to_alternate_one_score_bound": 0.0001622549749501824,
+      "acquisition_to_alternate_two_score_bound": 0.0003245099499003648,
+      "any_observed_pair_one_score_bound": 0.0001622549749501824,
+      "fixed_g_score_ranges": {
+        "mean_linear_rgb_l1": [
+          0.06094614243015957,
+          0.060946325328673306
+        ],
+        "mean_delta_e00": [
+          7.030732423864415,
+          7.03075484529886
+        ],
+        "p95_delta_e00": [
+          18.619816826292983,
+          18.61986984980659
+        ]
+      },
+      "g_discrepancy_exceeds_reference_sensitivity": true
+    },
+    {
+      "name": "DSCF1432.RAF",
+      "aligned_source_working_sha256": "edf0394fabb5f8aefca0c70fd7267679c004623697a27dd71d100d1b4fa2ec46",
+      "variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1432.tif",
+          "sha256": "43d8c93419ba4c6853b8581456567dd22a53c61527fc7da31809715ea2e5f617",
+          "working_sha256": "2b01eac5dd0741a4ee125760688973173f4f431eeff7e3fb37a5b0d8e4ec7cd7",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.03854036077973433,
+            "median_abs_dy": 0.08273036470779971,
+            "p95_shift_norm": 0.16026551004454578,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.07441303655350083,
+            "mean_delta_e00": 7.802287085217479,
+            "p95_delta_e00": 16.53480982996803
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1432/pass-a/DSCF1432.tif",
+          "sha256": "35bda7c9aa1d581d92984e28560e0f23b264b9d89d14c7476814e0a917eea7cd",
+          "working_sha256": "5a90bc2ac52807de1a323926a5dce861019a9c31b6a8fc8a73682b4e72f51ff2",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.03842050469930314,
+            "median_abs_dy": 0.08266785457607284,
+            "p95_shift_norm": 0.15970246332047686,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.07441362765696584,
+            "mean_delta_e00": 7.8023533109046825,
+            "p95_delta_e00": 16.53456375707281
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "variant_indices": [
+            0,
+            1
+          ],
+          "mean_linear_rgb_l1": 0.0002036257122085193
+        }
+      ],
+      "acquisition_to_alternate_one_score_bound": 0.0002036257122085193,
+      "acquisition_to_alternate_two_score_bound": 0.0004072514244170386,
+      "any_observed_pair_one_score_bound": 0.0002036257122085193,
+      "fixed_g_score_ranges": {
+        "mean_linear_rgb_l1": [
+          0.07441303655350083,
+          0.07441362765696584
+        ],
+        "mean_delta_e00": [
+          7.802287085217479,
+          7.8023533109046825
+        ],
+        "p95_delta_e00": [
+          16.53456375707281,
+          16.53480982996803
+        ]
+      },
+      "g_discrepancy_exceeds_reference_sensitivity": true
+    },
+    {
+      "name": "DSCF1434.RAF",
+      "aligned_source_working_sha256": "09c1eac16272d6dbb13472612da16020828647b780224a635ea8405d51c6a4d3",
+      "variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1434.tif",
+          "sha256": "005fdceb5497aaa7bc0615f97bb3e14bd2765ae50c980ef721675ea3920118cd",
+          "working_sha256": "442c1110752a6758f2c52db922ebfaf724c4d4deca03ad24cb49b3622b8c8c21",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.10489620054951843,
+            "median_abs_dy": 0.06253933409982437,
+            "p95_shift_norm": 0.1926877173022236,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.07534644877593402,
+            "mean_delta_e00": 8.828054521354181,
+            "p95_delta_e00": 19.019386214579086
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1434/pass-a/DSCF1434.tif",
+          "sha256": "0fb34e9d8df4ae2d39f794fd335322470c26c631b4d30f31f6ac0e876f72aac5",
+          "working_sha256": "c9121cdf99c87148cc89e8666309150783d1ddfd37245832ca6cd379fdb12041",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.08533755371155394,
+            "median_abs_dy": 0.061882505777390406,
+            "p95_shift_norm": 0.19049953580379,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.07534646667710998,
+            "mean_delta_e00": 8.828128541020948,
+            "p95_delta_e00": 19.019322241150597
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "variant_indices": [
+            0,
+            1
+          ],
+          "mean_linear_rgb_l1": 0.00018204567424503617
+        }
+      ],
+      "acquisition_to_alternate_one_score_bound": 0.00018204567424503617,
+      "acquisition_to_alternate_two_score_bound": 0.00036409134849007234,
+      "any_observed_pair_one_score_bound": 0.00018204567424503617,
+      "fixed_g_score_ranges": {
+        "mean_linear_rgb_l1": [
+          0.07534644877593402,
+          0.07534646667710998
+        ],
+        "mean_delta_e00": [
+          8.828054521354181,
+          8.828128541020948
+        ],
+        "p95_delta_e00": [
+          19.019322241150597,
+          19.019386214579086
+        ]
+      },
+      "g_discrepancy_exceeds_reference_sensitivity": true
+    },
+    {
+      "name": "DSCF1436.RAF",
+      "aligned_source_working_sha256": "8e26981a810f448ddffb53d4c2c8a94a7863bb9682b9fca1efdb8b17d366feb5",
+      "variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1436.tif",
+          "sha256": "2ef7313ed56ea132638b4c84cbe0f74949d601e6f0e469effa1aa0219a1a1365",
+          "working_sha256": "3ba19e7bedae61764f30dc7785649a89778701755bd17b84aceea6cef6a91650",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.07469506790130254,
+            "median_abs_dy": 0.09385211498795343,
+            "p95_shift_norm": 0.21944100364199726,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.06851277593262346,
+            "mean_delta_e00": 7.417353091918944,
+            "p95_delta_e00": 17.934369505500868
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1436/pass-a/DSCF1436.tif",
+          "sha256": "e28c3f60d37c0bd4f8f2832ca05394acfec88e4433ebf26de222e19939548226",
+          "working_sha256": "d513ba94ab85e8313361c170c2837de81b1d74bbf943ec92e7d478abae3d84aa",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.07420801695809587,
+            "median_abs_dy": 0.09292842979741067,
+            "p95_shift_norm": 0.21991178147088858,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.0685131812096011,
+            "mean_delta_e00": 7.417374813700119,
+            "p95_delta_e00": 17.93412042745652
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "variant_indices": [
+            0,
+            1
+          ],
+          "mean_linear_rgb_l1": 0.00015961606502183726
+        }
+      ],
+      "acquisition_to_alternate_one_score_bound": 0.00015961606502183726,
+      "acquisition_to_alternate_two_score_bound": 0.00031923213004367453,
+      "any_observed_pair_one_score_bound": 0.00015961606502183726,
+      "fixed_g_score_ranges": {
+        "mean_linear_rgb_l1": [
+          0.06851277593262346,
+          0.0685131812096011
+        ],
+        "mean_delta_e00": [
+          7.417353091918944,
+          7.417374813700119
+        ],
+        "p95_delta_e00": [
+          17.93412042745652,
+          17.934369505500868
+        ]
+      },
+      "g_discrepancy_exceeds_reference_sensitivity": true
+    },
+    {
+      "name": "DSCF1438.RAF",
+      "aligned_source_working_sha256": "e736ed1b6040273899ffc9fa4cdc8adba6b44658f6e90c515d0c2fe043a7b57e",
+      "variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1438.tif",
+          "sha256": "040fb3237f3b2f94a4bf25675a3f52d5a639acfc16278d53facd3d2c89668ad8",
+          "working_sha256": "72017a8fde75d31db200324e56fcaa727c385598b1b93e02ae48b840d499d1c9",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.07107050636523127,
+            "median_abs_dy": 0.14770110217733645,
+            "p95_shift_norm": 0.2585309891723122,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.11042982640756914,
+            "mean_delta_e00": 9.847023464423886,
+            "p95_delta_e00": 19.338979047436787
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1438/pass-a/DSCF1438.tif",
+          "sha256": "cbdcec8f509244c47af44d17fd59b8a756c0b5835f241249ad1b04d10e2a31e8",
+          "working_sha256": "da9c8d2bc2947241b64b714d739116b549098f063e7f13ceefb121f9064452ec",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.07050826363035867,
+            "median_abs_dy": 0.14250486960816033,
+            "p95_shift_norm": 0.25654397686903885,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.11042990346671835,
+            "mean_delta_e00": 9.846947830062367,
+            "p95_delta_e00": 19.338446130041085
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "variant_indices": [
+            0,
+            1
+          ],
+          "mean_linear_rgb_l1": 0.00021208808594094987
+        }
+      ],
+      "acquisition_to_alternate_one_score_bound": 0.00021208808594094987,
+      "acquisition_to_alternate_two_score_bound": 0.00042417617188189973,
+      "any_observed_pair_one_score_bound": 0.00021208808594094987,
+      "fixed_g_score_ranges": {
+        "mean_linear_rgb_l1": [
+          0.11042982640756914,
+          0.11042990346671835
+        ],
+        "mean_delta_e00": [
+          9.846947830062367,
+          9.847023464423886
+        ],
+        "p95_delta_e00": [
+          19.338446130041085,
+          19.338979047436787
+        ]
+      },
+      "g_discrepancy_exceeds_reference_sensitivity": true
+    },
+    {
+      "name": "DSCF1440.RAF",
+      "aligned_source_working_sha256": "f6c20d78b347906cfec2fb33905cf9cf574bf9bd3bfa61b4a2ac74a0c5a7ce6a",
+      "variants": [
+        {
+          "file": "calibration-input/dr100-candidate-references/DSCF1440.tif",
+          "sha256": "924176b6dc7d9a527fca53e3f99e642b6fdf56adab9766dd3066268eac92a21a",
+          "working_sha256": "a1813ef2ba5af548d553ffba8a498f2470bad9489174d5bb503c85c825055532",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.09826220275689934,
+            "median_abs_dy": 0.05711684151074792,
+            "p95_shift_norm": 0.22255368375965243,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.06840396337932457,
+            "mean_delta_e00": 6.9127301172664515,
+            "p95_delta_e00": 17.795703526348788
+          }
+        },
+        {
+          "file": "calibration-input/dr100-candidate-references/repeat-preflight/DSCF1440/pass-a/DSCF1440.tif",
+          "sha256": "2ce652f0badb1d802fd12e47275fd5afa12f0c02caaa7a32bb0578180eee33b0",
+          "working_sha256": "4aed69cde90ef9c262ae22b6d4b94f7d6a50b100b2535fb9c2501298ca7fb4cc",
+          "registration": {
+            "usable_tiles": 9,
+            "median_abs_dx": 0.09841451989436223,
+            "median_abs_dy": 0.061846455787417653,
+            "p95_shift_norm": 0.22162235126384253,
+            "screen_pass": true
+          },
+          "fixed_g_score": {
+            "mean_linear_rgb_l1": 0.06840369921664444,
+            "mean_delta_e00": 6.912693806114399,
+            "p95_delta_e00": 17.795402955263164
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "variant_indices": [
+            0,
+            1
+          ],
+          "mean_linear_rgb_l1": 0.00016304134478840128
+        }
+      ],
+      "acquisition_to_alternate_one_score_bound": 0.00016304134478840128,
+      "acquisition_to_alternate_two_score_bound": 0.00032608268957680256,
+      "any_observed_pair_one_score_bound": 0.00016304134478840128,
+      "fixed_g_score_ranges": {
+        "mean_linear_rgb_l1": [
+          0.06840369921664444,
+          0.06840396337932457
+        ],
+        "mean_delta_e00": [
+          6.912693806114399,
+          6.9127301172664515
+        ],
+        "p95_delta_e00": [
+          17.795402955263164,
+          17.795703526348788
+        ]
+      },
+      "g_discrepancy_exceeds_reference_sensitivity": true
+    }
+  ],
+  "limits": "Observed variants only. CIEDE2000 changes are measured for G only. No bound on training response or future renders, no model or protected media access, and no role, conditioning, or admission decision.",
+  "training_admission": false
+}
