@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "execution_sha256": "25a820e70bcc57d85e3a3fa6268e6004884bae9f85f995cefde6a681bb58be3e",
+  "historical_pairs": 571,
+  "historical_identity_pairs": 38,
+  "candidate_preflight": {
+    "candidate_pairs": 9,
+    "identity_tensors_both_arms": 9,
+    "candidate_development_refusals": 9,
+    "schedules_reconstructed": 3,
+    "historical_pairs_opened": 0,
+    "model_access": false,
+    "optimizer_updates": 0
+  },
+  "total_unique_pairs": 580,
+  "production_updates": 0
+}
