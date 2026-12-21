@@ -1,0 +1,31 @@
+{
+  "schema": "dr100-support-study-execution-v1",
+  "design_sha256": "02c6ce3bae2246a2aee13861a9a288e987ae4a3fbe89bcc5ad3d31ebc7cca43e",
+  "pair_readiness_sha256": "f40ecb27f8925d5556a4bfe43e59b3ad4d5e4c26cd9803e81083cc7618605cd2",
+  "bindings": {
+    "training/run_dr100_support_study.py": "7bca31479379687181c136e45f5386d226c98eb70f2d894a17e338287a12f99b",
+    "training/dr100_support_study_data.py": "db09da32d21316434d40c9485a11e4c6ac0696bf290417f1a6ad634995df6db9",
+    "training/diagnostics/dr100-support-study-design.json": "02c6ce3bae2246a2aee13861a9a288e987ae4a3fbe89bcc5ad3d31ebc7cca43e",
+    "training/diagnostics/dr100-support-study-pair-readiness.json": "f40ecb27f8925d5556a4bfe43e59b3ad4d5e4c26cd9803e81083cc7618605cd2",
+    "training/diagnostics/dr100-support-study-candidate-preflight.json": "f9d789943b29307c361bb92cef1b5cdb6fe2947899e038382680851ea3e8206d",
+    "training/prepare_dr100_support_study.py": "8a008d7b99c58f49980cd1425948b826fa880a5b516f9f12c4efc0fbcf6d0561",
+    "training/cache_dr100_support_study_pairs.py": "073f8df20540f4e8c710ee5ae7b8da23d7c2a905c641801076ba5783b621f34d",
+    "training/neutral_wb_study_data.py": "dd122a721a73563346b314254ba02da9cbecafeecbd8a084057e61336d8307d5",
+    "training/run_neutral_wb_study.py": "54b617385a701b397d418b336b66ec7c6ca73a865b089433459c79b130edc3c2",
+    "training/matched_gamma_data.py": "216e080f0a3a11bc397ba2ee73cbd5d47bbe3615828b5d7dd8ba130c3e1b16c3",
+    "training/provia_color_pilot.py": "828d629201ef141c1e199a3eb3702d28f9c95cc5a2f4dae9b342c247c7fa9bf9",
+    "training/color_metrics.py": "c8a797a0804811740409738fa55eb51ecd3d3f7aab865a04dfe76c5db1984ca6",
+    "training/model.py": "88265512b07bda8378306b47b42dde7f0c9f72e6b8eb8ea5c28904b907342072"
+  },
+  "expected_training_environment": {
+    "python": "3.13.5",
+    "torch": "2.11.0",
+    "numpy": "2.3.1",
+    "mps_available": true,
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  },
+  "run_root": "training/checkpoints/dr100-support-study",
+  "production_runs": 6,
+  "production_updates_per_run": 9100,
+  "scope": "Execution code binding only. Full pair preflight and disposable smoke must pass before production. No model promotion, protected access or app integration."
+}
