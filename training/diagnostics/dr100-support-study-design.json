@@ -1,0 +1,3238 @@
+{
+  "schema": "dr100-budget-matched-wb-support-v1",
+  "bindings": {
+    "training/diagnostics/neutral-wb-study-manifest.json": "d416942f282ec8d1fbe65fad6ad6a4e3c30d612d7938cc6052bc364885b018d0",
+    "training/diagnostics/neutral-wb-study-preflight.json": "f656b4eec5618d8699dd72927be2eb233a4d688a24f9f5d4210da4eb3b2888fb",
+    "training/diagnostics/neutral-wb-study-smoke.json": "a1a097e65bf40dd48aeebc98ebc5e4db801a016012574d9c69b84f5f4fb7d8e6",
+    "training/diagnostics/neutral-wb-study-verification.json": "e5b7cdbf82fb17e36e92c136e57d09c813af1c23696a09ef177ac1163665f059",
+    "training/runs/neutral-wb-study-report.json": "3e7e219463f245b86f1dd5da7437eaceb10ca267ae532f9de36ac974b3ffa6a4",
+    "training/runs/neutral-wb-study-seed42-G-eval.json": "bde894accc855be6cabf694e5d8eaab15dafc9d92013b355e517154b0d976666",
+    "training/runs/neutral-wb-study-seed42-neutral-eval.json": "748b6d540f8fff7c72881baf4e880bebd2d113d916ed9b994644881801e35660",
+    "training/runs/neutral-wb-study-seed43-G-eval.json": "9f03fb7dd99f3162905f8a9a7f67b51e8fecf72fb4b1d8cbfa6138013e216635",
+    "training/runs/neutral-wb-study-seed43-neutral-eval.json": "3b93d2fc150703a0813d45a01573b737b4ad304ab9608685a76572ea3f5efa9f",
+    "training/runs/neutral-wb-study-seed44-G-eval.json": "b6eb52f114f5dd74af92c49490f83bed2088528d900755bb0d608bfbbaf76e59",
+    "training/runs/neutral-wb-study-seed44-neutral-eval.json": "7b07428aeebb22572e1dc50e5d536644939f01d007f73d6bfd043aeae1da9365",
+    "training/diagnostics/dr100-candidate-reference-fixed-snapshot-plan.json": "bb10cc93d86ed336d4fd1b8c40f9468fecca1beec8eb8c139655d265f63598bf",
+    "training/diagnostics/dr100-candidate-reference-fixed-snapshot-result.json": "18448138f7f710d2a31f47454cd476d89c4467e2483a68fcbef3befe69ef6560",
+    "training/diagnostics/dr100-candidate-input-manifest.json": "9630f7acc06e26d8fa7fef7bdef1c469ce2c617af17103559aebd198cd0685df",
+    "training/diagnostics/dr100-training-candidates-phaseB.json": "3743bccf5b822458cd02150029f1fd3443da3d0ab4bfe1bf832ea53f713c455c",
+    "training/diagnostics/dr100-candidate-all-protected-scope-clearance.json": "0a271a4674e1ad73f1e1f93ab37fed4aba7e9a26c023d9e30bf6e566221a9c32",
+    "training/prepare_dr100_support_study.py": "8a008d7b99c58f49980cd1425948b826fa880a5b516f9f12c4efc0fbcf6d0561",
+    "training/fjlrg_v2.py": "c2fc1d2d512cb63bd2f7a312af0965db3ac712de79d2f0ef9e00c0ec15806280",
+    "training/target_tiff.py": "58c8742603373081391e4d2613d05ff8b29dfdd7e9264c0a09caf07668095e52",
+    "training/geometry_registration_metrics.py": "f2728a6aa72c13a9a1393b5af595da4ff0c59f2f85dec37b2dfa70a51f52ba3d",
+    "training/verify_dr100_candidate_repeats.py": "96599bd827654ed064a923c1d8fb42097caaa56a0fc231785365f98ea7f228ce",
+    "training/neutral_wb_study_data.py": "dd122a721a73563346b314254ba02da9cbecafeecbd8a084057e61336d8307d5",
+    "training/run_neutral_wb_study.py": "54b617385a701b397d418b336b66ec7c6ca73a865b089433459c79b130edc3c2",
+    "training/matched_gamma_data.py": "216e080f0a3a11bc397ba2ee73cbd5d47bbe3615828b5d7dd8ba130c3e1b16c3",
+    "training/provia_color_pilot.py": "828d629201ef141c1e199a3eb3702d28f9c95cc5a2f4dae9b342c247c7fa9bf9",
+    "training/color_metrics.py": "c8a797a0804811740409738fa55eb51ecd3d3f7aab865a04dfe76c5db1984ca6",
+    "training/model.py": "88265512b07bda8378306b47b42dde7f0c9f72e6b8eb8ea5c28904b907342072",
+    "training/verify_neutral_wb_study.py": "8e02afebc4f0a7b11891b5b06a4437cd827088410bdacb8cadc5c1fa9af47c75",
+    "training/eval_neutral_wb_study.py": "8a50cc2880c4d2f115c14c648f328e1922193dd6a2813fdcf36d9d0c9e816fe7"
+  },
+  "purpose": "Internal exploratory test of substituting nine low-ISO auto-resolved DR100 captures for nine historical update slots per epoch, with the same update budget in both WB domains.",
+  "historical_control": {
+    "manifest_sha256": "d416942f282ec8d1fbe65fad6ad6a4e3c30d612d7938cc6052bc364885b018d0",
+    "fit_sources": 455,
+    "development_sources": 116,
+    "original_screen_passed": false,
+    "original_screen_preserved": true
+  },
+  "comparison": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "G",
+      "neutral"
+    ],
+    "new_runs": 6,
+    "historical_runs": 6,
+    "unique_historical_fit_sources": 455,
+    "additional_candidate_sources": 9,
+    "epochs": 20,
+    "updates_per_epoch": 455,
+    "updates_per_run": 9100,
+    "replacement_slots_per_epoch": 9,
+    "development_sources": 116,
+    "candidate_training_slots_only": true
+  },
+  "model_config": {
+    "grid_spatial": 8,
+    "grid_luma": 9,
+    "base_ch": 16,
+    "refinement_base_ch": 8,
+    "refinement_max_delta": 0.08,
+    "low_res": 256,
+    "luma_mode": "rec709",
+    "condition_channels": 1
+  },
+  "training": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "epochs": 20,
+    "lr": 0.001,
+    "eta_min": 1e-05,
+    "batch_size": 1
+  },
+  "initial_state_sha256": {
+    "42": "0eafa452a71fb8de81a9902b89c71ed79943b1842280432ea9ac173898a3c792",
+    "43": "23a7143c9fa39ef9b188470684d18736d682e2b20b3a34e7513e305a75c876ea",
+    "44": "7194bc864d2b74acce533902789c29a4c0b681691fdea07fab65dd5cca2f257d"
+  },
+  "expected_training_environment": {
+    "python": "3.13.5",
+    "torch": "2.11.0",
+    "numpy": "2.3.1",
+    "mps_available": true,
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  },
+  "optimisation": {
+    "loss": "linear_l1_mean",
+    "optimizer": "Adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "schedule": "cosine, step once per epoch",
+    "initialization": "fresh seeded state, identical digest to historical control",
+    "other": "Same forward, guide, precision and regularization as the historical study; no augmentation or early stopping. Candidate preprocessing is specified in geometry."
+  },
+  "condition_assumption": "For the proposed study only, interpret resolved capture DR as the existing model condition: log2(100/100)/2 = 0.0. Auto resolution is recorded and is not evidence of fixed-DR or high-ISO equivalence.",
+  "geometry": {
+    "historical_pairs": "unchanged",
+    "candidate_source_window_xy": [
+      0.0028968713789107765,
+      0.0015479876160990713,
+      0.9978756276554654,
+      0.9984520123839009
+    ],
+    "candidate_target_window_xy": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_working_wh": [
+      1026,
+      1536
+    ],
+    "scope": "Candidate common-grid geometry is part of the substituted data package; both WB arms use identical candidate inputs and targets."
+  },
+  "wasm_sha256": "8947f7e668e488461c3e9defe7007583aa8477b4886aa603b36b407f2f0846ff",
+  "candidates": [
+    {
+      "name": "DSCF1424.RAF",
+      "source_sha256": "1cc1634a1422884f035e055007ccf7e33945775fd5c91cbf8b03af85820df814",
+      "source_iso": 125,
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "resolved_capture_dr": 100,
+      "capture_dr_origin": "Auto resolved, not fixed",
+      "neutral_kind": "G",
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1424/G.fjlrg",
+        "container_sha256": "b6c7937bee5c09c5c5c96027a92ec3e532094fd73c67483521ac16ac792b4b88",
+        "sidecar_sha256": "409393599df4ea707d0811cc7c5815a72ec45083f10ab0c58762d44097d57ed9"
+      },
+      "reference": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1424.tif",
+        "sha256": "39d4f2de8f3714a20abbd9bf0fd108996781e4b355a4f87b29a24eee8bcdde61",
+        "working_sha256": "29855acef2c98298e5a909a4ff564f5bfb3598031213eabf9d74f1c1a8b845b5"
+      },
+      "aligned_input_working_sha256": "161cd7ae974a95df120fcd9ef7deffcc5b698055789f1ba0b844ab78e159715c",
+      "target_working_sha256": "29855acef2c98298e5a909a4ff564f5bfb3598031213eabf9d74f1c1a8b845b5"
+    },
+    {
+      "name": "DSCF1426.RAF",
+      "source_sha256": "dbd7ac1258f40e0d9070ebd0fa314a889dde9f4e41b472061f167d2fec9ffbd3",
+      "source_iso": 125,
+      "source_wb_mode": 4080,
+      "source_kelvin": 5600,
+      "resolved_capture_dr": 100,
+      "capture_dr_origin": "Auto resolved, not fixed",
+      "neutral_kind": "G",
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1426/G.fjlrg",
+        "container_sha256": "3b61498f638eb71a70d6e4af6e19aede84e5e00eda9bac7f2c82008f1c66fef3",
+        "sidecar_sha256": "c164ca84d07433eeea4b8e774cda2a05425f4a14132f2d29228ed3360445d7d5"
+      },
+      "reference": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1426.tif",
+        "sha256": "1c9d3cd4585fdc484f2e172c9b96f9e120f565fd834196ab9c0b43731fef63c1",
+        "working_sha256": "9366a53d4c1b54d81cecd3f9a6d8a5eadc0495261558679cabeaec95f8d5fc14"
+      },
+      "aligned_input_working_sha256": "e9dbfdb08f86e41dd67f6f59dc84240399028226a56a22adf0dc3709f4e599f8",
+      "target_working_sha256": "9366a53d4c1b54d81cecd3f9a6d8a5eadc0495261558679cabeaec95f8d5fc14"
+    },
+    {
+      "name": "DSCF1428.RAF",
+      "source_sha256": "74dabb4db0cefc18e84f0e1235608f47ae0090ff17bb0edcba16892dc836c2dd",
+      "source_iso": 160,
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "resolved_capture_dr": 100,
+      "capture_dr_origin": "Auto resolved, not fixed",
+      "neutral_kind": "G",
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1428/G.fjlrg",
+        "container_sha256": "bed85249067511c202a14c2a236493f12e4b5d35ce78b55d9eccfca767fcae23",
+        "sidecar_sha256": "686313f62c4522308151eadf1d502c05a1869c2e3717d8b10f7f7ae5e8cf7d51"
+      },
+      "reference": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1428.tif",
+        "sha256": "b6d5b29a6b09943843d2a17a233d21499932b2003ada58f6f7e265d23c7ae1c5",
+        "working_sha256": "89a7ce9c9224f32a353353ab9d085339754e398903d3944f3f886c8015186505"
+      },
+      "aligned_input_working_sha256": "553f1a0a812566ebff2152eae0dd669cbd87e0eb36330adf26e9da0f9bc196cc",
+      "target_working_sha256": "89a7ce9c9224f32a353353ab9d085339754e398903d3944f3f886c8015186505"
+    },
+    {
+      "name": "DSCF1430.RAF",
+      "source_sha256": "167dcd2bc764ca5e0c47aa23155e96e19121b9341dc222d42003180dee3e0024",
+      "source_iso": 125,
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "resolved_capture_dr": 100,
+      "capture_dr_origin": "Auto resolved, not fixed",
+      "neutral_kind": "G",
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1430/G.fjlrg",
+        "container_sha256": "8da1ca1f9b01159dbb4724b60412b0bb286190aeccb255aa4ed9ce400068a7f2",
+        "sidecar_sha256": "3070f2a9a2f5bfd24447936df925b990994d5b37dd2729c6fd245ffc64285e3b"
+      },
+      "reference": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1430.tif",
+        "sha256": "578a59a221597328526f8d5ef230e29b9e5fe11376e46cfada59468300d5cedf",
+        "working_sha256": "9c097f9edc01df20478b07babbcff7231685d4ea21bbf9fed60e5c8500c1dd6c"
+      },
+      "aligned_input_working_sha256": "61571956d5a2b198a9fb28df407e6e165ab4d62a2033b87b6c761ac526a0492b",
+      "target_working_sha256": "9c097f9edc01df20478b07babbcff7231685d4ea21bbf9fed60e5c8500c1dd6c"
+    },
+    {
+      "name": "DSCF1432.RAF",
+      "source_sha256": "d2c24146bb9839088f0c810bb4894e8451a1246b821a410f7eda63b54016e1ed",
+      "source_iso": 125,
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "resolved_capture_dr": 100,
+      "capture_dr_origin": "Auto resolved, not fixed",
+      "neutral_kind": "G",
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1432/G.fjlrg",
+        "container_sha256": "a0d0d0e2031d42f82ba0f8a177ecd1245d375d67ca18e3e3708abcc97e7aa7f7",
+        "sidecar_sha256": "7f1666e3820ebffa7d5fa4aaecfeb138e80026cdd16dd2551bf5170822e3dfca"
+      },
+      "reference": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1432.tif",
+        "sha256": "43d8c93419ba4c6853b8581456567dd22a53c61527fc7da31809715ea2e5f617",
+        "working_sha256": "2b01eac5dd0741a4ee125760688973173f4f431eeff7e3fb37a5b0d8e4ec7cd7"
+      },
+      "aligned_input_working_sha256": "edf0394fabb5f8aefca0c70fd7267679c004623697a27dd71d100d1b4fa2ec46",
+      "target_working_sha256": "2b01eac5dd0741a4ee125760688973173f4f431eeff7e3fb37a5b0d8e4ec7cd7"
+    },
+    {
+      "name": "DSCF1434.RAF",
+      "source_sha256": "bdb3fbfad77c6e4b79ac69a989fc4db28278811443eea436bf21d6da6525f5f6",
+      "source_iso": 125,
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "resolved_capture_dr": 100,
+      "capture_dr_origin": "Auto resolved, not fixed",
+      "neutral_kind": "G",
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1434/G.fjlrg",
+        "container_sha256": "07d2d688f20d5a30274c0894b2ddd670fbf15e9b06c416e3cbcd408ad220a359",
+        "sidecar_sha256": "0a8b0c0d27c5f5e4fcb1f893e96bd7b3a8e857c86f4a67d824ecf14427924064"
+      },
+      "reference": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1434.tif",
+        "sha256": "005fdceb5497aaa7bc0615f97bb3e14bd2765ae50c980ef721675ea3920118cd",
+        "working_sha256": "442c1110752a6758f2c52db922ebfaf724c4d4deca03ad24cb49b3622b8c8c21"
+      },
+      "aligned_input_working_sha256": "09c1eac16272d6dbb13472612da16020828647b780224a635ea8405d51c6a4d3",
+      "target_working_sha256": "442c1110752a6758f2c52db922ebfaf724c4d4deca03ad24cb49b3622b8c8c21"
+    },
+    {
+      "name": "DSCF1436.RAF",
+      "source_sha256": "1eec08367c459f203b8136b6dc050a21aebd525863c7a75e3b98ab9d50ebe355",
+      "source_iso": 125,
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "resolved_capture_dr": 100,
+      "capture_dr_origin": "Auto resolved, not fixed",
+      "neutral_kind": "G",
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1436/G.fjlrg",
+        "container_sha256": "7ed00b66e9c3adef5205487ac2912917a00dcc7f203424d7231db60bc4d6aabb",
+        "sidecar_sha256": "4ae53777b2f6c63ed9753e204878f94ce8de9088cba6744006a45da256356640"
+      },
+      "reference": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1436.tif",
+        "sha256": "2ef7313ed56ea132638b4c84cbe0f74949d601e6f0e469effa1aa0219a1a1365",
+        "working_sha256": "3ba19e7bedae61764f30dc7785649a89778701755bd17b84aceea6cef6a91650"
+      },
+      "aligned_input_working_sha256": "8e26981a810f448ddffb53d4c2c8a94a7863bb9682b9fca1efdb8b17d366feb5",
+      "target_working_sha256": "3ba19e7bedae61764f30dc7785649a89778701755bd17b84aceea6cef6a91650"
+    },
+    {
+      "name": "DSCF1438.RAF",
+      "source_sha256": "0a7848dd04688a3b335ff02f2969cf54221378b45663764544ef73b4da7a1836",
+      "source_iso": 125,
+      "source_wb_mode": 1,
+      "source_kelvin": null,
+      "resolved_capture_dr": 100,
+      "capture_dr_origin": "Auto resolved, not fixed",
+      "neutral_kind": "G",
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1438/G.fjlrg",
+        "container_sha256": "ea3ab540c0bb1a8227b7a7c5d41a3cd7888086c0fa7941fcceb5662bb1228280",
+        "sidecar_sha256": "0bff01db1d8570fbc1060bbe311516ce2ed6f4b0aeb4ba3aea130f1e7af461d7"
+      },
+      "reference": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1438.tif",
+        "sha256": "040fb3237f3b2f94a4bf25675a3f52d5a639acfc16278d53facd3d2c89668ad8",
+        "working_sha256": "72017a8fde75d31db200324e56fcaa727c385598b1b93e02ae48b840d499d1c9"
+      },
+      "aligned_input_working_sha256": "e736ed1b6040273899ffc9fa4cdc8adba6b44658f6e90c515d0c2fe043a7b57e",
+      "target_working_sha256": "72017a8fde75d31db200324e56fcaa727c385598b1b93e02ae48b840d499d1c9"
+    },
+    {
+      "name": "DSCF1440.RAF",
+      "source_sha256": "fae46e92f072776b2f1bff323af46579e8b5d77c51b289403aedea618d71df79",
+      "source_iso": 125,
+      "source_wb_mode": 4080,
+      "source_kelvin": 3000,
+      "resolved_capture_dr": 100,
+      "capture_dr_origin": "Auto resolved, not fixed",
+      "neutral_kind": "G",
+      "input": {
+        "file": "training/checkpoints/dr100-candidate-inputs/DSCF1440/G.fjlrg",
+        "container_sha256": "5ea2ee58b9b1741df3503246b54cadd9c0121d2e65f8c78b7d89b10d5e933449",
+        "sidecar_sha256": "aebc5468b5497b85d213ecbefcb4d440f2dcba9c8acd7427ac0503171dbc0eff"
+      },
+      "reference": {
+        "file": "calibration-input/dr100-candidate-references/DSCF1440.tif",
+        "sha256": "924176b6dc7d9a527fca53e3f99e642b6fdf56adab9766dd3066268eac92a21a",
+        "working_sha256": "a1813ef2ba5af548d553ffba8a498f2470bad9489174d5bb503c85c825055532"
+      },
+      "aligned_input_working_sha256": "f6c20d78b347906cfec2fb33905cf9cf574bf9bd3bfa61b4a2ac74a0c5a7ce6a",
+      "target_working_sha256": "a1813ef2ba5af548d553ffba8a498f2470bad9489174d5bb503c85c825055532"
+    }
+  ],
+  "replacement_allocation_by_stratum": [
+    {
+      "capture_dr": 200,
+      "neutral_kind": "G",
+      "historical_sources": 1,
+      "omitted_updates_per_seed": 0
+    },
+    {
+      "capture_dr": 200,
+      "neutral_kind": "W",
+      "historical_sources": 32,
+      "omitted_updates_per_seed": 13
+    },
+    {
+      "capture_dr": 400,
+      "neutral_kind": "P",
+      "historical_sources": 166,
+      "omitted_updates_per_seed": 66
+    },
+    {
+      "capture_dr": 400,
+      "neutral_kind": "W",
+      "historical_sources": 256,
+      "omitted_updates_per_seed": 101
+    }
+  ],
+  "selection_rule": "Largest-remainder allocation proportional to historical capture-DR/WB strata. Within each seed/stratum choose unique historical names by salted metadata hash, distribute over epochs by a second salted hash, replace their original slots by a salted per-epoch ordering of all nine candidates. No scene scores enter selection.",
+  "schedules": {
+    "42": {
+      "replacements_by_epoch": [
+        [
+          {
+            "slot": 14,
+            "historical_name": "DSCF1006.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 20,
+            "historical_name": "DSCF1108.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 27,
+            "historical_name": "DSCF1143.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 94,
+            "historical_name": "DSCF0420.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 163,
+            "historical_name": "DSCF1056.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 203,
+            "historical_name": "DSCF0894.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 238,
+            "historical_name": "DSCF0838.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 243,
+            "historical_name": "DSCF0460.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 400,
+            "historical_name": "DSCF0490.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 12,
+            "historical_name": "DSCF0957.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 15,
+            "historical_name": "DSCF0471.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 106,
+            "historical_name": "DSCF1060.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 110,
+            "historical_name": "DSCF0529.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 134,
+            "historical_name": "DSCF1092.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 156,
+            "historical_name": "DSCF0476.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 245,
+            "historical_name": "DSCF0801.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 344,
+            "historical_name": "DSCF1050.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 403,
+            "historical_name": "DSCF0779.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 101,
+            "historical_name": "DSCF0912.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 118,
+            "historical_name": "DSCF0859.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 182,
+            "historical_name": "DSCF0755.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 231,
+            "historical_name": "DSCF0991.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 259,
+            "historical_name": "DSCF0436.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 263,
+            "historical_name": "DSCF1140.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 284,
+            "historical_name": "DSCF0537.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 369,
+            "historical_name": "DSCF1160.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 426,
+            "historical_name": "DSCF0818.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 62,
+            "historical_name": "DSCF0977.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 130,
+            "historical_name": "DSCF0746.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 220,
+            "historical_name": "DSCF0948.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 238,
+            "historical_name": "DSCF1117.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 282,
+            "historical_name": "DSCF0994.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 388,
+            "historical_name": "DSCF0800.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 403,
+            "historical_name": "DSCF0472.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 424,
+            "historical_name": "DSCF0785.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 435,
+            "historical_name": "DSCF1171.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 34,
+            "historical_name": "DSCF1152.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 68,
+            "historical_name": "DSCF0749.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 72,
+            "historical_name": "DSCF0770.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 143,
+            "historical_name": "DSCF0783.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 206,
+            "historical_name": "DSCF1163.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 252,
+            "historical_name": "DSCF1009.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 275,
+            "historical_name": "DSCF1145.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 388,
+            "historical_name": "DSCF1132.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 422,
+            "historical_name": "DSCF0775.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 4,
+            "historical_name": "DSCF1129.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 53,
+            "historical_name": "DSCF0477.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 136,
+            "historical_name": "DSCF1053.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 199,
+            "historical_name": "DSCF0771.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 236,
+            "historical_name": "DSCF0930.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 318,
+            "historical_name": "DSCF0753.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 364,
+            "historical_name": "DSCF0802.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 399,
+            "historical_name": "DSCF0807.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 450,
+            "historical_name": "DSCF0489.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 49,
+            "historical_name": "DSCF1137.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 61,
+            "historical_name": "DSCF0968.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 146,
+            "historical_name": "DSCF0882.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 155,
+            "historical_name": "DSCF1097.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 157,
+            "historical_name": "DSCF1182.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 208,
+            "historical_name": "DSCF0927.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 237,
+            "historical_name": "DSCF0812.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 308,
+            "historical_name": "DSCF0988.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 385,
+            "historical_name": "DSCF1058.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 34,
+            "historical_name": "DSCF0853.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 164,
+            "historical_name": "DSCF0767.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 196,
+            "historical_name": "DSCF1187.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 225,
+            "historical_name": "DSCF0926.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 241,
+            "historical_name": "DSCF0805.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 248,
+            "historical_name": "DSCF1162.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 273,
+            "historical_name": "DSCF1012.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 289,
+            "historical_name": "DSCF1004.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 323,
+            "historical_name": "DSCF0794.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 0,
+            "historical_name": "DSCF0981.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 91,
+            "historical_name": "DSCF0491.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 121,
+            "historical_name": "DSCF1144.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 196,
+            "historical_name": "DSCF1109.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 230,
+            "historical_name": "DSCF1001.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 233,
+            "historical_name": "DSCF0777.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 285,
+            "historical_name": "DSCF0916.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 318,
+            "historical_name": "DSCF0855.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 384,
+            "historical_name": "DSCF1136.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 118,
+            "historical_name": "DSCF0959.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 122,
+            "historical_name": "DSCF0808.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 147,
+            "historical_name": "DSCF0796.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 208,
+            "historical_name": "DSCF1065.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 260,
+            "historical_name": "DSCF0982.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 282,
+            "historical_name": "DSCF0534.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 306,
+            "historical_name": "DSCF0745.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 331,
+            "historical_name": "DSCF0973.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 334,
+            "historical_name": "DSCF1090.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 18,
+            "historical_name": "DSCF0531.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 29,
+            "historical_name": "DSCF1049.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 42,
+            "historical_name": "DSCF0840.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 188,
+            "historical_name": "DSCF0750.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 315,
+            "historical_name": "DSCF0989.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 348,
+            "historical_name": "DSCF0496.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 386,
+            "historical_name": "DSCF0792.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 401,
+            "historical_name": "DSCF0498.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 409,
+            "historical_name": "DSCF0752.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 22,
+            "historical_name": "DSCF1151.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 43,
+            "historical_name": "DSCF0825.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 72,
+            "historical_name": "DSCF0458.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 74,
+            "historical_name": "DSCF0984.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 97,
+            "historical_name": "DSCF1123.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 210,
+            "historical_name": "DSCF0886.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 278,
+            "historical_name": "DSCF1135.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 353,
+            "historical_name": "DSCF0526.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 418,
+            "historical_name": "DSCF1131.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 7,
+            "historical_name": "DSCF1158.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 80,
+            "historical_name": "DSCF1170.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 107,
+            "historical_name": "DSCF1155.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 132,
+            "historical_name": "DSCF0854.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 167,
+            "historical_name": "DSCF0442.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 285,
+            "historical_name": "DSCF0530.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 340,
+            "historical_name": "DSCF0506.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 442,
+            "historical_name": "DSCF1121.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 453,
+            "historical_name": "DSCF0910.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 24,
+            "historical_name": "DSCF0527.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 55,
+            "historical_name": "DSCF1098.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 132,
+            "historical_name": "DSCF0786.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 191,
+            "historical_name": "DSCF0893.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 214,
+            "historical_name": "DSCF1173.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 295,
+            "historical_name": "DSCF1059.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 316,
+            "historical_name": "DSCF1130.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 317,
+            "historical_name": "DSCF1062.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 346,
+            "historical_name": "DSCF0902.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 8,
+            "historical_name": "DSCF1186.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 20,
+            "historical_name": "DSCF1091.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 24,
+            "historical_name": "DSCF1127.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 55,
+            "historical_name": "DSCF0843.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 180,
+            "historical_name": "DSCF0826.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 199,
+            "historical_name": "DSCF1011.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 219,
+            "historical_name": "DSCF0788.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 308,
+            "historical_name": "DSCF0935.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 331,
+            "historical_name": "DSCF1055.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 0,
+            "historical_name": "DSCF0960.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 53,
+            "historical_name": "DSCF1074.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 74,
+            "historical_name": "DSCF0803.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 90,
+            "historical_name": "DSCF0899.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 167,
+            "historical_name": "DSCF0505.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 366,
+            "historical_name": "DSCF0921.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 421,
+            "historical_name": "DSCF0884.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 439,
+            "historical_name": "DSCF0501.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 442,
+            "historical_name": "DSCF1002.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 58,
+            "historical_name": "DSCF0390.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 106,
+            "historical_name": "DSCF1101.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 108,
+            "historical_name": "DSCF0889.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 122,
+            "historical_name": "DSCF0958.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 160,
+            "historical_name": "DSCF0844.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 187,
+            "historical_name": "DSCF1046.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 203,
+            "historical_name": "DSCF1112.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 385,
+            "historical_name": "DSCF1180.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 395,
+            "historical_name": "DSCF0849.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 34,
+            "historical_name": "DSCF1141.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 160,
+            "historical_name": "DSCF0945.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 186,
+            "historical_name": "DSCF1081.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 235,
+            "historical_name": "DSCF0965.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 290,
+            "historical_name": "DSCF0887.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 295,
+            "historical_name": "DSCF0347.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 332,
+            "historical_name": "DSCF0510.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 397,
+            "historical_name": "DSCF0848.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 420,
+            "historical_name": "DSCF0915.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 13,
+            "historical_name": "DSCF0741.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 20,
+            "historical_name": "DSCF0758.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 48,
+            "historical_name": "DSCF0983.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 106,
+            "historical_name": "DSCF0997.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 211,
+            "historical_name": "DSCF0776.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 258,
+            "historical_name": "DSCF0493.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 295,
+            "historical_name": "DSCF0934.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 370,
+            "historical_name": "DSCF0762.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 381,
+            "historical_name": "DSCF0389.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 88,
+            "historical_name": "DSCF0508.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 90,
+            "historical_name": "DSCF0972.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 122,
+            "historical_name": "DSCF0835.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 142,
+            "historical_name": "DSCF0978.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 196,
+            "historical_name": "DSCF1189.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 269,
+            "historical_name": "DSCF0995.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 281,
+            "historical_name": "DSCF1169.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 364,
+            "historical_name": "DSCF0952.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 439,
+            "historical_name": "DSCF0976.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ]
+      ],
+      "order_sha256": "2ec78d4326622b54f2bdaa2b45df7745825581c2d183b6cd5d08ab8d6e5119b6",
+      "historical_updates": 8920,
+      "candidate_updates": 180,
+      "total_updates": 9100
+    },
+    "43": {
+      "replacements_by_epoch": [
+        [
+          {
+            "slot": 10,
+            "historical_name": "DSCF1054.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 45,
+            "historical_name": "DSCF0816.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 99,
+            "historical_name": "DSCF0741.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 168,
+            "historical_name": "DSCF0850.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 238,
+            "historical_name": "DSCF1147.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 249,
+            "historical_name": "DSCF1092.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 301,
+            "historical_name": "DSCF0861.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 387,
+            "historical_name": "DSCF1067.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 412,
+            "historical_name": "DSCF1011.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 15,
+            "historical_name": "DSCF1064.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 42,
+            "historical_name": "DSCF0942.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 69,
+            "historical_name": "DSCF0389.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 205,
+            "historical_name": "DSCF0973.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 236,
+            "historical_name": "DSCF1158.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 308,
+            "historical_name": "DSCF0975.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 324,
+            "historical_name": "DSCF0767.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 350,
+            "historical_name": "DSCF1062.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 371,
+            "historical_name": "DSCF1165.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 1,
+            "historical_name": "DSCF1186.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 20,
+            "historical_name": "DSCF0908.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 84,
+            "historical_name": "DSCF1168.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 161,
+            "historical_name": "DSCF0808.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 186,
+            "historical_name": "DSCF1046.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 227,
+            "historical_name": "DSCF0523.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 284,
+            "historical_name": "DSCF0968.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 335,
+            "historical_name": "DSCF1110.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 362,
+            "historical_name": "DSCF1130.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 45,
+            "historical_name": "DSCF0974.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 63,
+            "historical_name": "DSCF0490.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 116,
+            "historical_name": "DSCF0805.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 161,
+            "historical_name": "DSCF1121.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 181,
+            "historical_name": "DSCF0969.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 199,
+            "historical_name": "DSCF1086.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 262,
+            "historical_name": "DSCF0474.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 391,
+            "historical_name": "DSCF0936.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 402,
+            "historical_name": "DSCF1174.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 8,
+            "historical_name": "DSCF1056.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 9,
+            "historical_name": "DSCF0889.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 143,
+            "historical_name": "DSCF1049.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 145,
+            "historical_name": "DSCF1185.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 189,
+            "historical_name": "DSCF0997.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 327,
+            "historical_name": "DSCF0901.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 361,
+            "historical_name": "DSCF0951.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 397,
+            "historical_name": "DSCF0771.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 437,
+            "historical_name": "DSCF0458.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 53,
+            "historical_name": "DSCF1099.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 96,
+            "historical_name": "DSCF1093.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 104,
+            "historical_name": "DSCF0959.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 114,
+            "historical_name": "DSCF1160.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 142,
+            "historical_name": "DSCF0775.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 191,
+            "historical_name": "DSCF0984.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 268,
+            "historical_name": "DSCF0972.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 395,
+            "historical_name": "DSCF0491.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 425,
+            "historical_name": "DSCF1074.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 104,
+            "historical_name": "DSCF1097.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 131,
+            "historical_name": "DSCF0900.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 183,
+            "historical_name": "DSCF1010.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 209,
+            "historical_name": "DSCF0798.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 319,
+            "historical_name": "DSCF1143.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 331,
+            "historical_name": "DSCF1138.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 336,
+            "historical_name": "DSCF1171.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 375,
+            "historical_name": "DSCF0899.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 389,
+            "historical_name": "DSCF1122.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 87,
+            "historical_name": "DSCF0763.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 109,
+            "historical_name": "DSCF0501.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 153,
+            "historical_name": "DSCF0994.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 294,
+            "historical_name": "DSCF1132.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 331,
+            "historical_name": "DSCF0983.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 354,
+            "historical_name": "DSCF0800.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 360,
+            "historical_name": "DSCF0537.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 400,
+            "historical_name": "DSCF0778.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 408,
+            "historical_name": "DSCF1095.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 39,
+            "historical_name": "DSCF0391.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 77,
+            "historical_name": "DSCF1123.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 94,
+            "historical_name": "DSCF1164.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 98,
+            "historical_name": "DSCF0987.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 133,
+            "historical_name": "DSCF0761.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 312,
+            "historical_name": "DSCF0918.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 385,
+            "historical_name": "DSCF0967.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 399,
+            "historical_name": "DSCF1177.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 414,
+            "historical_name": "DSCF0981.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 20,
+            "historical_name": "DSCF1140.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 34,
+            "historical_name": "DSCF0982.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 35,
+            "historical_name": "DSCF1089.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 70,
+            "historical_name": "DSCF1104.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 98,
+            "historical_name": "DSCF0935.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 136,
+            "historical_name": "DSCF0966.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 357,
+            "historical_name": "DSCF0838.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 436,
+            "historical_name": "DSCF0744.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 442,
+            "historical_name": "DSCF1052.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 53,
+            "historical_name": "DSCF1053.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 112,
+            "historical_name": "DSCF1176.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 145,
+            "historical_name": "DSCF0770.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 190,
+            "historical_name": "DSCF0860.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 197,
+            "historical_name": "DSCF0464.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 308,
+            "historical_name": "DSCF0790.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 333,
+            "historical_name": "DSCF0944.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 391,
+            "historical_name": "DSCF0958.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 421,
+            "historical_name": "DSCF0436.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 35,
+            "historical_name": "DSCF1166.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 52,
+            "historical_name": "DSCF0526.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 109,
+            "historical_name": "DSCF0766.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 235,
+            "historical_name": "DSCF0928.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 271,
+            "historical_name": "DSCF0797.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 294,
+            "historical_name": "DSCF1170.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 319,
+            "historical_name": "DSCF1162.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 357,
+            "historical_name": "DSCF0907.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 442,
+            "historical_name": "DSCF0960.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 42,
+            "historical_name": "DSCF1108.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 113,
+            "historical_name": "DSCF0980.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 158,
+            "historical_name": "DSCF0913.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 242,
+            "historical_name": "DSCF0924.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 311,
+            "historical_name": "DSCF0487.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 374,
+            "historical_name": "DSCF0843.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 392,
+            "historical_name": "DSCF1002.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 412,
+            "historical_name": "DSCF0440.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 429,
+            "historical_name": "DSCF0809.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 176,
+            "historical_name": "DSCF1135.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 192,
+            "historical_name": "DSCF0506.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 213,
+            "historical_name": "DSCF0882.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 229,
+            "historical_name": "DSCF0991.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 287,
+            "historical_name": "DSCF1146.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 327,
+            "historical_name": "DSCF0932.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 399,
+            "historical_name": "DSCF1111.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 405,
+            "historical_name": "DSCF0949.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 423,
+            "historical_name": "DSCF0891.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 45,
+            "historical_name": "DSCF0764.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 55,
+            "historical_name": "DSCF0851.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 86,
+            "historical_name": "DSCF0902.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 189,
+            "historical_name": "DSCF1088.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 190,
+            "historical_name": "DSCF0783.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 194,
+            "historical_name": "DSCF1073.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 224,
+            "historical_name": "DSCF1082.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 336,
+            "historical_name": "DSCF0812.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 418,
+            "historical_name": "DSCF1155.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 158,
+            "historical_name": "DSCF0828.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 184,
+            "historical_name": "DSCF0821.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 188,
+            "historical_name": "DSCF1157.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 223,
+            "historical_name": "DSCF1167.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 245,
+            "historical_name": "DSCF0827.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 259,
+            "historical_name": "DSCF0840.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 415,
+            "historical_name": "DSCF0883.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 442,
+            "historical_name": "DSCF1124.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 446,
+            "historical_name": "DSCF0442.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 11,
+            "historical_name": "DSCF0822.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 59,
+            "historical_name": "DSCF0441.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 93,
+            "historical_name": "DSCF1012.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 223,
+            "historical_name": "DSCF0922.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 241,
+            "historical_name": "DSCF0528.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 288,
+            "historical_name": "DSCF0759.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 316,
+            "historical_name": "DSCF0855.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 338,
+            "historical_name": "DSCF1145.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 358,
+            "historical_name": "DSCF0837.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 11,
+            "historical_name": "DSCF0999.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 24,
+            "historical_name": "DSCF0507.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 57,
+            "historical_name": "DSCF1051.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 125,
+            "historical_name": "DSCF0937.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 163,
+            "historical_name": "DSCF1100.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 256,
+            "historical_name": "DSCF0898.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 358,
+            "historical_name": "DSCF0965.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 379,
+            "historical_name": "DSCF0955.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 391,
+            "historical_name": "DSCF0849.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 73,
+            "historical_name": "DSCF1008.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 75,
+            "historical_name": "DSCF0954.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 102,
+            "historical_name": "DSCF0927.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 108,
+            "historical_name": "DSCF0532.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 293,
+            "historical_name": "DSCF1137.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 317,
+            "historical_name": "DSCF1009.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 389,
+            "historical_name": "DSCF0753.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 425,
+            "historical_name": "DSCF0947.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 441,
+            "historical_name": "DSCF1182.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 9,
+            "historical_name": "DSCF0508.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 42,
+            "historical_name": "DSCF0788.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 236,
+            "historical_name": "DSCF0842.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 302,
+            "historical_name": "DSCF0940.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 355,
+            "historical_name": "DSCF0745.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 382,
+            "historical_name": "DSCF0738.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 383,
+            "historical_name": "DSCF1091.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 413,
+            "historical_name": "DSCF0886.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 445,
+            "historical_name": "DSCF0856.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          }
+        ]
+      ],
+      "order_sha256": "e04bbce609f1afcbff13856ee6e3f6eebadcd63ee639e59e0705b9dfaf533391",
+      "historical_updates": 8920,
+      "candidate_updates": 180,
+      "total_updates": 9100
+    },
+    "44": {
+      "replacements_by_epoch": [
+        [
+          {
+            "slot": 16,
+            "historical_name": "DSCF1064.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 25,
+            "historical_name": "DSCF0476.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 97,
+            "historical_name": "DSCF0800.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 208,
+            "historical_name": "DSCF1070.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 274,
+            "historical_name": "DSCF0772.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 333,
+            "historical_name": "DSCF0859.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 367,
+            "historical_name": "DSCF0780.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 400,
+            "historical_name": "DSCF0940.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 427,
+            "historical_name": "DSCF0945.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 91,
+            "historical_name": "DSCF0910.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 106,
+            "historical_name": "DSCF0986.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 207,
+            "historical_name": "DSCF0348.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 246,
+            "historical_name": "DSCF0802.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 284,
+            "historical_name": "DSCF0964.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 319,
+            "historical_name": "DSCF0857.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 355,
+            "historical_name": "DSCF1115.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 397,
+            "historical_name": "DSCF1181.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 423,
+            "historical_name": "DSCF1165.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 11,
+            "historical_name": "DSCF1158.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 134,
+            "historical_name": "DSCF0953.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 154,
+            "historical_name": "DSCF1162.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 168,
+            "historical_name": "DSCF0798.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 244,
+            "historical_name": "DSCF1152.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 246,
+            "historical_name": "DSCF0784.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 406,
+            "historical_name": "DSCF1085.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 424,
+            "historical_name": "DSCF0812.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 435,
+            "historical_name": "DSCF1149.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 52,
+            "historical_name": "DSCF1092.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 95,
+            "historical_name": "DSCF1098.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 125,
+            "historical_name": "DSCF0777.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 186,
+            "historical_name": "DSCF0771.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 276,
+            "historical_name": "DSCF0976.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 282,
+            "historical_name": "DSCF0749.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 330,
+            "historical_name": "DSCF0989.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 337,
+            "historical_name": "DSCF0494.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 398,
+            "historical_name": "DSCF0528.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 81,
+            "historical_name": "DSCF0895.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 103,
+            "historical_name": "DSCF0496.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 112,
+            "historical_name": "DSCF0536.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 162,
+            "historical_name": "DSCF0939.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 320,
+            "historical_name": "DSCF0497.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 354,
+            "historical_name": "DSCF0770.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 381,
+            "historical_name": "DSCF1178.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 431,
+            "historical_name": "DSCF0738.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 447,
+            "historical_name": "DSCF0527.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 29,
+            "historical_name": "DSCF1145.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 154,
+            "historical_name": "DSCF0968.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 235,
+            "historical_name": "DSCF0912.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 258,
+            "historical_name": "DSCF0973.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 260,
+            "historical_name": "DSCF1006.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 273,
+            "historical_name": "DSCF0530.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 314,
+            "historical_name": "DSCF1001.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 382,
+            "historical_name": "DSCF1135.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 393,
+            "historical_name": "DSCF0788.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 0,
+            "historical_name": "DSCF0938.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 13,
+            "historical_name": "DSCF0850.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 23,
+            "historical_name": "DSCF0934.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 71,
+            "historical_name": "DSCF0889.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 106,
+            "historical_name": "DSCF0839.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 226,
+            "historical_name": "DSCF1184.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 361,
+            "historical_name": "DSCF1011.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 412,
+            "historical_name": "DSCF1132.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 439,
+            "historical_name": "DSCF0905.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 46,
+            "historical_name": "DSCF1104.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 54,
+            "historical_name": "DSCF1063.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 122,
+            "historical_name": "DSCF0847.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 125,
+            "historical_name": "DSCF1093.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 143,
+            "historical_name": "DSCF1130.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 159,
+            "historical_name": "DSCF0804.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 196,
+            "historical_name": "DSCF1097.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 303,
+            "historical_name": "DSCF0831.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 368,
+            "historical_name": "DSCF0782.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 62,
+            "historical_name": "DSCF1143.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 102,
+            "historical_name": "DSCF0775.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 210,
+            "historical_name": "DSCF0890.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 222,
+            "historical_name": "DSCF1090.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 231,
+            "historical_name": "DSCF0958.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 269,
+            "historical_name": "DSCF0827.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 292,
+            "historical_name": "DSCF0993.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 356,
+            "historical_name": "DSCF1000.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 364,
+            "historical_name": "DSCF1046.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 12,
+            "historical_name": "DSCF0823.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 96,
+            "historical_name": "DSCF1106.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 178,
+            "historical_name": "DSCF1125.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 198,
+            "historical_name": "DSCF1121.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 237,
+            "historical_name": "DSCF1185.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 241,
+            "historical_name": "DSCF1048.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 278,
+            "historical_name": "DSCF0781.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 343,
+            "historical_name": "DSCF0828.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 440,
+            "historical_name": "DSCF1102.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 46,
+            "historical_name": "DSCF0990.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 69,
+            "historical_name": "DSCF1169.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 71,
+            "historical_name": "DSCF0752.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 103,
+            "historical_name": "DSCF0744.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 153,
+            "historical_name": "DSCF0468.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 279,
+            "historical_name": "DSCF0493.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 323,
+            "historical_name": "DSCF0756.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 387,
+            "historical_name": "DSCF0853.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 388,
+            "historical_name": "DSCF0458.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 117,
+            "historical_name": "DSCF0974.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 120,
+            "historical_name": "DSCF0816.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 134,
+            "historical_name": "DSCF0768.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 201,
+            "historical_name": "DSCF0942.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 203,
+            "historical_name": "DSCF1078.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 299,
+            "historical_name": "DSCF0954.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 329,
+            "historical_name": "DSCF0796.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 431,
+            "historical_name": "DSCF1123.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 433,
+            "historical_name": "DSCF0971.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 105,
+            "historical_name": "DSCF1171.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 108,
+            "historical_name": "DSCF1168.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 183,
+            "historical_name": "DSCF0391.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 211,
+            "historical_name": "DSCF1065.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 241,
+            "historical_name": "DSCF1051.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 243,
+            "historical_name": "DSCF0822.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 292,
+            "historical_name": "DSCF1075.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 360,
+            "historical_name": "DSCF0529.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 414,
+            "historical_name": "DSCF1105.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 39,
+            "historical_name": "DSCF0984.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 227,
+            "historical_name": "DSCF0966.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 253,
+            "historical_name": "DSCF0963.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 261,
+            "historical_name": "DSCF0855.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 275,
+            "historical_name": "DSCF0801.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 290,
+            "historical_name": "DSCF0998.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 364,
+            "historical_name": "DSCF0906.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 432,
+            "historical_name": "DSCF0487.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 443,
+            "historical_name": "DSCF0825.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 1,
+            "historical_name": "DSCF1003.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 133,
+            "historical_name": "DSCF1126.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 140,
+            "historical_name": "DSCF1155.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 231,
+            "historical_name": "DSCF1113.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 294,
+            "historical_name": "DSCF0523.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 314,
+            "historical_name": "DSCF1180.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 322,
+            "historical_name": "DSCF1089.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 326,
+            "historical_name": "DSCF0746.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 373,
+            "historical_name": "DSCF0745.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 44,
+            "historical_name": "DSCF0477.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 74,
+            "historical_name": "DSCF0891.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 93,
+            "historical_name": "DSCF1127.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 122,
+            "historical_name": "DSCF0909.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 180,
+            "historical_name": "DSCF0970.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 209,
+            "historical_name": "DSCF0901.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 322,
+            "historical_name": "DSCF0508.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 349,
+            "historical_name": "DSCF1160.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 376,
+            "historical_name": "DSCF1128.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 21,
+            "historical_name": "DSCF0811.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 114,
+            "historical_name": "DSCF1005.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 125,
+            "historical_name": "DSCF0835.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 168,
+            "historical_name": "DSCF0902.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 178,
+            "historical_name": "DSCF1057.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 215,
+            "historical_name": "DSCF0915.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 273,
+            "historical_name": "DSCF1141.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 295,
+            "historical_name": "DSCF1138.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 432,
+            "historical_name": "DSCF1137.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 75,
+            "historical_name": "DSCF0907.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 79,
+            "historical_name": "DSCF1095.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 115,
+            "historical_name": "DSCF1166.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 144,
+            "historical_name": "DSCF0844.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 154,
+            "historical_name": "DSCF0896.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 179,
+            "historical_name": "DSCF1071.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 267,
+            "historical_name": "DSCF1136.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 297,
+            "historical_name": "DSCF0950.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 308,
+            "historical_name": "DSCF0946.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 117,
+            "historical_name": "DSCF0472.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 173,
+            "historical_name": "DSCF1056.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 183,
+            "historical_name": "DSCF1060.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 218,
+            "historical_name": "DSCF0817.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 225,
+            "historical_name": "DSCF0936.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 267,
+            "historical_name": "DSCF0840.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 331,
+            "historical_name": "DSCF1167.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 363,
+            "historical_name": "DSCF1119.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          },
+          {
+            "slot": 377,
+            "historical_name": "DSCF0861.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          }
+        ],
+        [
+          {
+            "slot": 22,
+            "historical_name": "DSCF0977.RAF",
+            "candidate_name": "DSCF1432.RAF"
+          },
+          {
+            "slot": 28,
+            "historical_name": "DSCF1053.RAF",
+            "candidate_name": "DSCF1438.RAF"
+          },
+          {
+            "slot": 305,
+            "historical_name": "DSCF0743.RAF",
+            "candidate_name": "DSCF1430.RAF"
+          },
+          {
+            "slot": 316,
+            "historical_name": "DSCF1147.RAF",
+            "candidate_name": "DSCF1440.RAF"
+          },
+          {
+            "slot": 358,
+            "historical_name": "DSCF0972.RAF",
+            "candidate_name": "DSCF1436.RAF"
+          },
+          {
+            "slot": 387,
+            "historical_name": "DSCF1079.RAF",
+            "candidate_name": "DSCF1424.RAF"
+          },
+          {
+            "slot": 404,
+            "historical_name": "DSCF0999.RAF",
+            "candidate_name": "DSCF1428.RAF"
+          },
+          {
+            "slot": 415,
+            "historical_name": "DSCF1164.RAF",
+            "candidate_name": "DSCF1434.RAF"
+          },
+          {
+            "slot": 442,
+            "historical_name": "DSCF0848.RAF",
+            "candidate_name": "DSCF1426.RAF"
+          }
+        ]
+      ],
+      "order_sha256": "6b4e5602c58ad4b0248ca80ad6f93e6922bd70fc8545a8fc7fae14b20eeda480",
+      "historical_updates": 8920,
+      "candidate_updates": 180,
+      "total_updates": 9100
+    }
+  },
+  "evaluation": {
+    "endpoint_epoch": 20,
+    "all_seeds": true,
+    "device": "cpu",
+    "metric": "provia_color_pilot.dev_metrics",
+    "primary": "Report per-seed mean CIEDE2000 on the 12 frozen DR100 development scenes, new minus historical separately for G and neutral, and the change in neutral-minus-G difference. Repeatable DR100 neutral retention improvement requires neutral absolute error and neutral-minus-G difference both decrease in each seed. Report all effects even on failure.",
+    "secondary": "Reapply the original five numerical screen criteria prospectively to the new paired WB comparison. Report DR200/DR400 and identity/treated strata, scene p95 and unclamped linear L1, and per-scene paired values. Historical result remains FAIL (4/5).",
+    "screen": {
+      "pooled_dev_mean_delta_max": -0.25,
+      "each_seed_dev_mean_delta_strict_max": 0.0,
+      "pooled_dev_mean_scene_p95_delta_max": 0.0,
+      "treated79_pooled_mean_delta_strict_max": 0.0,
+      "identity37_each_seed_mean_delta_max": 0.1
+    },
+    "canary_names": [
+      "DSCF1423.RAF",
+      "DSCF1118.RAF",
+      "DSCF0945.RAF",
+      "DSCF1393.RAF",
+      "DSCF0731.RAF",
+      "DSCF1020.RAF",
+      "DSCF1440.RAF"
+    ],
+    "canary_tolerances": {
+      "mean_dE00": 1e-05,
+      "p95_dE00": 0.0001,
+      "linear_l1_unclamped": 1e-07
+    },
+    "fit_metrics": "Report new candidate scenes and metadata-selected historical FIT canaries separately as in-sample diagnostics.",
+    "completion": "All six new endpoints are required at the fixed budget; no early stopping, seed selection, or model promotion."
+  },
+  "limits": "Known development results informed the follow-up question; the same development split is internal, not independent acceptance. Substitution changes scene content, session, ISO, capture DR, and candidate geometry together. Frozen acquisition TIFFs are identical across arms, with no inference about training-response invariance across alternate renders. No protected media or app changes.",
+  "training_admission": false,
+  "pair_cache_purpose": "Preparation and read-only data preflight only"
+}
