@@ -1,0 +1,24 @@
+{
+  "schema": "dr100-support-study-production-authorization-v1",
+  "execution_sha256": "25a820e70bcc57d85e3a3fa6268e6004884bae9f85f995cefde6a681bb58be3e",
+  "design_sha256": "02c6ce3bae2246a2aee13861a9a288e987ae4a3fbe89bcc5ad3d31ebc7cca43e",
+  "smoke_sha256": "ecdf00c8a220628aeb4e1c7a2c00d934351116a75e72b238e0539412484c0885",
+  "authorization": "User explicitly instructed Codex to run the smoke test, all six training runs, and continue until completion.",
+  "training_admission_for_this_study_only": true,
+  "candidate_names": [
+    "DSCF1424.RAF",
+    "DSCF1426.RAF",
+    "DSCF1428.RAF",
+    "DSCF1430.RAF",
+    "DSCF1432.RAF",
+    "DSCF1434.RAF",
+    "DSCF1436.RAF",
+    "DSCF1438.RAF",
+    "DSCF1440.RAF"
+  ],
+  "runs": 6,
+  "updates_per_run": 9100,
+  "protected_access": false,
+  "original_dr100_acceptance_exclusion_preserved": true,
+  "historical_screen_passed": false
+}

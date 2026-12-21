@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "execution_sha256": "25a820e70bcc57d85e3a3fa6268e6004884bae9f85f995cefde6a681bb58be3e",
+  "full_preflight_sha256": "b96daa17f92e4c43a3fe5fea444843cc5c7c70d3697c9ff9ee841012797ed8a7",
+  "resume": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "interrupted_complete": false,
+    "stale_refused": true,
+    "unknown_refused": true,
+    "updates": 18,
+    "interrupt_after": 10
+  },
+  "device": "mps",
+  "scenes": [
+    "DSCF1423.RAF",
+    "DSCF1440.RAF"
+  ],
+  "losses": {
+    "G": [
+      0.4048125147819519,
+      0.3086138069629669
+    ],
+    "neutral": [
+      0.4048125147819519,
+      0.3086138069629669
+    ]
+  },
+  "disposable_updates": 4,
+  "production_updates": 0
+}
