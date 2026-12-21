@@ -1,0 +1,24 @@
+{
+  "schema": "dr100-support-identity-routing-verification-v1",
+  "verified": true,
+  "plan_sha256": "a2831e3fe9808236725aa680d9e8ea49fae877b1c45403445bd9ae02f9653451",
+  "report_sha256": "b066d386cd0c72174501016d05fe03fa83baec2d0161e2444777f387a478fe09",
+  "script_sha256": "249c24c636617e0e3c8007d9deb644d82116fd8fc1209052ac18ae4788e723ac",
+  "reproduced_forward_cells": 348,
+  "max_metric_abs_gaps": {
+    "mean_dE00": 0.0,
+    "p95_dE00": 0.0,
+    "linear_l1_unclamped": 0.0
+  },
+  "independent_gate_checks": {
+    "pooled_dev_mean": true,
+    "every_seed_dev_mean": true,
+    "pooled_dev_scene_p95": true,
+    "treated_pooled_mean": true,
+    "identity_each_seed": true
+  },
+  "internal_screen_passed": true,
+  "original_paired_screen_passed": false,
+  "support_paired_screen_passed": false,
+  "scope": "Internal routed system on the previously examined development roster; prospective independent acceptance remains separate."
+}
