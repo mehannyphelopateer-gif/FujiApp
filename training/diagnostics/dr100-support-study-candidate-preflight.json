@@ -1,0 +1,15 @@
+{
+  "schema": "dr100-support-study-candidate-preflight-v1",
+  "passed": true,
+  "design_sha256": "02c6ce3bae2246a2aee13861a9a288e987ae4a3fbe89bcc5ad3d31ebc7cca43e",
+  "pair_readiness_sha256": "f40ecb27f8925d5556a4bfe43e59b3ad4d5e4c26cd9803e81083cc7618605cd2",
+  "data_adapter_sha256": "db09da32d21316434d40c9485a11e4c6ac0696bf290417f1a6ad634995df6db9",
+  "candidate_pairs": 9,
+  "identity_tensors_both_arms": 9,
+  "candidate_development_refusals": 9,
+  "schedules_reconstructed": 3,
+  "historical_pairs_opened": 0,
+  "model_access": false,
+  "optimizer_updates": 0,
+  "training_admission": false
+}
