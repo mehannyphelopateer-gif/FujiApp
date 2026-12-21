@@ -1,0 +1,4452 @@
+{
+  "schema": "dr100-support-retention-analysis-v1",
+  "scope": "Post-hoc description of the frozen historical and support evaluations. No source pixels, model weights, inference, or new training.",
+  "bindings": {
+    "training/diagnostics/dr100-support-study-execution.json": "25a820e70bcc57d85e3a3fa6268e6004884bae9f85f995cefde6a681bb58be3e",
+    "training/diagnostics/dr100-support-study-design.json": "02c6ce3bae2246a2aee13861a9a288e987ae4a3fbe89bcc5ad3d31ebc7cca43e",
+    "training/diagnostics/neutral-wb-study-manifest.json": "d416942f282ec8d1fbe65fad6ad6a4e3c30d612d7938cc6052bc364885b018d0",
+    "training/diagnostics/dr100-support-study-completion-verification.json": "09842a573603d97259b58c91a74af4beb66509e71d6b23c80b48ef5cc199b6ee",
+    "training/runs/dr100-support-study-report.json": "f8fa0843722139d54a3a7f3a7936dc07ddd3b1368400d3226ef9b5ac5974e1a0",
+    "training/runs/neutral-wb-study-seed42-G-eval.json": "bde894accc855be6cabf694e5d8eaab15dafc9d92013b355e517154b0d976666",
+    "training/runs/dr100-support-study-seed42-G-eval.json": "1635399bb85e6c9bc6d7ae5156daa52fd99bf662204d126ea6722362ef39a5cf",
+    "training/runs/neutral-wb-study-seed42-neutral-eval.json": "748b6d540f8fff7c72881baf4e880bebd2d113d916ed9b994644881801e35660",
+    "training/runs/dr100-support-study-seed42-neutral-eval.json": "e2d1c0ccf02bae77dca9c279e76bc6de1a3ba6b577a47e139bceb733fa7b2ca2",
+    "training/runs/neutral-wb-study-seed43-G-eval.json": "9f03fb7dd99f3162905f8a9a7f67b51e8fecf72fb4b1d8cbfa6138013e216635",
+    "training/runs/dr100-support-study-seed43-G-eval.json": "293760402764368ba680962cc8bdf511a8a4b4872ab004a3d8fba9deb8e9cf74",
+    "training/runs/neutral-wb-study-seed43-neutral-eval.json": "3b93d2fc150703a0813d45a01573b737b4ad304ab9608685a76572ea3f5efa9f",
+    "training/runs/dr100-support-study-seed43-neutral-eval.json": "2a97cb7bc98cf17d133d0e3571dc8c683d692f82ea1323c55228735101b63869",
+    "training/runs/neutral-wb-study-seed44-G-eval.json": "b6eb52f114f5dd74af92c49490f83bed2088528d900755bb0d608bfbbaf76e59",
+    "training/runs/dr100-support-study-seed44-G-eval.json": "6b5bdeaf67dba6d5f2410211b8da604a4e3062c5b6fb08c9128c0ddf148726b4",
+    "training/runs/neutral-wb-study-seed44-neutral-eval.json": "7b07428aeebb22572e1dc50e5d536644939f01d007f73d6bfd043aeae1da9365",
+    "training/runs/dr100-support-study-seed44-neutral-eval.json": "b79e8186fdfad08c6f8131ffda5bad4fff194ac0e0dd93595f73427e692801d3",
+    "training/diagnose_dr100_support_retention.py": "249c24c636617e0e3c8007d9deb644d82116fd8fc1209052ac18ae4788e723ac"
+  },
+  "groups": {
+    "all": 116,
+    "identity": 37,
+    "treated": 79,
+    "DR100": 12,
+    "DR200": 25,
+    "DR400": 79
+  },
+  "identity_sessions": {
+    "14": 37
+  },
+  "per_seed": {
+    "42": {
+      "identity_mean_gap": 0.22848569778874525,
+      "identity_margin": 0.1,
+      "positive_gap_sum": 38.74018957954663,
+      "negative_gap_sum": -30.286218761363052,
+      "by_DR": {
+        "100": {
+          "scenes": 12,
+          "mean_gap": 0.5810181014682408,
+          "contribution_to_identity_mean_gap": 0.1884383031788889,
+          "scenes_with_positive_gap": 8,
+          "scenes_with_neutral_absolute_improvement": 12,
+          "scenes_with_G_absolute_improvement": 12,
+          "scenes_with_increased_gap": 1
+        },
+        "200": {
+          "scenes": 25,
+          "mean_gap": 0.0592701440225874,
+          "contribution_to_identity_mean_gap": 0.04004739460985635,
+          "scenes_with_positive_gap": 8,
+          "scenes_with_neutral_absolute_improvement": 6,
+          "scenes_with_G_absolute_improvement": 11,
+          "scenes_with_increased_gap": 19
+        }
+      },
+      "ranked_identity_scenes": [
+        {
+          "name": "DSCF1401.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.315293222479377,
+              "historical_neutral": 8.318230160885141,
+              "support_G": 7.064069912911564,
+              "support_neutral": 15.278105383648764,
+              "G_change": -0.2512233095678127,
+              "neutral_change": 6.959875222763623,
+              "support_gap": 8.214035470737201,
+              "gap_change": 7.2110985323314365
+            },
+            "p95_dE00": {
+              "historical_G": 11.488145405709624,
+              "historical_neutral": 11.41201478282717,
+              "support_G": 10.977393984402477,
+              "support_neutral": 20.213018690676012,
+              "G_change": -0.5107514213071465,
+              "neutral_change": 8.801003907848843,
+              "support_gap": 9.235624706273535,
+              "gap_change": 9.31175532915599
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.028147493285064388,
+              "historical_neutral": 0.026976038163423744,
+              "support_G": 0.02817421627609379,
+              "support_neutral": 0.05489114076362876,
+              "G_change": 2.672299102940076e-05,
+              "neutral_change": 0.02791510260020502,
+              "support_gap": 0.026716924487534974,
+              "gap_change": 0.027888379609175618
+            }
+          }
+        },
+        {
+          "name": "DSCF1402.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 5.5930838966661005,
+              "historical_neutral": 7.0162495090681825,
+              "support_G": 5.767368963472719,
+              "support_neutral": 13.885202203359482,
+              "G_change": 0.17428506680661826,
+              "neutral_change": 6.868952694291299,
+              "support_gap": 8.117833239886764,
+              "gap_change": 6.694667627484682
+            },
+            "p95_dE00": {
+              "historical_G": 10.39253022735171,
+              "historical_neutral": 11.200209526193209,
+              "support_G": 10.38263643904489,
+              "support_neutral": 18.83526273769875,
+              "G_change": -0.009893788306818863,
+              "neutral_change": 7.635053211505539,
+              "support_gap": 8.452626298653858,
+              "gap_change": 7.644946999812358
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.022395111888912616,
+              "historical_neutral": 0.02238951251265759,
+              "support_G": 0.021168541695348726,
+              "support_neutral": 0.04046114743010143,
+              "G_change": -0.0012265701935638904,
+              "neutral_change": 0.01807163491744384,
+              "support_gap": 0.019292605734752704,
+              "gap_change": 0.01929820511100773
+            }
+          }
+        },
+        {
+          "name": "DSCF1419.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 17.996233599973618,
+              "historical_neutral": 24.577333484392796,
+              "support_G": 10.209929889823718,
+              "support_neutral": 17.648593867797587,
+              "G_change": -7.7863037101499,
+              "neutral_change": -6.928739616595209,
+              "support_gap": 7.438663977973869,
+              "gap_change": 0.8575640935546911
+            },
+            "p95_dE00": {
+              "historical_G": 21.59046685484122,
+              "historical_neutral": 29.71101069607272,
+              "support_G": 13.817708792885998,
+              "support_neutral": 21.679245710129113,
+              "G_change": -7.772758061955223,
+              "neutral_change": -8.031764985943607,
+              "support_gap": 7.861536917243114,
+              "gap_change": -0.2590069239883839
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.188194104179919,
+              "historical_neutral": 0.2939849789553569,
+              "support_G": 0.06158874467477641,
+              "support_neutral": 0.1853530879685659,
+              "G_change": -0.1266053595051426,
+              "neutral_change": -0.10863189098679102,
+              "support_gap": 0.12376434329378949,
+              "gap_change": 0.017973468518351576
+            }
+          }
+        },
+        {
+          "name": "DSCF1405.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.620374593716169,
+              "historical_neutral": 5.430291620675645,
+              "support_G": 6.724001635131876,
+              "support_neutral": 11.933559846165764,
+              "G_change": 0.10362704141570767,
+              "neutral_change": 6.503268225490119,
+              "support_gap": 5.209558211033888,
+              "gap_change": 6.399641184074412
+            },
+            "p95_dE00": {
+              "historical_G": 10.46050209153688,
+              "historical_neutral": 11.029687115549624,
+              "support_G": 10.634366910971453,
+              "support_neutral": 20.37036914391628,
+              "G_change": 0.17386481943457355,
+              "neutral_change": 9.340682028366658,
+              "support_gap": 9.736002232944829,
+              "gap_change": 9.166817208932084
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.01892769032318255,
+              "historical_neutral": 0.0170548224946143,
+              "support_G": 0.01785056834190818,
+              "support_neutral": 0.03355691426929607,
+              "G_change": -0.0010771219812743711,
+              "neutral_change": 0.01650209177468177,
+              "support_gap": 0.015706345927387892,
+              "gap_change": 0.01757921375595614
+            }
+          }
+        },
+        {
+          "name": "DSCF1421.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 5.7895250757691,
+              "historical_neutral": 7.5905735584691545,
+              "support_G": 5.562757040714914,
+              "support_neutral": 8.582160906509895,
+              "G_change": -0.22676803505418608,
+              "neutral_change": 0.9915873480407402,
+              "support_gap": 3.019403865794981,
+              "gap_change": 1.2183553830949263
+            },
+            "p95_dE00": {
+              "historical_G": 17.25244830161645,
+              "historical_neutral": 14.560948492759515,
+              "support_G": 16.890715335679914,
+              "support_neutral": 18.743865597085517,
+              "G_change": -0.36173296593653603,
+              "neutral_change": 4.182917104326002,
+              "support_gap": 1.8531502614056024,
+              "gap_change": 4.544650070262538
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.021545632218719822,
+              "historical_neutral": 0.01286206899684201,
+              "support_G": 0.019903429430051436,
+              "support_neutral": 0.01809174793787826,
+              "G_change": -0.0016422027886683864,
+              "neutral_change": 0.005229678941036249,
+              "support_gap": -0.0018116814921731762,
+              "gap_change": 0.006871881729704635
+            }
+          }
+        },
+        {
+          "name": "DSCF1422.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 3.492075332472787,
+              "historical_neutral": 4.184295227191789,
+              "support_G": 3.5481883162745356,
+              "support_neutral": 5.080425280974053,
+              "G_change": 0.05611298380174867,
+              "neutral_change": 0.8961300537822643,
+              "support_gap": 1.5322369646995173,
+              "gap_change": 0.8400170699805156
+            },
+            "p95_dE00": {
+              "historical_G": 14.060544777850778,
+              "historical_neutral": 11.731512460700738,
+              "support_G": 14.669253425940987,
+              "support_neutral": 18.380565722804185,
+              "G_change": 0.6087086480902091,
+              "neutral_change": 6.649053262103447,
+              "support_gap": 3.7113122968631984,
+              "gap_change": 6.040344614013238
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.025486024485868723,
+              "historical_neutral": 0.01321016267196614,
+              "support_G": 0.024024969214561667,
+              "support_neutral": 0.021454067376074495,
+              "G_change": -0.001461055271307056,
+              "neutral_change": 0.008243904704108355,
+              "support_gap": -0.0025709018384871725,
+              "gap_change": 0.00970495997541541
+            }
+          }
+        },
+        {
+          "name": "DSCF1417.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 4000,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 20.167957005385425,
+              "historical_neutral": 28.35254419210462,
+              "support_G": 7.721118131879213,
+              "support_neutral": 9.248831126299168,
+              "G_change": -12.446838873506213,
+              "neutral_change": -19.10371306580545,
+              "support_gap": 1.5277129944199546,
+              "gap_change": -6.656874192299241
+            },
+            "p95_dE00": {
+              "historical_G": 24.892590415532492,
+              "historical_neutral": 37.101919188919624,
+              "support_G": 17.71538370988874,
+              "support_neutral": 20.72309242581103,
+              "G_change": -7.177206705643751,
+              "neutral_change": -16.378826763108595,
+              "support_gap": 3.0077087159222877,
+              "gap_change": -9.201620057464844
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.1934007796581094,
+              "historical_neutral": 0.34938452755903493,
+              "support_G": 0.028432730135776563,
+              "support_neutral": 0.028610672859539252,
+              "G_change": -0.16496804952233282,
+              "neutral_change": -0.32077385469949565,
+              "support_gap": 0.00017794272376268905,
+              "gap_change": -0.15580580517716286
+            }
+          }
+        },
+        {
+          "name": "DSCF1416.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 4000,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.111965750722108,
+              "historical_neutral": 7.304744893304835,
+              "support_G": 7.006610964154171,
+              "support_neutral": 7.848288035740256,
+              "G_change": -0.10535478656793718,
+              "neutral_change": 0.5435431424354213,
+              "support_gap": 0.8416770715860853,
+              "gap_change": 0.6488979290033585
+            },
+            "p95_dE00": {
+              "historical_G": 16.456098390835773,
+              "historical_neutral": 15.256411216570994,
+              "support_G": 15.312485024476612,
+              "support_neutral": 15.143352888857788,
+              "G_change": -1.1436133663591619,
+              "neutral_change": -0.11305832771320645,
+              "support_gap": -0.169132135618824,
+              "gap_change": 1.0305550386459554
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.111915174729841,
+              "historical_neutral": 0.050561604195634886,
+              "support_G": 0.05227368055627147,
+              "support_neutral": 0.08748883368898533,
+              "G_change": -0.05964149417356953,
+              "neutral_change": 0.03692722949335044,
+              "support_gap": 0.03521515313271386,
+              "gap_change": 0.09656872366691997
+            }
+          }
+        },
+        {
+          "name": "DSCF1398.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 19.071892656185224,
+              "historical_neutral": 27.394541602937643,
+              "support_G": 5.941237615812171,
+              "support_neutral": 6.6353495536432,
+              "G_change": -13.130655040373053,
+              "neutral_change": -20.75919204929444,
+              "support_gap": 0.6941119378310292,
+              "gap_change": -7.62853700892139
+            },
+            "p95_dE00": {
+              "historical_G": 24.52440913968841,
+              "historical_neutral": 37.284706581419016,
+              "support_G": 14.940569011390005,
+              "support_neutral": 15.753589427069272,
+              "G_change": -9.583840128298403,
+              "neutral_change": -21.531117154349744,
+              "support_gap": 0.8130204156792669,
+              "gap_change": -11.94727702605134
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.2648737336700743,
+              "historical_neutral": 0.39185193264395557,
+              "support_G": 0.03223324319041349,
+              "support_neutral": 0.033569508795310045,
+              "G_change": -0.2326404904796608,
+              "neutral_change": -0.3582824238486455,
+              "support_gap": 0.0013362656048965527,
+              "gap_change": -0.12564193336898474
+            }
+          }
+        },
+        {
+          "name": "DSCF1395.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 15.516749709059495,
+              "historical_neutral": 17.804353116950136,
+              "support_G": 7.81656586077625,
+              "support_neutral": 8.478958376083932,
+              "G_change": -7.7001838482832445,
+              "neutral_change": -9.325394740866203,
+              "support_gap": 0.6623925153076824,
+              "gap_change": -1.6252108925829587
+            },
+            "p95_dE00": {
+              "historical_G": 19.136835253900173,
+              "historical_neutral": 22.792871202070295,
+              "support_G": 11.094781760043771,
+              "support_neutral": 12.1013756127456,
+              "G_change": -8.042053493856402,
+              "neutral_change": -10.691495589324695,
+              "support_gap": 1.0065938527018279,
+              "gap_change": -2.6494420954682933
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.33649551355270607,
+              "historical_neutral": 0.3925671391353194,
+              "support_G": 0.06485626680949565,
+              "support_neutral": 0.07785150125860402,
+              "G_change": -0.27163924674321044,
+              "neutral_change": -0.31471563787671536,
+              "support_gap": 0.01299523444910837,
+              "gap_change": -0.043076391133504935
+            }
+          }
+        },
+        {
+          "name": "DSCF1393.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 19.144288115839796,
+              "historical_neutral": 27.083970530295872,
+              "support_G": 5.911494077422644,
+              "support_neutral": 6.450938268010768,
+              "G_change": -13.232794038417152,
+              "neutral_change": -20.633032262285106,
+              "support_gap": 0.5394441905881244,
+              "gap_change": -7.400238223867952
+            },
+            "p95_dE00": {
+              "historical_G": 26.272919525770597,
+              "historical_neutral": 38.16109964644354,
+              "support_G": 16.694386480251463,
+              "support_neutral": 16.769543646955775,
+              "G_change": -9.578533045519134,
+              "neutral_change": -21.391555999487764,
+              "support_gap": 0.0751571667043116,
+              "gap_change": -11.81302295396863
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.2765056271358726,
+              "historical_neutral": 0.4026443305912217,
+              "support_G": 0.03070210986311253,
+              "support_neutral": 0.03403564008688299,
+              "G_change": -0.2458035172727601,
+              "neutral_change": -0.3686086905043387,
+              "support_gap": 0.0033335302237704617,
+              "gap_change": -0.1228051732315786
+            }
+          }
+        },
+        {
+          "name": "DSCF1409.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 2500,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 4.662066031518631,
+              "historical_neutral": 3.754181587597399,
+              "support_G": 4.588234530839219,
+              "support_neutral": 5.109854293768716,
+              "G_change": -0.07383150067941191,
+              "neutral_change": 1.3556727061713172,
+              "support_gap": 0.5216197629294976,
+              "gap_change": 1.429504206850729
+            },
+            "p95_dE00": {
+              "historical_G": 11.449325843511467,
+              "historical_neutral": 8.751003171643857,
+              "support_G": 10.356335470820621,
+              "support_neutral": 10.881652366675757,
+              "G_change": -1.0929903726908456,
+              "neutral_change": 2.1306491950319,
+              "support_gap": 0.525316895855136,
+              "gap_change": 3.2236395677227456
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.024582624634583248,
+              "historical_neutral": 0.019171571554758862,
+              "support_G": 0.018430133080659546,
+              "support_neutral": 0.016121448681074166,
+              "G_change": -0.0061524915539237016,
+              "neutral_change": -0.0030501228736846964,
+              "support_gap": -0.0023086843995853805,
+              "gap_change": 0.003102368680239005
+            }
+          }
+        },
+        {
+          "name": "DSCF1412.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.883247374353765,
+              "historical_neutral": 5.90190141010333,
+              "support_G": 6.969966306782158,
+              "support_neutral": 7.205392524641495,
+              "G_change": -0.9132810675716065,
+              "neutral_change": 1.3034911145381658,
+              "support_gap": 0.23542621785933715,
+              "gap_change": 2.2167721821097723
+            },
+            "p95_dE00": {
+              "historical_G": 14.114796783247405,
+              "historical_neutral": 13.013372688653702,
+              "support_G": 12.306419834466787,
+              "support_neutral": 14.116871562035374,
+              "G_change": -1.8083769487806176,
+              "neutral_change": 1.1034988733816729,
+              "support_gap": 1.8104517275685872,
+              "gap_change": 2.9118758221622905
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.03379906104587958,
+              "historical_neutral": 0.022879658826425085,
+              "support_G": 0.03064554616116676,
+              "support_neutral": 0.026567599845600913,
+              "G_change": -0.0031535148847128235,
+              "neutral_change": 0.0036879410191758277,
+              "support_gap": -0.004077946315565847,
+              "gap_change": 0.006841455903888651
+            }
+          }
+        },
+        {
+          "name": "DSCF1394.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 18.552727346817278,
+              "historical_neutral": 26.377019821874185,
+              "support_G": 6.109762293638068,
+              "support_neutral": 6.21633521508598,
+              "G_change": -12.44296505317921,
+              "neutral_change": -20.160684606788205,
+              "support_gap": 0.10657292144791164,
+              "gap_change": -7.717719553608996
+            },
+            "p95_dE00": {
+              "historical_G": 25.348460442416062,
+              "historical_neutral": 37.70750911157045,
+              "support_G": 16.40670160384346,
+              "support_neutral": 16.069335923006552,
+              "G_change": -8.941758838572603,
+              "neutral_change": -21.6381731885639,
+              "support_gap": -0.337365680836907,
+              "gap_change": -12.696414349991297
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.2755009294225837,
+              "historical_neutral": 0.4104024778481398,
+              "support_G": 0.03238896507417044,
+              "support_neutral": 0.03504118728350163,
+              "G_change": -0.24311196434841326,
+              "neutral_change": -0.3753612905646382,
+              "support_gap": 0.002652222209331194,
+              "gap_change": -0.13224932621622493
+            }
+          }
+        },
+        {
+          "name": "DSCF1397.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 20.2766688193009,
+              "historical_neutral": 26.33779806807481,
+              "support_G": 5.239894341885679,
+              "support_neutral": 5.294423661384998,
+              "G_change": -15.036774477415221,
+              "neutral_change": -21.043374406689814,
+              "support_gap": 0.05452931949931905,
+              "gap_change": -6.00659992927459
+            },
+            "p95_dE00": {
+              "historical_G": 25.63173897885759,
+              "historical_neutral": 31.12075887617282,
+              "support_G": 17.048786389963983,
+              "support_neutral": 11.87100719087514,
+              "G_change": -8.582952588893608,
+              "neutral_change": -19.24975168529768,
+              "support_gap": -5.177779199088842,
+              "gap_change": -10.666799096404073
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.27915261404977754,
+              "historical_neutral": 0.36669862867458286,
+              "support_G": 0.031692672633205264,
+              "support_neutral": 0.03712544932946031,
+              "G_change": -0.24745994141657227,
+              "neutral_change": -0.32957317934512254,
+              "support_gap": 0.005432776696255047,
+              "gap_change": -0.08211323792855027
+            }
+          }
+        },
+        {
+          "name": "DSCF1414.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 4000,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 10.890492164284542,
+              "historical_neutral": 17.434725650093533,
+              "support_G": 8.80524024389807,
+              "support_neutral": 8.830211161849537,
+              "G_change": -2.0852519203864723,
+              "neutral_change": -8.604514488243996,
+              "support_gap": 0.024970917951467442,
+              "gap_change": -6.519262567857524
+            },
+            "p95_dE00": {
+              "historical_G": 23.832651771931726,
+              "historical_neutral": 39.995577294570005,
+              "support_G": 19.07455832526764,
+              "support_neutral": 19.057244036429076,
+              "G_change": -4.758093446664088,
+              "neutral_change": -20.93833325814093,
+              "support_gap": -0.017314288838562675,
+              "gap_change": -16.18023981147684
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.18401796000705087,
+              "historical_neutral": 0.2315646787219246,
+              "support_G": 0.10594839304019794,
+              "support_neutral": 0.1477634277755333,
+              "G_change": -0.07806956696685292,
+              "neutral_change": -0.08380125094639129,
+              "support_gap": 0.04181503473533536,
+              "gap_change": -0.005731683979538368
+            }
+          }
+        },
+        {
+          "name": "DSCF1396.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 4.980472607904787,
+              "historical_neutral": 3.0020111240924137,
+              "support_G": 5.773702616082449,
+              "support_neutral": 5.416446770015561,
+              "G_change": 0.7932300081776624,
+              "neutral_change": 2.4144356459231475,
+              "support_gap": -0.357255846066888,
+              "gap_change": 1.621205637745485
+            },
+            "p95_dE00": {
+              "historical_G": 10.58731343962602,
+              "historical_neutral": 8.14763215924999,
+              "support_G": 10.132181085726337,
+              "support_neutral": 13.180388591155094,
+              "G_change": -0.4551323538996819,
+              "neutral_change": 5.032756431905103,
+              "support_gap": 3.0482075054287563,
+              "gap_change": 5.487888785804785
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.03227583938128795,
+              "historical_neutral": 0.01846187462329124,
+              "support_G": 0.03671811266395685,
+              "support_neutral": 0.0456354674148708,
+              "G_change": 0.004442273282668899,
+              "neutral_change": 0.027173592791579562,
+              "support_gap": 0.008917354750913951,
+              "gap_change": 0.022731319508910663
+            }
+          }
+        },
+        {
+          "name": "DSCF1391.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 20.60295297424529,
+              "historical_neutral": 26.439857477283454,
+              "support_G": 6.379633480879193,
+              "support_neutral": 6.022012019405832,
+              "G_change": -14.223319493366098,
+              "neutral_change": -20.417845457877622,
+              "support_gap": -0.3576214614733608,
+              "gap_change": -6.194525964511524
+            },
+            "p95_dE00": {
+              "historical_G": 25.797083755256082,
+              "historical_neutral": 32.55617718819582,
+              "support_G": 13.418592392824781,
+              "support_neutral": 9.902621713021327,
+              "G_change": -12.378491362431301,
+              "neutral_change": -22.653555475174493,
+              "support_gap": -3.515970679803454,
+              "gap_change": -10.27506411274319
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.2835537523561192,
+              "historical_neutral": 0.3716493967297123,
+              "support_G": 0.053610712807440265,
+              "support_neutral": 0.040538996708740435,
+              "G_change": -0.22994303954867892,
+              "neutral_change": -0.33111040002097186,
+              "support_gap": -0.01307171609869983,
+              "gap_change": -0.10116736047229297
+            }
+          }
+        },
+        {
+          "name": "DSCF1410.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 4.127016357814206,
+              "historical_neutral": 3.109690417359849,
+              "support_G": 3.4617734977577115,
+              "support_neutral": 3.0699501203446173,
+              "G_change": -0.6652428600564946,
+              "neutral_change": -0.03974029701523163,
+              "support_gap": -0.39182337741309414,
+              "gap_change": 0.625502563041263
+            },
+            "p95_dE00": {
+              "historical_G": 11.553566868320246,
+              "historical_neutral": 7.622821836260086,
+              "support_G": 10.118464547376302,
+              "support_neutral": 8.51565605857412,
+              "G_change": -1.435102320943944,
+              "neutral_change": 0.8928342223140335,
+              "support_gap": -1.6028084888021823,
+              "gap_change": 2.3279365432579775
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.03285278248114187,
+              "historical_neutral": 0.02418329336991365,
+              "support_G": 0.02487932616700213,
+              "support_neutral": 0.01800272328595455,
+              "G_change": -0.007973456314139742,
+              "neutral_change": -0.0061805700839591,
+              "support_gap": -0.006876602881047581,
+              "gap_change": 0.0017928862301806424
+            }
+          }
+        },
+        {
+          "name": "DSCF1413.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.128453776847358,
+              "historical_neutral": 5.046329969281936,
+              "support_G": 7.976956478680591,
+              "support_neutral": 7.412149627555816,
+              "G_change": 1.8485027018332323,
+              "neutral_change": 2.36581965827388,
+              "support_gap": -0.564806851124775,
+              "gap_change": 0.5173169564406477
+            },
+            "p95_dE00": {
+              "historical_G": 15.748553135984388,
+              "historical_neutral": 11.643270375538881,
+              "support_G": 18.922279139162406,
+              "support_neutral": 14.561828831252265,
+              "G_change": 3.173726003178018,
+              "neutral_change": 2.9185584557133843,
+              "support_gap": -4.36045030791014,
+              "gap_change": -0.25516754746463377
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.09515899474868264,
+              "historical_neutral": 0.04404551294560729,
+              "support_G": 0.03921988920603628,
+              "support_neutral": 0.0718883941938316,
+              "G_change": -0.05593910554264636,
+              "neutral_change": 0.02784288124822431,
+              "support_gap": 0.03266850498779532,
+              "gap_change": 0.08378198679087068
+            }
+          }
+        },
+        {
+          "name": "DSCF1385.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 9.297279948991607,
+              "historical_neutral": 5.663002309883977,
+              "support_G": 6.48145731119373,
+              "support_neutral": 5.8738656294928715,
+              "G_change": -2.8158226377978766,
+              "neutral_change": 0.2108633196088947,
+              "support_gap": -0.6075916817008586,
+              "gap_change": 3.0266859574067713
+            },
+            "p95_dE00": {
+              "historical_G": 17.361121168244786,
+              "historical_neutral": 13.294032593860866,
+              "support_G": 13.466549361294975,
+              "support_neutral": 13.563842838942403,
+              "G_change": -3.894571806949811,
+              "neutral_change": 0.26981024508153695,
+              "support_gap": 0.0972934776474279,
+              "gap_change": 4.164382052031348
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.06817087547230251,
+              "historical_neutral": 0.03841136496891279,
+              "support_G": 0.04540887717650136,
+              "support_neutral": 0.041442135856379604,
+              "G_change": -0.022761998295801146,
+              "neutral_change": 0.0030307708874668174,
+              "support_gap": -0.003966741320121758,
+              "gap_change": 0.025792769183267963
+            }
+          }
+        },
+        {
+          "name": "DSCF1386.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.317836955262382,
+              "historical_neutral": 5.04828830499894,
+              "support_G": 5.388943313179506,
+              "support_neutral": 4.646690528306474,
+              "G_change": -1.9288936420828762,
+              "neutral_change": -0.40159777669246655,
+              "support_gap": -0.742252784873032,
+              "gap_change": 1.5272958653904096
+            },
+            "p95_dE00": {
+              "historical_G": 13.024057007376006,
+              "historical_neutral": 11.568384180652892,
+              "support_G": 11.26426249829688,
+              "support_neutral": 10.50339845644908,
+              "G_change": -1.7597945090791267,
+              "neutral_change": -1.0649857242038117,
+              "support_gap": -0.7608640418477997,
+              "gap_change": 0.694808784875315
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.06865036907285739,
+              "historical_neutral": 0.03970435671636632,
+              "support_G": 0.04423684399259264,
+              "support_neutral": 0.04661557280504998,
+              "G_change": -0.02441352508026475,
+              "neutral_change": 0.006911216088683662,
+              "support_gap": 0.002378728812457341,
+              "gap_change": 0.031324741168948414
+            }
+          }
+        },
+        {
+          "name": "DSCF1420.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 18.432892962448648,
+              "historical_neutral": 22.943704517876053,
+              "support_G": 8.33185804507005,
+              "support_neutral": 7.5105328458930805,
+              "G_change": -10.101034917378598,
+              "neutral_change": -15.433171671982972,
+              "support_gap": -0.821325199176969,
+              "gap_change": -5.332136754604375
+            },
+            "p95_dE00": {
+              "historical_G": 22.845761775433893,
+              "historical_neutral": 32.20170669374705,
+              "support_G": 14.276859662948784,
+              "support_neutral": 14.210440482377672,
+              "G_change": -8.568902112485109,
+              "neutral_change": -17.99126621136938,
+              "support_gap": -0.06641918057111162,
+              "gap_change": -9.422364098884268
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.27562569516836916,
+              "historical_neutral": 0.38896970474512765,
+              "support_G": 0.04508518707080912,
+              "support_neutral": 0.046155403897023044,
+              "G_change": -0.23054050809756005,
+              "neutral_change": -0.3428143008481046,
+              "support_gap": 0.0010702168262139225,
+              "gap_change": -0.11227379275054458
+            }
+          }
+        },
+        {
+          "name": "DSCF1384.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 9.050145358583814,
+              "historical_neutral": 5.713167215263273,
+              "support_G": 6.596500588985885,
+              "support_neutral": 5.67727921339444,
+              "G_change": -2.453644769597929,
+              "neutral_change": -0.03588800186883301,
+              "support_gap": -0.9192213755914445,
+              "gap_change": 2.417756767729096
+            },
+            "p95_dE00": {
+              "historical_G": 16.875018071823632,
+              "historical_neutral": 13.65620841030886,
+              "support_G": 13.566055580000222,
+              "support_neutral": 13.249910389576852,
+              "G_change": -3.3089624918234097,
+              "neutral_change": -0.4062980207320077,
+              "support_gap": -0.3161451904233701,
+              "gap_change": 2.902664471091402
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.07052474754711928,
+              "historical_neutral": 0.037257371418679096,
+              "support_G": 0.04621173468356675,
+              "support_neutral": 0.04097583456212916,
+              "G_change": -0.02431301286355253,
+              "neutral_change": 0.0037184631434500626,
+              "support_gap": -0.005235900121437591,
+              "gap_change": 0.028031476007002593
+            }
+          }
+        },
+        {
+          "name": "DSCF1387.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.203011627833744,
+              "historical_neutral": 4.97319581261016,
+              "support_G": 5.623861606971632,
+              "support_neutral": 4.513753119797087,
+              "G_change": -1.5791500208621123,
+              "neutral_change": -0.4594426928130728,
+              "support_gap": -1.1101084871745446,
+              "gap_change": 1.1197073280490395
+            },
+            "p95_dE00": {
+              "historical_G": 13.33278712536443,
+              "historical_neutral": 11.293707800468473,
+              "support_G": 11.37959533732867,
+              "support_neutral": 10.445208036825445,
+              "G_change": -1.9531917880357597,
+              "neutral_change": -0.8484997636430283,
+              "support_gap": -0.934387300503225,
+              "gap_change": 1.1046920243927314
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.061368938484648326,
+              "historical_neutral": 0.038363636473633084,
+              "support_G": 0.040681211085606024,
+              "support_neutral": 0.046631886199511266,
+              "G_change": -0.020687727399042302,
+              "neutral_change": 0.008268249725878182,
+              "support_gap": 0.005950675113905242,
+              "gap_change": 0.028955977124920484
+            }
+          }
+        },
+        {
+          "name": "DSCF1392.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 18.534070502373055,
+              "historical_neutral": 23.422120392140144,
+              "support_G": 10.26855130374478,
+              "support_neutral": 9.039146125307537,
+              "G_change": -8.265519198628274,
+              "neutral_change": -14.382974266832607,
+              "support_gap": -1.2294051784372435,
+              "gap_change": -6.1174550682043325
+            },
+            "p95_dE00": {
+              "historical_G": 27.88062493777187,
+              "historical_neutral": 35.69700410470656,
+              "support_G": 18.95672683604073,
+              "support_neutral": 18.866332872805003,
+              "G_change": -8.92389810173114,
+              "neutral_change": -16.830671231901555,
+              "support_gap": -0.09039396323572646,
+              "gap_change": -7.906773130170414
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.24860526509618192,
+              "historical_neutral": 0.35800623097019185,
+              "support_G": 0.05738628115991443,
+              "support_neutral": 0.04735935114435077,
+              "G_change": -0.1912189839362675,
+              "neutral_change": -0.3106468798258411,
+              "support_gap": -0.010026930015563665,
+              "gap_change": -0.1194278958895736
+            }
+          }
+        },
+        {
+          "name": "DSCF1389.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.930140209147509,
+              "historical_neutral": 7.01847906698316,
+              "support_G": 7.3664619298760385,
+              "support_neutral": 6.13379385025016,
+              "G_change": 0.4363217207285297,
+              "neutral_change": -0.8846852167329997,
+              "support_gap": -1.2326680796258787,
+              "gap_change": -1.3210069374615294
+            },
+            "p95_dE00": {
+              "historical_G": 13.346279591908953,
+              "historical_neutral": 12.920561431190972,
+              "support_G": 14.13159470752629,
+              "support_neutral": 10.99887405490487,
+              "G_change": 0.7853151156173368,
+              "neutral_change": -1.9216873762861013,
+              "support_gap": -3.132720652621419,
+              "gap_change": -2.707002491903438
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.03061973426759495,
+              "historical_neutral": 0.02629804710488913,
+              "support_G": 0.03524282998336914,
+              "support_neutral": 0.02711004166504566,
+              "G_change": 0.004623095715774191,
+              "neutral_change": 0.0008119945601565287,
+              "support_gap": -0.00813278831832348,
+              "gap_change": -0.003811101155617662
+            }
+          }
+        },
+        {
+          "name": "DSCF1379.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.529795750460348,
+              "historical_neutral": 6.143553688182465,
+              "support_G": 9.203816293032451,
+              "support_neutral": 7.791657109417804,
+              "G_change": 0.6740205425721033,
+              "neutral_change": 1.6481034212353398,
+              "support_gap": -1.412159183614647,
+              "gap_change": 0.9740828786632365
+            },
+            "p95_dE00": {
+              "historical_G": 17.860808519793927,
+              "historical_neutral": 17.029810068298268,
+              "support_G": 18.720749169400086,
+              "support_neutral": 18.423428852204328,
+              "G_change": 0.859940649606159,
+              "neutral_change": 1.39361878390606,
+              "support_gap": -0.2973203171957586,
+              "gap_change": 0.5336781342999011
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04869100072108736,
+              "historical_neutral": 0.04303395031663728,
+              "support_G": 0.05388104064389475,
+              "support_neutral": 0.0452582025279864,
+              "G_change": 0.0051900399228073865,
+              "neutral_change": 0.0022242522113491217,
+              "support_gap": -0.008622838115908346,
+              "gap_change": -0.002965787711458265
+            }
+          }
+        },
+        {
+          "name": "DSCF1406.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.2862557813002065,
+              "historical_neutral": 4.8478333741482516,
+              "support_G": 8.950537942012954,
+              "support_neutral": 7.446415171159324,
+              "G_change": 2.664282160712747,
+              "neutral_change": 2.5985817970110725,
+              "support_gap": -1.5041227708536296,
+              "gap_change": -0.06570036370167465
+            },
+            "p95_dE00": {
+              "historical_G": 11.116372788973305,
+              "historical_neutral": 9.15206446897325,
+              "support_G": 14.400278549519681,
+              "support_neutral": 13.86116461111957,
+              "G_change": 3.283905760546377,
+              "neutral_change": 4.709100142146319,
+              "support_gap": -0.5391139384001118,
+              "gap_change": 1.4251943815999422
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.023209094866377327,
+              "historical_neutral": 0.016045218135733615,
+              "support_G": 0.022873431805719203,
+              "support_neutral": 0.02574362173868353,
+              "G_change": -0.0003356630606581243,
+              "neutral_change": 0.009698403602949913,
+              "support_gap": 0.002870189932964326,
+              "gap_change": 0.010034066663608038
+            }
+          }
+        },
+        {
+          "name": "DSCF1415.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.8576744142113855,
+              "historical_neutral": 5.819604381200406,
+              "support_G": 10.240248155716928,
+              "support_neutral": 8.657891428229123,
+              "G_change": 2.382573741505543,
+              "neutral_change": 2.8382870470287163,
+              "support_gap": -1.5823567274878059,
+              "gap_change": 0.45571330552317324
+            },
+            "p95_dE00": {
+              "historical_G": 16.644260099461757,
+              "historical_neutral": 14.583651596530075,
+              "support_G": 19.46849478121588,
+              "support_neutral": 16.430088738665493,
+              "G_change": 2.824234681754124,
+              "neutral_change": 1.846437142135418,
+              "support_gap": -3.0384060425503883,
+              "gap_change": -0.977797539618706
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.052981165205846725,
+              "historical_neutral": 0.043514645363106584,
+              "support_G": 0.04556868178476045,
+              "support_neutral": 0.07104831246316147,
+              "G_change": -0.0074124834210862744,
+              "neutral_change": 0.027533667100054886,
+              "support_gap": 0.02547963067840102,
+              "gap_change": 0.03494615052114116
+            }
+          }
+        },
+        {
+          "name": "DSCF1404.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 16.279756572287596,
+              "historical_neutral": 23.010114382733985,
+              "support_G": 9.602101380561404,
+              "support_neutral": 7.934271662248509,
+              "G_change": -6.677655191726192,
+              "neutral_change": -15.075842720485475,
+              "support_gap": -1.6678297183128947,
+              "gap_change": -8.398187528759284
+            },
+            "p95_dE00": {
+              "historical_G": 19.99720179934032,
+              "historical_neutral": 34.84275386124755,
+              "support_G": 15.678283528999117,
+              "support_neutral": 14.347058083896098,
+              "G_change": -4.318918270341204,
+              "neutral_change": -20.495695777351454,
+              "support_gap": -1.3312254451030192,
+              "gap_change": -16.17677750701025
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.29381216481782146,
+              "historical_neutral": 0.46914858279383037,
+              "support_G": 0.05644167239334281,
+              "support_neutral": 0.06252799635906137,
+              "G_change": -0.23737049242447866,
+              "neutral_change": -0.406620586434769,
+              "support_gap": 0.006086323965718558,
+              "gap_change": -0.16925009401029034
+            }
+          }
+        },
+        {
+          "name": "DSCF1411.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.435111241054819,
+              "historical_neutral": 5.418136362125155,
+              "support_G": 8.074039584236038,
+              "support_neutral": 6.367663753076404,
+              "G_change": 0.6389283431812194,
+              "neutral_change": 0.9495273909512489,
+              "support_gap": -1.706375831159634,
+              "gap_change": 0.31059904777002956
+            },
+            "p95_dE00": {
+              "historical_G": 13.366100412334088,
+              "historical_neutral": 11.525595596443194,
+              "support_G": 13.930908994457655,
+              "support_neutral": 12.068309501665475,
+              "G_change": 0.5648085821235664,
+              "neutral_change": 0.5427139052222802,
+              "support_gap": -1.8625994927921798,
+              "gap_change": -0.022094676901286192
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.038602936144100757,
+              "historical_neutral": 0.031831746389948574,
+              "support_G": 0.04000910784871284,
+              "support_neutral": 0.03752264600926557,
+              "G_change": 0.0014061717046120817,
+              "neutral_change": 0.005690899619316993,
+              "support_gap": -0.002486461839447271,
+              "gap_change": 0.004284727914704911
+            }
+          }
+        },
+        {
+          "name": "DSCF1390.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.56400754159724,
+              "historical_neutral": 2.9336736176308564,
+              "support_G": 5.089065931859612,
+              "support_neutral": 3.302009200480879,
+              "G_change": -1.4749416097376278,
+              "neutral_change": 0.36833558285002255,
+              "support_gap": -1.7870567313787333,
+              "gap_change": 1.8432771925876503
+            },
+            "p95_dE00": {
+              "historical_G": 11.449716647868762,
+              "historical_neutral": 6.9669352589786655,
+              "support_G": 8.573043305953853,
+              "support_neutral": 6.874036496652336,
+              "G_change": -2.876673341914909,
+              "neutral_change": -0.0928987623263291,
+              "support_gap": -1.6990068093015163,
+              "gap_change": 2.78377457958858
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04505124694219147,
+              "historical_neutral": 0.020058095061227424,
+              "support_G": 0.03767325323235579,
+              "support_neutral": 0.020997256353343846,
+              "G_change": -0.007377993709835676,
+              "neutral_change": 0.0009391612921164222,
+              "support_gap": -0.016675996879011945,
+              "gap_change": 0.008317155001952098
+            }
+          }
+        },
+        {
+          "name": "DSCF1388.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.528412715043006,
+              "historical_neutral": 7.69364492760642,
+              "support_G": 8.524736091632487,
+              "support_neutral": 6.650119982973674,
+              "G_change": 0.9963233765894817,
+              "neutral_change": -1.043524944632746,
+              "support_gap": -1.8746161086588131,
+              "gap_change": -2.0398483212222276
+            },
+            "p95_dE00": {
+              "historical_G": 13.284467943090846,
+              "historical_neutral": 12.036032033408972,
+              "support_G": 14.343223542089913,
+              "support_neutral": 12.053557825702345,
+              "G_change": 1.058755598999067,
+              "neutral_change": 0.017525792293373144,
+              "support_gap": -2.2896657163875673,
+              "gap_change": -1.0412298067056938
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.031670002401555965,
+              "historical_neutral": 0.03041423849591405,
+              "support_G": 0.03506963186868233,
+              "support_neutral": 0.02656803808669102,
+              "G_change": 0.0033996294671263666,
+              "neutral_change": -0.003846200409223028,
+              "support_gap": -0.00850159378199131,
+              "gap_change": -0.007245829876349395
+            }
+          }
+        },
+        {
+          "name": "DSCF1381.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.681831373320046,
+              "historical_neutral": 5.7942000323787495,
+              "support_G": 9.476292999637458,
+              "support_neutral": 6.504858639775415,
+              "G_change": 1.7944616263174122,
+              "neutral_change": 0.7106586073966659,
+              "support_gap": -2.9714343598620427,
+              "gap_change": -1.0838030189207464
+            },
+            "p95_dE00": {
+              "historical_G": 15.847116879072,
+              "historical_neutral": 14.951459795031301,
+              "support_G": 17.561686773307173,
+              "support_neutral": 16.256674105111795,
+              "G_change": 1.7145698942351721,
+              "neutral_change": 1.305214310080494,
+              "support_gap": -1.3050126681953778,
+              "gap_change": -0.4093555841546781
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04881252005634704,
+              "historical_neutral": 0.04397185395396948,
+              "support_G": 0.054315629720260036,
+              "support_neutral": 0.045159712403351614,
+              "G_change": 0.005503109663912993,
+              "neutral_change": 0.0011878584493821356,
+              "support_gap": -0.009155917316908423,
+              "gap_change": -0.0043152512145308575
+            }
+          }
+        },
+        {
+          "name": "DSCF1403.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.09807547746274,
+              "historical_neutral": 3.828326140134648,
+              "support_G": 7.855959805573474,
+              "support_neutral": 4.4081607590466785,
+              "G_change": 0.7578843281107339,
+              "neutral_change": 0.5798346189120305,
+              "support_gap": -3.4477990465267956,
+              "gap_change": -0.17804970919870344
+            },
+            "p95_dE00": {
+              "historical_G": 10.608114613438222,
+              "historical_neutral": 8.499285188357142,
+              "support_G": 11.162496501095639,
+              "support_neutral": 8.490138353914437,
+              "G_change": 0.5543818876574171,
+              "neutral_change": -0.009146834442704588,
+              "support_gap": -2.6723581471812015,
+              "gap_change": -0.5635287221001217
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.026940675953603534,
+              "historical_neutral": 0.01954028829189424,
+              "support_G": 0.02841866263364285,
+              "support_neutral": 0.023358357558286035,
+              "G_change": 0.001477986680039317,
+              "neutral_change": 0.0038180692663917944,
+              "support_gap": -0.005060305075356816,
+              "gap_change": 0.0023400825863524773
+            }
+          }
+        },
+        {
+          "name": "DSCF1418.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.760052742672626,
+              "historical_neutral": 3.901096710678016,
+              "support_G": 9.095658606569149,
+              "support_neutral": 5.097270645719179,
+              "G_change": 1.3356058638965234,
+              "neutral_change": 1.1961739350411635,
+              "support_gap": -3.9983879608499695,
+              "gap_change": -0.13943192885535982
+            },
+            "p95_dE00": {
+              "historical_G": 11.41442288418013,
+              "historical_neutral": 8.670364324908952,
+              "support_G": 13.528723091711154,
+              "support_neutral": 12.607546898771165,
+              "G_change": 2.1143002075310235,
+              "neutral_change": 3.937182573862213,
+              "support_gap": -0.9211761929399884,
+              "gap_change": 1.8228823663311893
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.030233404026912356,
+              "historical_neutral": 0.019285929106852846,
+              "support_G": 0.032293670541118404,
+              "support_neutral": 0.022752214094107735,
+              "G_change": 0.0020602665142060474,
+              "neutral_change": 0.003466284987254889,
+              "support_gap": -0.009541456447010668,
+              "gap_change": 0.0014060184730488416
+            }
+          }
+        }
+      ]
+    },
+    "43": {
+      "identity_mean_gap": -1.255183588390436,
+      "identity_margin": 0.1,
+      "positive_gap_sum": 5.246592567819282,
+      "negative_gap_sum": -51.68838533826542,
+      "by_DR": {
+        "100": {
+          "scenes": 12,
+          "mean_gap": -0.27015138297621766,
+          "contribution_to_identity_mean_gap": -0.08761666474904356,
+          "scenes_with_positive_gap": 9,
+          "scenes_with_neutral_absolute_improvement": 12,
+          "scenes_with_G_absolute_improvement": 12,
+          "scenes_with_increased_gap": 12
+        },
+        "200": {
+          "scenes": 25,
+          "mean_gap": -1.727999046989261,
+          "contribution_to_identity_mean_gap": -1.1675669236413926,
+          "scenes_with_positive_gap": 3,
+          "scenes_with_neutral_absolute_improvement": 14,
+          "scenes_with_G_absolute_improvement": 16,
+          "scenes_with_increased_gap": 13
+        }
+      },
+      "ranked_identity_scenes": [
+        {
+          "name": "DSCF1392.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 20.264769676660958,
+              "historical_neutral": 15.865852860696027,
+              "support_G": 8.368872529002072,
+              "support_neutral": 10.343974500197321,
+              "G_change": -11.895897147658886,
+              "neutral_change": -5.521878360498706,
+              "support_gap": 1.975101971195249,
+              "gap_change": 6.37401878716018
+            },
+            "p95_dE00": {
+              "historical_G": 31.94170369200385,
+              "historical_neutral": 25.878315808528043,
+              "support_G": 19.209152198325615,
+              "support_neutral": 19.193019973197206,
+              "G_change": -12.732551493678233,
+              "neutral_change": -6.685295835330837,
+              "support_gap": -0.01613222512840906,
+              "gap_change": 6.047255658347396
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.3024228702742081,
+              "historical_neutral": 0.21325228168530866,
+              "support_G": 0.052592970117807704,
+              "support_neutral": 0.056108919309352155,
+              "G_change": -0.24982990015640041,
+              "neutral_change": -0.1571433623759565,
+              "support_gap": 0.0035159491915444513,
+              "gap_change": 0.0926865377804439
+            }
+          }
+        },
+        {
+          "name": "DSCF1402.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 4.697897799719663,
+              "historical_neutral": 7.295264902214571,
+              "support_G": 4.7074111138229275,
+              "support_neutral": 5.79771357312869,
+              "G_change": 0.009513314103264392,
+              "neutral_change": -1.4975513290858808,
+              "support_gap": 1.0903024593057626,
+              "gap_change": -1.5070646431891452
+            },
+            "p95_dE00": {
+              "historical_G": 9.240384726574371,
+              "historical_neutral": 10.521133899208525,
+              "support_G": 11.329208203665253,
+              "support_neutral": 11.054192816401654,
+              "G_change": 2.088823477090882,
+              "neutral_change": 0.533058917193129,
+              "support_gap": -0.27501538726359875,
+              "gap_change": -1.555764559897753
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.02210003827472428,
+              "historical_neutral": 0.01874708839851393,
+              "support_G": 0.021013454506219432,
+              "support_neutral": 0.019005052352238413,
+              "G_change": -0.0010865837685048486,
+              "neutral_change": 0.00025796395372448475,
+              "support_gap": -0.0020084021539810183,
+              "gap_change": 0.0013445477222293334
+            }
+          }
+        },
+        {
+          "name": "DSCF1391.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 18.989117135770623,
+              "historical_neutral": 17.83451235180112,
+              "support_G": 5.585788185401602,
+              "support_neutral": 6.301632525103076,
+              "G_change": -13.403328950369023,
+              "neutral_change": -11.532879826698043,
+              "support_gap": 0.7158443397014747,
+              "gap_change": 1.8704491236709782
+            },
+            "p95_dE00": {
+              "historical_G": 23.72664139667587,
+              "historical_neutral": 21.467244144320418,
+              "support_G": 10.375330996169117,
+              "support_neutral": 10.540837467745463,
+              "G_change": -13.351310400506753,
+              "neutral_change": -10.926406676574954,
+              "support_gap": 0.16550647157634657,
+              "gap_change": 2.4249037239317985
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.25666701163020106,
+              "historical_neutral": 0.2013109527973541,
+              "support_G": 0.046389302357899106,
+              "support_neutral": 0.04621999108138039,
+              "G_change": -0.21027770927230194,
+              "neutral_change": -0.1550909617159737,
+              "support_gap": -0.00016931127651871603,
+              "gap_change": 0.055186747556328256
+            }
+          }
+        },
+        {
+          "name": "DSCF1422.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 3.3522767754807155,
+              "historical_neutral": 4.71696800428313,
+              "support_G": 10.229290195712926,
+              "support_neutral": 10.729695117581464,
+              "G_change": 6.87701342023221,
+              "neutral_change": 6.012727113298334,
+              "support_gap": 0.5004049218685385,
+              "gap_change": -0.864286306933876
+            },
+            "p95_dE00": {
+              "historical_G": 12.575895572890472,
+              "historical_neutral": 13.546674545264047,
+              "support_G": 15.526934193844411,
+              "support_neutral": 16.54166773975753,
+              "G_change": 2.9510386209539394,
+              "neutral_change": 2.994993194493482,
+              "support_gap": 1.014733545913117,
+              "gap_change": 0.04395457353954235
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.024161047380705687,
+              "historical_neutral": 0.015569853628602491,
+              "support_G": 0.01812894872702428,
+              "support_neutral": 0.01706427166153573,
+              "G_change": -0.006032098653681407,
+              "neutral_change": 0.0014944180329332403,
+              "support_gap": -0.0010646770654885486,
+              "gap_change": 0.0075265166866146475
+            }
+          }
+        },
+        {
+          "name": "DSCF1409.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 2500,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 5.610585250364518,
+              "historical_neutral": 5.025879361466096,
+              "support_G": 4.923510243609637,
+              "support_neutral": 5.145544483492165,
+              "G_change": -0.6870750067548812,
+              "neutral_change": 0.11966512202606872,
+              "support_gap": 0.2220342398825279,
+              "gap_change": 0.8067401287809499
+            },
+            "p95_dE00": {
+              "historical_G": 13.981128534343,
+              "historical_neutral": 10.309768367960775,
+              "support_G": 10.4219655810139,
+              "support_neutral": 11.595645230942969,
+              "G_change": -3.5591629533291,
+              "neutral_change": 1.2858768629821942,
+              "support_gap": 1.1736796499290687,
+              "gap_change": 4.845039816311294
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.022898928180237546,
+              "historical_neutral": 0.018451720084986523,
+              "support_G": 0.02211455929196858,
+              "support_neutral": 0.022709449119765975,
+              "G_change": -0.0007843688882689659,
+              "neutral_change": 0.004257729034779452,
+              "support_gap": 0.0005948898277973944,
+              "gap_change": 0.005042097923048418
+            }
+          }
+        },
+        {
+          "name": "DSCF1398.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 20.582729182523195,
+              "historical_neutral": 16.769832989610656,
+              "support_G": 5.889371186440225,
+              "support_neutral": 6.068774594179788,
+              "G_change": -14.69335799608297,
+              "neutral_change": -10.701058395430866,
+              "support_gap": 0.17940340773956365,
+              "gap_change": 3.992299600652103
+            },
+            "p95_dE00": {
+              "historical_G": 27.873131284444447,
+              "historical_neutral": 22.443983650403386,
+              "support_G": 12.262091676946607,
+              "support_neutral": 12.15116433971844,
+              "G_change": -15.61103960749784,
+              "neutral_change": -10.292819310684946,
+              "support_gap": -0.11092733722816739,
+              "gap_change": 5.318220296812894
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.288577245253221,
+              "historical_neutral": 0.19258942232607892,
+              "support_G": 0.044213264306273474,
+              "support_neutral": 0.03304816495388403,
+              "G_change": -0.2443639809469475,
+              "neutral_change": -0.15954125737219488,
+              "support_gap": -0.011165099352389442,
+              "gap_change": 0.08482272357475262
+            }
+          }
+        },
+        {
+          "name": "DSCF1393.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 19.87624166060421,
+              "historical_neutral": 16.996729746412854,
+              "support_G": 5.395932463014221,
+              "support_neutral": 5.573377256722669,
+              "G_change": -14.48030919758999,
+              "neutral_change": -11.423352489690185,
+              "support_gap": 0.1774447937084478,
+              "gap_change": 3.056956707899806
+            },
+            "p95_dE00": {
+              "historical_G": 28.032482836852026,
+              "historical_neutral": 25.402986725077195,
+              "support_G": 15.305756832053696,
+              "support_neutral": 14.638812240209038,
+              "G_change": -12.72672600479833,
+              "neutral_change": -10.764174484868157,
+              "support_gap": -0.6669445918446577,
+              "gap_change": 1.962551519930173
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.2805628511780571,
+              "historical_neutral": 0.19825028170565034,
+              "support_G": 0.03870763002825541,
+              "support_neutral": 0.031032651352070426,
+              "G_change": -0.2418552211498017,
+              "neutral_change": -0.16721763035357992,
+              "support_gap": -0.0076749786761849854,
+              "gap_change": 0.0746375907962218
+            }
+          }
+        },
+        {
+          "name": "DSCF1395.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 19.71170580264966,
+              "historical_neutral": 14.14598436552032,
+              "support_G": 9.618789065743668,
+              "support_neutral": 9.7692723001429,
+              "G_change": -10.092916736905993,
+              "neutral_change": -4.37671206537742,
+              "support_gap": 0.15048323439923195,
+              "gap_change": 5.716204671528573
+            },
+            "p95_dE00": {
+              "historical_G": 24.390906482832193,
+              "historical_neutral": 17.927807040438005,
+              "support_G": 15.392560532608673,
+              "support_neutral": 13.519344007080885,
+              "G_change": -8.99834595022352,
+              "neutral_change": -4.408463033357119,
+              "support_gap": -1.8732165255277877,
+              "gap_change": 4.589882916866401
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.4549955255733484,
+              "historical_neutral": 0.28568948225251106,
+              "support_G": 0.07975021599511581,
+              "support_neutral": 0.06430883590236584,
+              "G_change": -0.37524530957823254,
+              "neutral_change": -0.2213806463501452,
+              "support_gap": -0.015441380092749965,
+              "gap_change": 0.15386466322808734
+            }
+          }
+        },
+        {
+          "name": "DSCF1397.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 20.578766897049018,
+              "historical_neutral": 17.646940107632375,
+              "support_G": 5.340213387146563,
+              "support_neutral": 5.456700342296615,
+              "G_change": -15.238553509902456,
+              "neutral_change": -12.190239765335761,
+              "support_gap": 0.11648695515005159,
+              "gap_change": 3.048313744566695
+            },
+            "p95_dE00": {
+              "historical_G": 26.519069043161608,
+              "historical_neutral": 20.798472280793945,
+              "support_G": 12.761821946159282,
+              "support_neutral": 9.22671585204391,
+              "G_change": -13.757247097002326,
+              "neutral_change": -11.571756428750035,
+              "support_gap": -3.5351060941153722,
+              "gap_change": 2.1854906682522905
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.28979355620154124,
+              "historical_neutral": 0.20081626115739162,
+              "support_G": 0.04645855275450105,
+              "support_neutral": 0.03219178742403393,
+              "G_change": -0.24333500344704018,
+              "neutral_change": -0.1686244737333577,
+              "support_gap": -0.01426676533046712,
+              "gap_change": 0.0747105297136825
+            }
+          }
+        },
+        {
+          "name": "DSCF1414.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 4000,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 12.422040861283522,
+              "historical_neutral": 11.099815269630462,
+              "support_G": 6.799072102440877,
+              "support_neutral": 6.857293010555803,
+              "G_change": -5.622968758842645,
+              "neutral_change": -4.242522259074659,
+              "support_gap": 0.05822090811492586,
+              "gap_change": 1.3804464997679862
+            },
+            "p95_dE00": {
+              "historical_G": 29.409883606749318,
+              "historical_neutral": 21.56034501625212,
+              "support_G": 16.082352458234723,
+              "support_neutral": 14.818011533018872,
+              "G_change": -13.327531148514595,
+              "neutral_change": -6.742333483233249,
+              "support_gap": -1.2643409252158513,
+              "gap_change": 6.5851976652813455
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.11788160808479285,
+              "historical_neutral": 0.08855137415732652,
+              "support_G": 0.1169997412778607,
+              "support_neutral": 0.15064661829161252,
+              "G_change": -0.000881866806932155,
+              "neutral_change": 0.06209524413428601,
+              "support_gap": 0.033646877013751825,
+              "gap_change": 0.06297711094121816
+            }
+          }
+        },
+        {
+          "name": "DSCF1404.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 17.39056926454385,
+              "historical_neutral": 14.01646006295528,
+              "support_G": 9.13347105527107,
+              "support_neutral": 9.181550631172051,
+              "G_change": -8.25709820927278,
+              "neutral_change": -4.834909431783229,
+              "support_gap": 0.04807957590098155,
+              "gap_change": 3.4221887774895503
+            },
+            "p95_dE00": {
+              "historical_G": 21.58473662102046,
+              "historical_neutral": 18.116655294375946,
+              "support_G": 16.580423053605696,
+              "support_neutral": 14.804431254741365,
+              "G_change": -5.004313567414766,
+              "neutral_change": -3.3122240396345806,
+              "support_gap": -1.7759917988643306,
+              "gap_change": 1.692089527780185
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.3251678675571124,
+              "historical_neutral": 0.24034032553985227,
+              "support_G": 0.061030977656214055,
+              "support_neutral": 0.06191196720077441,
+              "G_change": -0.26413688990089834,
+              "neutral_change": -0.17842835833907786,
+              "support_gap": 0.0008809895445603538,
+              "gap_change": 0.0857085315618205
+            }
+          }
+        },
+        {
+          "name": "DSCF1420.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 21.894370214601395,
+              "historical_neutral": 15.60842881845017,
+              "support_G": 6.075743679494477,
+              "support_neutral": 6.088529440347004,
+              "G_change": -15.818626535106919,
+              "neutral_change": -9.519899378103165,
+              "support_gap": 0.012785760852526806,
+              "gap_change": 6.298727157003752
+            },
+            "p95_dE00": {
+              "historical_G": 28.316863738177606,
+              "historical_neutral": 20.075123288210687,
+              "support_G": 10.498588873189963,
+              "support_neutral": 10.172289218176106,
+              "G_change": -17.818274864987643,
+              "neutral_change": -9.902834070034581,
+              "support_gap": -0.32629965501385705,
+              "gap_change": 7.915440794953062
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.3803865836946546,
+              "historical_neutral": 0.23165900644836973,
+              "support_G": 0.048860024817561604,
+              "support_neutral": 0.039059595980757464,
+              "G_change": -0.33152655887709304,
+              "neutral_change": -0.19259941046761225,
+              "support_gap": -0.00980042883680414,
+              "gap_change": 0.13892714840948073
+            }
+          }
+        },
+        {
+          "name": "DSCF1405.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 5.332814278567004,
+              "historical_neutral": 4.52091649429503,
+              "support_G": 4.961387494819349,
+              "support_neutral": 4.855615023747926,
+              "G_change": -0.3714267837476548,
+              "neutral_change": 0.33469852945289524,
+              "support_gap": -0.10577247107142362,
+              "gap_change": 0.70612531320055
+            },
+            "p95_dE00": {
+              "historical_G": 10.152439397127107,
+              "historical_neutral": 9.227026382652081,
+              "support_G": 10.376749162329672,
+              "support_neutral": 9.943380859368299,
+              "G_change": 0.2243097652025643,
+              "neutral_change": 0.7163544767162175,
+              "support_gap": -0.4333683029613731,
+              "gap_change": 0.49204471151365325
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.023260892976034394,
+              "historical_neutral": 0.011823955806571508,
+              "support_G": 0.023212306382969537,
+              "support_neutral": 0.022571336808612726,
+              "G_change": -4.858659306485741e-05,
+              "neutral_change": 0.010747381002041218,
+              "support_gap": -0.0006409695743568103,
+              "gap_change": 0.010795967595106076
+            }
+          }
+        },
+        {
+          "name": "DSCF1394.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 19.29633256463018,
+              "historical_neutral": 16.833354196615044,
+              "support_G": 5.565295729951706,
+              "support_neutral": 5.391811658061259,
+              "G_change": -13.731036834678473,
+              "neutral_change": -11.441542538553785,
+              "support_gap": -0.17348407189044668,
+              "gap_change": 2.2894942961246896
+            },
+            "p95_dE00": {
+              "historical_G": 27.381417283176557,
+              "historical_neutral": 24.60612999565533,
+              "support_G": 15.09742338953699,
+              "support_neutral": 14.536944632689062,
+              "G_change": -12.283993893639567,
+              "neutral_change": -10.069185362966268,
+              "support_gap": -0.5604787568479281,
+              "gap_change": 2.2148085306732987
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.28355404675555435,
+              "historical_neutral": 0.20701681546921233,
+              "support_G": 0.039421553732988654,
+              "support_neutral": 0.034676607078285474,
+              "G_change": -0.24413249302256568,
+              "neutral_change": -0.17234020839092684,
+              "support_gap": -0.0047449466547031804,
+              "gap_change": 0.07179228463163884
+            }
+          }
+        },
+        {
+          "name": "DSCF1406.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.4089775898034285,
+              "historical_neutral": 6.6504505247953585,
+              "support_G": 6.048489160127027,
+              "support_neutral": 5.789509541210431,
+              "G_change": -0.36048842967640127,
+              "neutral_change": -0.8609409835849275,
+              "support_gap": -0.25897961891659627,
+              "gap_change": -0.5004525539085263
+            },
+            "p95_dE00": {
+              "historical_G": 11.412510028041966,
+              "historical_neutral": 11.33656310483667,
+              "support_G": 10.56809898398776,
+              "support_neutral": 10.187154288408767,
+              "G_change": -0.8444110440542065,
+              "neutral_change": -1.1494088164279042,
+              "support_gap": -0.380944695578993,
+              "gap_change": -0.30499777237369763
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.026398745514461815,
+              "historical_neutral": 0.016771286280691192,
+              "support_G": 0.023873183599221155,
+              "support_neutral": 0.018745003596753566,
+              "G_change": -0.00252556191524066,
+              "neutral_change": 0.001973717316062374,
+              "support_gap": -0.005128180002467588,
+              "gap_change": 0.004499279231303034
+            }
+          }
+        },
+        {
+          "name": "DSCF1401.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.67430606430677,
+              "historical_neutral": 5.557275654841093,
+              "support_G": 6.14462664133363,
+              "support_neutral": 5.820994313819346,
+              "G_change": -2.529679422973139,
+              "neutral_change": 0.2637186589782532,
+              "support_gap": -0.32363232751428406,
+              "gap_change": 2.793398081951392
+            },
+            "p95_dE00": {
+              "historical_G": 12.81979054011078,
+              "historical_neutral": 9.561996181479943,
+              "support_G": 10.961791535549624,
+              "support_neutral": 10.598809486148818,
+              "G_change": -1.8579990045611563,
+              "neutral_change": 1.0368133046688754,
+              "support_gap": -0.3629820494008058,
+              "gap_change": 2.8948123092300317
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.0331879473812545,
+              "historical_neutral": 0.020022766997418326,
+              "support_G": 0.02847646582317066,
+              "support_neutral": 0.02338319802989064,
+              "G_change": -0.004711481558083843,
+              "neutral_change": 0.0033604310324723136,
+              "support_gap": -0.00509326779328002,
+              "gap_change": 0.008071912590556157
+            }
+          }
+        },
+        {
+          "name": "DSCF1412.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.913490861443555,
+              "historical_neutral": 5.7954929843336656,
+              "support_G": 7.638970715665825,
+              "support_neutral": 6.57733471520613,
+              "G_change": -0.2745201457777302,
+              "neutral_change": 0.7818417308724648,
+              "support_gap": -1.0616360004596945,
+              "gap_change": 1.056361876650195
+            },
+            "p95_dE00": {
+              "historical_G": 13.52700132785389,
+              "historical_neutral": 11.417536703268787,
+              "support_G": 13.458520208744833,
+              "support_neutral": 13.224162419565038,
+              "G_change": -0.06848111910905708,
+              "neutral_change": 1.8066257162962511,
+              "support_gap": -0.23435778917979455,
+              "gap_change": 1.8751068354053082
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04040800477654018,
+              "historical_neutral": 0.023078339989507188,
+              "support_G": 0.03229272520356869,
+              "support_neutral": 0.02548999877046324,
+              "G_change": -0.008115279572971486,
+              "neutral_change": 0.002411658780956054,
+              "support_gap": -0.006802726433105449,
+              "gap_change": 0.01052693835392754
+            }
+          }
+        },
+        {
+          "name": "DSCF1379.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 9.673473729064241,
+              "historical_neutral": 7.025057434190797,
+              "support_G": 8.193350152219693,
+              "support_neutral": 7.086545491307603,
+              "G_change": -1.480123576844548,
+              "neutral_change": 0.06148805711680527,
+              "support_gap": -1.1068046609120907,
+              "gap_change": 1.5416116339613533
+            },
+            "p95_dE00": {
+              "historical_G": 19.046317474312385,
+              "historical_neutral": 17.478663254424315,
+              "support_G": 18.29311897970021,
+              "support_neutral": 17.716742073136256,
+              "G_change": -0.7531984946121746,
+              "neutral_change": 0.2380788187119407,
+              "support_gap": -0.5763769065639543,
+              "gap_change": 0.9912773133241153
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.05729560444179713,
+              "historical_neutral": 0.04507000829574811,
+              "support_G": 0.049366105295565496,
+              "support_neutral": 0.04368822402200529,
+              "G_change": -0.00792949914623163,
+              "neutral_change": -0.001381784273742817,
+              "support_gap": -0.005677881273560205,
+              "gap_change": 0.0065477148724888135
+            }
+          }
+        },
+        {
+          "name": "DSCF1416.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 4000,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.21290573095908,
+              "historical_neutral": 7.305491832921217,
+              "support_G": 9.092488561688588,
+              "support_neutral": 7.68957779830274,
+              "G_change": 0.8795828307295093,
+              "neutral_change": 0.38408596538152295,
+              "support_gap": -1.4029107633858482,
+              "gap_change": -0.4954968653479863
+            },
+            "p95_dE00": {
+              "historical_G": 16.722214939475283,
+              "historical_neutral": 15.173906431585035,
+              "support_G": 16.255825393382977,
+              "support_neutral": 13.785038249199467,
+              "G_change": -0.4663895460923051,
+              "neutral_change": -1.3888681823855684,
+              "support_gap": -2.470787144183511,
+              "gap_change": -0.9224786362932633
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.0662167510754237,
+              "historical_neutral": 0.051221972007168076,
+              "support_G": 0.06418270753889087,
+              "support_neutral": 0.06304516660002225,
+              "G_change": -0.0020340435365328313,
+              "neutral_change": 0.011823194592854178,
+              "support_gap": -0.0011375409388686142,
+              "gap_change": 0.013857238129387009
+            }
+          }
+        },
+        {
+          "name": "DSCF1384.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.674499448586115,
+              "historical_neutral": 5.585006660643676,
+              "support_G": 6.998081737377771,
+              "support_neutral": 5.3314040855396305,
+              "G_change": -1.6764177112083436,
+              "neutral_change": -0.25360257510404516,
+              "support_gap": -1.6666776518381408,
+              "gap_change": 1.4228151361042984
+            },
+            "p95_dE00": {
+              "historical_G": 16.696342451098324,
+              "historical_neutral": 13.583100081230612,
+              "support_G": 13.97532861947386,
+              "support_neutral": 12.759268528885451,
+              "G_change": -2.7210138316244645,
+              "neutral_change": -0.82383155234516,
+              "support_gap": -1.2160600905884085,
+              "gap_change": 1.8971822792793045
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04883714965573959,
+              "historical_neutral": 0.04134522162126598,
+              "support_G": 0.044829250278369974,
+              "support_neutral": 0.03777967149489445,
+              "G_change": -0.004007899377369617,
+              "neutral_change": -0.003565550126371525,
+              "support_gap": -0.007049578783475521,
+              "gap_change": 0.00044234925099809197
+            }
+          }
+        },
+        {
+          "name": "DSCF1413.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.83028451314754,
+              "historical_neutral": 6.102513195365901,
+              "support_G": 7.510840662632657,
+              "support_neutral": 5.800814874171416,
+              "G_change": -0.3194438505148831,
+              "neutral_change": -0.30169832119448525,
+              "support_gap": -1.710025788461241,
+              "gap_change": 0.017745529320397857
+            },
+            "p95_dE00": {
+              "historical_G": 14.064238872002155,
+              "historical_neutral": 13.891139414020303,
+              "support_G": 15.063510797664964,
+              "support_neutral": 10.837794308537429,
+              "G_change": 0.9992719256628089,
+              "neutral_change": -3.053345105482874,
+              "support_gap": -4.225716489127535,
+              "gap_change": -4.052617031145683
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.05428206699712862,
+              "historical_neutral": 0.03474676474552834,
+              "support_G": 0.05331943424187851,
+              "support_neutral": 0.05594721141320163,
+              "G_change": -0.0009626327552501104,
+              "neutral_change": 0.02120044666767329,
+              "support_gap": 0.00262777717132312,
+              "gap_change": 0.0221630794229234
+            }
+          }
+        },
+        {
+          "name": "DSCF1385.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.273845193013639,
+              "historical_neutral": 5.570939124873615,
+              "support_G": 6.945621815152539,
+              "support_neutral": 5.151914004295463,
+              "G_change": -1.3282233778610992,
+              "neutral_change": -0.41902512057815144,
+              "support_gap": -1.793707810857076,
+              "gap_change": 0.9091982572829478
+            },
+            "p95_dE00": {
+              "historical_G": 16.130391488406826,
+              "historical_neutral": 13.441377332512165,
+              "support_G": 13.89260731190762,
+              "support_neutral": 12.768825974850628,
+              "G_change": -2.237784176499206,
+              "neutral_change": -0.6725513576615363,
+              "support_gap": -1.1237813370569913,
+              "gap_change": 1.5652328188376696
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04753530634808771,
+              "historical_neutral": 0.042704627747366525,
+              "support_G": 0.04420153100352508,
+              "support_neutral": 0.03828238411997698,
+              "G_change": -0.0033337753445626325,
+              "neutral_change": -0.004422243627389542,
+              "support_gap": -0.005919146883548096,
+              "gap_change": -0.0010884682828269099
+            }
+          }
+        },
+        {
+          "name": "DSCF1381.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.83126498590788,
+              "historical_neutral": 6.178253286520988,
+              "support_G": 8.227709499412816,
+              "support_neutral": 6.414070383025566,
+              "G_change": -0.6035554864950647,
+              "neutral_change": 0.2358170965045776,
+              "support_gap": -1.8136391163872503,
+              "gap_change": 0.8393725829996423
+            },
+            "p95_dE00": {
+              "historical_G": 16.903295528352007,
+              "historical_neutral": 15.151626821728385,
+              "support_G": 16.99722371490347,
+              "support_neutral": 15.881019708299114,
+              "G_change": 0.09392818655146229,
+              "neutral_change": 0.7293928865707286,
+              "support_gap": -1.116204006604356,
+              "gap_change": 0.6354647000192664
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.05569800812131562,
+              "historical_neutral": 0.04530168140415226,
+              "support_G": 0.049930730464415776,
+              "support_neutral": 0.04444397375384472,
+              "G_change": -0.005767277656899841,
+              "neutral_change": -0.0008577076503075362,
+              "support_gap": -0.005486756710571056,
+              "gap_change": 0.004909570006592305
+            }
+          }
+        },
+        {
+          "name": "DSCF1396.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.363649701461289,
+              "historical_neutral": 2.9054802531022785,
+              "support_G": 6.075601098326995,
+              "support_neutral": 4.092276824065208,
+              "G_change": -0.2880486031342935,
+              "neutral_change": 1.1867965709629296,
+              "support_gap": -1.9833242742617871,
+              "gap_change": 1.474845174097223
+            },
+            "p95_dE00": {
+              "historical_G": 12.222589656042278,
+              "historical_neutral": 8.751896542755237,
+              "support_G": 11.431722869138483,
+              "support_neutral": 10.053587932145664,
+              "G_change": -0.7908667869037949,
+              "neutral_change": 1.3016913893904274,
+              "support_gap": -1.3781349369928186,
+              "gap_change": 2.0925581762942222
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.042512933216047676,
+              "historical_neutral": 0.018624017650318826,
+              "support_G": 0.04517366223965895,
+              "support_neutral": 0.03197668420532611,
+              "G_change": 0.0026607290236112732,
+              "neutral_change": 0.013352666555007282,
+              "support_gap": -0.01319697803433284,
+              "gap_change": 0.010691937531396009
+            }
+          }
+        },
+        {
+          "name": "DSCF1386.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.448868636782111,
+              "historical_neutral": 5.610291122944088,
+              "support_G": 6.2617022002319676,
+              "support_neutral": 4.258646584178558,
+              "G_change": -1.187166436550143,
+              "neutral_change": -1.3516445387655303,
+              "support_gap": -2.00305561605341,
+              "gap_change": -0.16447810221538717
+            },
+            "p95_dE00": {
+              "historical_G": 13.065926144343637,
+              "historical_neutral": 11.17898889790946,
+              "support_G": 12.017004240692845,
+              "support_neutral": 10.523455536794255,
+              "G_change": -1.0489219036507915,
+              "neutral_change": -0.6555333611152037,
+              "support_gap": -1.4935487038985897,
+              "gap_change": 0.39338854253558786
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.049128337517944286,
+              "historical_neutral": 0.04706349351842479,
+              "support_G": 0.04605591389904359,
+              "support_neutral": 0.03938748218336733,
+              "G_change": -0.0030724236189006923,
+              "neutral_change": -0.007676011335057457,
+              "support_gap": -0.006668431715676264,
+              "gap_change": -0.004603587716156765
+            }
+          }
+        },
+        {
+          "name": "DSCF1387.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.39687855236623,
+              "historical_neutral": 5.4474054365414455,
+              "support_G": 6.14377705556195,
+              "support_neutral": 4.131198754738788,
+              "G_change": -1.2531014968042804,
+              "neutral_change": -1.3162066818026572,
+              "support_gap": -2.0125783008231615,
+              "gap_change": -0.0631051849983768
+            },
+            "p95_dE00": {
+              "historical_G": 13.122099870922874,
+              "historical_neutral": 11.350553733993445,
+              "support_G": 11.947792661146185,
+              "support_neutral": 10.481519659445958,
+              "G_change": -1.1743072097766891,
+              "neutral_change": -0.8690340745474874,
+              "support_gap": -1.4662730017002268,
+              "gap_change": 0.30527313522920174
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04565010050782798,
+              "historical_neutral": 0.04511237174473186,
+              "support_G": 0.041645189568611275,
+              "support_neutral": 0.039053378526673524,
+              "G_change": -0.004004910939216705,
+              "neutral_change": -0.006058993218058334,
+              "support_gap": -0.0025918110419377513,
+              "gap_change": -0.002054082278841629
+            }
+          }
+        },
+        {
+          "name": "DSCF1390.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.183340520803043,
+              "historical_neutral": 3.998969997745286,
+              "support_G": 5.560888011445855,
+              "support_neutral": 3.484775523179417,
+              "G_change": -0.6224525093571875,
+              "neutral_change": -0.5141944745658691,
+              "support_gap": -2.076112488266438,
+              "gap_change": 0.10825803479131846
+            },
+            "p95_dE00": {
+              "historical_G": 11.590483377921835,
+              "historical_neutral": 7.823444397213344,
+              "support_G": 9.841530085924205,
+              "support_neutral": 7.2604485763959214,
+              "G_change": -1.7489532919976298,
+              "neutral_change": -0.5629958208174228,
+              "support_gap": -2.5810815095282837,
+              "gap_change": 1.185957471180207
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.03638093652717543,
+              "historical_neutral": 0.024570510893770475,
+              "support_G": 0.036336089705759675,
+              "support_neutral": 0.01973319515286022,
+              "G_change": -4.484682141575602e-05,
+              "neutral_change": -0.004837315740910255,
+              "support_gap": -0.016602894552899455,
+              "gap_change": -0.004792468919494499
+            }
+          }
+        },
+        {
+          "name": "DSCF1417.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 4000,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 19.043893463998742,
+              "historical_neutral": 16.489565740084554,
+              "support_G": 8.894027828259523,
+              "support_neutral": 6.76725546064839,
+              "G_change": -10.14986563573922,
+              "neutral_change": -9.722310279436165,
+              "support_gap": -2.1267723676111325,
+              "gap_change": 0.4275553563030554
+            },
+            "p95_dE00": {
+              "historical_G": 25.172104827456124,
+              "historical_neutral": 20.953535433212558,
+              "support_G": 16.35448783283747,
+              "support_neutral": 12.04734962430088,
+              "G_change": -8.817616994618653,
+              "neutral_change": -8.906185808911678,
+              "support_gap": -4.307138208536591,
+              "gap_change": -0.08856881429302454
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.18581205921638544,
+              "historical_neutral": 0.15204171303719172,
+              "support_G": 0.03787868919163391,
+              "support_neutral": 0.027732313488260676,
+              "G_change": -0.14793337002475154,
+              "neutral_change": -0.12430939954893104,
+              "support_gap": -0.010146375703373234,
+              "gap_change": 0.023623970475820488
+            }
+          }
+        },
+        {
+          "name": "DSCF1411.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.493660088379709,
+              "historical_neutral": 6.063342695392242,
+              "support_G": 7.925169158219651,
+              "support_neutral": 5.714271717122345,
+              "G_change": -0.568490930160058,
+              "neutral_change": -0.3490709782698973,
+              "support_gap": -2.2108974410973063,
+              "gap_change": 0.21941995189016072
+            },
+            "p95_dE00": {
+              "historical_G": 14.187870488083192,
+              "historical_neutral": 12.218877889144538,
+              "support_G": 14.628925620131104,
+              "support_neutral": 12.059123582065867,
+              "G_change": 0.4410551320479126,
+              "neutral_change": -0.15975430707867133,
+              "support_gap": -2.5698020380652373,
+              "gap_change": -0.6008094391265839
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04609657641823509,
+              "historical_neutral": 0.03443502599921353,
+              "support_G": 0.04208272029394723,
+              "support_neutral": 0.03375256323858385,
+              "G_change": -0.004013856124287861,
+              "neutral_change": -0.000682462760629679,
+              "support_gap": -0.008330157055363378,
+              "gap_change": 0.003331393363658182
+            }
+          }
+        },
+        {
+          "name": "DSCF1421.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.943477078891866,
+              "historical_neutral": 8.974747199318541,
+              "support_G": 11.75278239538664,
+              "support_neutral": 9.351060624125958,
+              "G_change": 4.8093053164947746,
+              "neutral_change": 0.37631342480741736,
+              "support_gap": -2.401721771260682,
+              "gap_change": -4.432991891687357
+            },
+            "p95_dE00": {
+              "historical_G": 17.605877922333253,
+              "historical_neutral": 18.58139588406027,
+              "support_G": 17.935918924356386,
+              "support_neutral": 17.613390709323795,
+              "G_change": 0.33004100202313325,
+              "neutral_change": -0.9680051747364757,
+              "support_gap": -0.322528215032591,
+              "gap_change": -1.298046176759609
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.020281816626611097,
+              "historical_neutral": 0.0148859687528831,
+              "support_G": 0.020152216660944584,
+              "support_neutral": 0.015399407937219549,
+              "G_change": -0.0001295999656665131,
+              "neutral_change": 0.0005134391843364481,
+              "support_gap": -0.0047528087237250355,
+              "gap_change": 0.0006430391500029612
+            }
+          }
+        },
+        {
+          "name": "DSCF1389.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.265582666007919,
+              "historical_neutral": 5.254050823420894,
+              "support_G": 7.513854278243419,
+              "support_neutral": 5.105472414488551,
+              "G_change": 0.24827161223549954,
+              "neutral_change": -0.14857840893234275,
+              "support_gap": -2.408381863754868,
+              "gap_change": -0.3968500211678423
+            },
+            "p95_dE00": {
+              "historical_G": 13.785135769450852,
+              "historical_neutral": 9.965946325857097,
+              "support_G": 13.948881687316712,
+              "support_neutral": 9.498569720060395,
+              "G_change": 0.16374591786586024,
+              "neutral_change": -0.4673766057967015,
+              "support_gap": -4.450311967256317,
+              "gap_change": -0.6311225236625617
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.036648975495469235,
+              "historical_neutral": 0.022618760948884868,
+              "support_G": 0.040241410600955325,
+              "support_neutral": 0.02575623444235166,
+              "G_change": 0.00359243510548609,
+              "neutral_change": 0.0031374734934667935,
+              "support_gap": -0.014485176158603664,
+              "gap_change": -0.0004549616120192966
+            }
+          }
+        },
+        {
+          "name": "DSCF1418.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.9519241993091,
+              "historical_neutral": 3.924807964390885,
+              "support_G": 7.961102410847895,
+              "support_neutral": 4.487865906558696,
+              "G_change": -0.990821788461206,
+              "neutral_change": 0.563057942167811,
+              "support_gap": -3.473236504289199,
+              "gap_change": 1.553879730629017
+            },
+            "p95_dE00": {
+              "historical_G": 13.153671591463125,
+              "historical_neutral": 9.841106008631627,
+              "support_G": 12.394460836251053,
+              "support_neutral": 10.150233471923524,
+              "G_change": -0.7592107552120719,
+              "neutral_change": 0.30912746329189744,
+              "support_gap": -2.2442273643275286,
+              "gap_change": 1.0683382185039694
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.03556204059935134,
+              "historical_neutral": 0.01954013891471452,
+              "support_G": 0.030937214340964414,
+              "support_neutral": 0.020475522837017184,
+              "G_change": -0.0046248262583869285,
+              "neutral_change": 0.0009353839223026628,
+              "support_gap": -0.01046169150394723,
+              "gap_change": 0.005560210180689591
+            }
+          }
+        },
+        {
+          "name": "DSCF1410.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 4.269092903660268,
+              "historical_neutral": 3.9604376479500063,
+              "support_G": 6.645238081965056,
+              "support_neutral": 3.170581459169624,
+              "G_change": 2.376145178304788,
+              "neutral_change": -0.7898561887803823,
+              "support_gap": -3.474656622795432,
+              "gap_change": -3.1660013670851703
+            },
+            "p95_dE00": {
+              "historical_G": 11.802578985875856,
+              "historical_neutral": 8.475163176026637,
+              "support_G": 11.943430778005798,
+              "support_neutral": 9.260634191263211,
+              "G_change": 0.1408517921299417,
+              "neutral_change": 0.785471015236574,
+              "support_gap": -2.6827965867425867,
+              "gap_change": 0.6446192231066323
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.031064547450538264,
+              "historical_neutral": 0.020765551867150917,
+              "support_G": 0.029435594062415974,
+              "support_neutral": 0.024605166743054387,
+              "G_change": -0.0016289533881222902,
+              "neutral_change": 0.0038396148759034694,
+              "support_gap": -0.0048304273193615875,
+              "gap_change": 0.00546856826402576
+            }
+          }
+        },
+        {
+          "name": "DSCF1415.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.750772730288378,
+              "historical_neutral": 6.067825343622531,
+              "support_G": 9.042931895682038,
+              "support_neutral": 5.517714006744373,
+              "G_change": 1.2921591653936604,
+              "neutral_change": -0.5501113368781585,
+              "support_gap": -3.5252178889376653,
+              "gap_change": -1.8422705022718189
+            },
+            "p95_dE00": {
+              "historical_G": 16.08026412005038,
+              "historical_neutral": 15.272263368543129,
+              "support_G": 16.868782096843272,
+              "support_neutral": 14.800449709929758,
+              "G_change": 0.7885179767928925,
+              "neutral_change": -0.471813658613371,
+              "support_gap": -2.0683323869135144,
+              "gap_change": -1.2603316354062635
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.0434575943691178,
+              "historical_neutral": 0.03719695094399218,
+              "support_G": 0.06264740749937248,
+              "support_neutral": 0.053392580814709295,
+              "G_change": 0.019189813130254675,
+              "neutral_change": 0.016195629870717113,
+              "support_gap": -0.009254826684663181,
+              "gap_change": -0.0029941832595375625
+            }
+          }
+        },
+        {
+          "name": "DSCF1403.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.458358040894599,
+              "historical_neutral": 4.3689634640968,
+              "support_G": 8.188090767735032,
+              "support_neutral": 4.12243576735301,
+              "G_change": 0.7297327268404326,
+              "neutral_change": -0.24652769674379016,
+              "support_gap": -4.065655000382022,
+              "gap_change": -0.9762604235842227
+            },
+            "p95_dE00": {
+              "historical_G": 11.256070703910808,
+              "historical_neutral": 8.81211301761515,
+              "support_G": 12.689539702760541,
+              "support_neutral": 8.623047615250028,
+              "G_change": 1.4334689988497331,
+              "neutral_change": -0.18906540236512193,
+              "support_gap": -4.066492087510513,
+              "gap_change": -1.622534401214855
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.035587614227428246,
+              "historical_neutral": 0.021675242645527566,
+              "support_G": 0.029126176907349113,
+              "support_neutral": 0.02031993629323816,
+              "G_change": -0.006461437320079134,
+              "neutral_change": -0.0013553063522894065,
+              "support_gap": -0.008806240614110953,
+              "gap_change": 0.005106130967789727
+            }
+          }
+        },
+        {
+          "name": "DSCF1388.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.711697727998986,
+              "historical_neutral": 5.638141564652847,
+              "support_G": 9.514942666908695,
+              "support_neutral": 5.38084885284596,
+              "G_change": 1.8032449389097094,
+              "neutral_change": -0.25729271180688684,
+              "support_gap": -4.134093814062735,
+              "gap_change": -2.0605376507165962
+            },
+            "p95_dE00": {
+              "historical_G": 13.131402668472033,
+              "historical_neutral": 10.009749021044373,
+              "support_G": 14.874642755517158,
+              "support_neutral": 8.861017841614293,
+              "G_change": 1.743240087045125,
+              "neutral_change": -1.1487311794300794,
+              "support_gap": -6.013624913902865,
+              "gap_change": -2.8919712664752044
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.038644845078247586,
+              "historical_neutral": 0.02564111024370976,
+              "support_G": 0.03192109860744097,
+              "support_neutral": 0.025329360957553882,
+              "G_change": -0.006723746470806619,
+              "neutral_change": -0.0003117492861558768,
+              "support_gap": -0.006591737649887085,
+              "gap_change": 0.006411997184650742
+            }
+          }
+        },
+        {
+          "name": "DSCF1419.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 23.31994630677299,
+              "historical_neutral": 16.334734175452834,
+              "support_G": 16.183796352822064,
+              "support_neutral": 11.808385249846578,
+              "G_change": -7.136149953950927,
+              "neutral_change": -4.526348925606255,
+              "support_gap": -4.375411102975486,
+              "gap_change": 2.6098010283446715
+            },
+            "p95_dE00": {
+              "historical_G": 28.938458457457614,
+              "historical_neutral": 20.083062761358075,
+              "support_G": 20.709080176738524,
+              "support_neutral": 15.93151292457788,
+              "G_change": -8.22937828071909,
+              "neutral_change": -4.151549836780195,
+              "support_gap": -4.777567252160644,
+              "gap_change": 4.077828443938895
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.2737320191337927,
+              "historical_neutral": 0.1541313612407073,
+              "support_G": 0.15415614733189978,
+              "support_neutral": 0.07826347466609149,
+              "G_change": -0.11957587180189291,
+              "neutral_change": -0.07586788657461582,
+              "support_gap": -0.07589267266580829,
+              "gap_change": 0.04370798522727709
+            }
+          }
+        }
+      ]
+    },
+    "44": {
+      "identity_mean_gap": -1.1434523343562275,
+      "identity_margin": 0.1,
+      "positive_gap_sum": 7.012969208286113,
+      "negative_gap_sum": -49.320705579466534,
+      "by_DR": {
+        "100": {
+          "scenes": 12,
+          "mean_gap": -0.5763670444227397,
+          "contribution_to_identity_mean_gap": -0.18692985224521289,
+          "scenes_with_positive_gap": 5,
+          "scenes_with_neutral_absolute_improvement": 12,
+          "scenes_with_G_absolute_improvement": 12,
+          "scenes_with_increased_gap": 2
+        },
+        "200": {
+          "scenes": 25,
+          "mean_gap": -1.4156532735243017,
+          "contribution_to_identity_mean_gap": -0.9565224821110145,
+          "scenes_with_positive_gap": 2,
+          "scenes_with_neutral_absolute_improvement": 22,
+          "scenes_with_G_absolute_improvement": 17,
+          "scenes_with_increased_gap": 11
+        }
+      },
+      "ranked_identity_scenes": [
+        {
+          "name": "DSCF1404.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 14.07849605105559,
+              "historical_neutral": 14.570519240388457,
+              "support_G": 7.051472749837979,
+              "support_neutral": 9.335826432882472,
+              "G_change": -7.027023301217611,
+              "neutral_change": -5.234692807505985,
+              "support_gap": 2.2843536830444933,
+              "gap_change": 1.792330493711626
+            },
+            "p95_dE00": {
+              "historical_G": 18.08885192046137,
+              "historical_neutral": 22.013542969219507,
+              "support_G": 8.878758186957056,
+              "support_neutral": 12.490764399829196,
+              "G_change": -9.210093733504314,
+              "neutral_change": -9.522778569390312,
+              "support_gap": 3.6120062128721404,
+              "gap_change": -0.3126848358859977
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.2289300284935336,
+              "historical_neutral": 0.20145697460273668,
+              "support_G": 0.06294718378223761,
+              "support_neutral": 0.05672653832993602,
+              "G_change": -0.16598284471129598,
+              "neutral_change": -0.14473043627280066,
+              "support_gap": -0.006220645452301589,
+              "gap_change": 0.021252408438495345
+            }
+          }
+        },
+        {
+          "name": "DSCF1414.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 4000,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 11.572680946724152,
+              "historical_neutral": 12.144489240635192,
+              "support_G": 6.848491300846812,
+              "support_neutral": 8.329125861364401,
+              "G_change": -4.72418964587734,
+              "neutral_change": -3.8153633792707904,
+              "support_gap": 1.48063456051759,
+              "gap_change": 0.9088262666065496
+            },
+            "p95_dE00": {
+              "historical_G": 21.914799903939866,
+              "historical_neutral": 24.147373085480805,
+              "support_G": 15.46257308299306,
+              "support_neutral": 15.549185106835033,
+              "G_change": -6.452226820946805,
+              "neutral_change": -8.598187978645772,
+              "support_gap": 0.08661202384197253,
+              "gap_change": -2.1459611576989666
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.10109457903633887,
+              "historical_neutral": 0.1309082449151345,
+              "support_G": 0.09012109637519855,
+              "support_neutral": 0.06557614849941731,
+              "G_change": -0.010973482661140316,
+              "neutral_change": -0.06533209641571719,
+              "support_gap": -0.024544947875781237,
+              "gap_change": -0.05435861375457687
+            }
+          }
+        },
+        {
+          "name": "DSCF1402.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 4.931742121044831,
+              "historical_neutral": 6.282820496004502,
+              "support_G": 4.812605557917238,
+              "support_neutral": 5.993701732674529,
+              "G_change": -0.11913656312759269,
+              "neutral_change": -0.28911876332997366,
+              "support_gap": 1.1810961747572906,
+              "gap_change": -0.16998220020238097
+            },
+            "p95_dE00": {
+              "historical_G": 9.115102900639055,
+              "historical_neutral": 10.377678067979247,
+              "support_G": 9.40335720605545,
+              "support_neutral": 10.77057394518029,
+              "G_change": 0.28825430541639463,
+              "neutral_change": 0.3928958772010436,
+              "support_gap": 1.3672167391248404,
+              "gap_change": 0.10464157178464895
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.020473406517445215,
+              "historical_neutral": 0.020131421345467276,
+              "support_G": 0.02034933841367421,
+              "support_neutral": 0.01913899987496315,
+              "G_change": -0.0001240681037710037,
+              "neutral_change": -0.0009924214705041255,
+              "support_gap": -0.0012103385387110602,
+              "gap_change": -0.0008683533667331218
+            }
+          }
+        },
+        {
+          "name": "DSCF1417.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 4000,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 15.891201950292185,
+              "historical_neutral": 17.291044924913166,
+              "support_G": 6.923131244884454,
+              "support_neutral": 7.903625424069499,
+              "G_change": -8.968070705407731,
+              "neutral_change": -9.387419500843666,
+              "support_gap": 0.9804941791850457,
+              "gap_change": -0.4193487954359352
+            },
+            "p95_dE00": {
+              "historical_G": 20.6626197218099,
+              "historical_neutral": 21.741531463958,
+              "support_G": 14.190972688661084,
+              "support_neutral": 15.07201673857159,
+              "G_change": -6.471647033148816,
+              "neutral_change": -6.669514725386412,
+              "support_gap": 0.8810440499105052,
+              "gap_change": -0.1978676922375957
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.14835623985488594,
+              "historical_neutral": 0.15613964750776343,
+              "support_G": 0.0370115755255724,
+              "support_neutral": 0.0275924187986483,
+              "G_change": -0.11134466432931353,
+              "neutral_change": -0.12854722870911514,
+              "support_gap": -0.009419156726924102,
+              "gap_change": -0.017202564379801596
+            }
+          }
+        },
+        {
+          "name": "DSCF1401.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.149722892681239,
+              "historical_neutral": 5.433813545749443,
+              "support_G": 6.533173149804452,
+              "support_neutral": 7.120971711657179,
+              "G_change": -0.6165497428767868,
+              "neutral_change": 1.6871581659077366,
+              "support_gap": 0.5877985618527273,
+              "gap_change": 2.3037079087845234
+            },
+            "p95_dE00": {
+              "historical_G": 11.230008373225278,
+              "historical_neutral": 11.334398683844958,
+              "support_G": 10.114432785473424,
+              "support_neutral": 12.02398301333885,
+              "G_change": -1.115575587751854,
+              "neutral_change": 0.6895843294938917,
+              "support_gap": 1.9095502278654255,
+              "gap_change": 1.8051599172457458
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.02731174598614369,
+              "historical_neutral": 0.02142288256555103,
+              "support_G": 0.02643219790645915,
+              "support_neutral": 0.02365969440205593,
+              "G_change": -0.000879548079684541,
+              "neutral_change": 0.0022368118365048983,
+              "support_gap": -0.0027725035044032197,
+              "gap_change": 0.0031163599161894394
+            }
+          }
+        },
+        {
+          "name": "DSCF1393.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 16.616086746468913,
+              "historical_neutral": 18.152952241653082,
+              "support_G": 5.269606640899478,
+              "support_neutral": 5.670118991331317,
+              "G_change": -11.346480105569434,
+              "neutral_change": -12.482833250321764,
+              "support_gap": 0.4005123504318391,
+              "gap_change": -1.1363531447523307
+            },
+            "p95_dE00": {
+              "historical_G": 24.417712393203267,
+              "historical_neutral": 26.35992956259501,
+              "support_G": 14.850585974659028,
+              "support_neutral": 14.788569691487961,
+              "G_change": -9.56712641854424,
+              "neutral_change": -11.571359871107049,
+              "support_gap": -0.06201628317106689,
+              "gap_change": -2.0042334525628096
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.21178201245081643,
+              "historical_neutral": 0.2157795399143945,
+              "support_G": 0.035859201183875075,
+              "support_neutral": 0.039521360910116356,
+              "G_change": -0.17592281126694137,
+              "neutral_change": -0.17625817900427815,
+              "support_gap": 0.0036621597262412806,
+              "gap_change": -0.000335367737336785
+            }
+          }
+        },
+        {
+          "name": "DSCF1394.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 16.309894075602834,
+              "historical_neutral": 17.917858810538135,
+              "support_G": 5.456841220988594,
+              "support_neutral": 5.554920919485721,
+              "G_change": -10.85305285461424,
+              "neutral_change": -12.362937891052415,
+              "support_gap": 0.09807969849712705,
+              "gap_change": -1.509885036438174
+            },
+            "p95_dE00": {
+              "historical_G": 23.827591354814935,
+              "historical_neutral": 25.51683692465653,
+              "support_G": 14.474934876480395,
+              "support_neutral": 14.046921233351519,
+              "G_change": -9.35265647833454,
+              "neutral_change": -11.469915691305012,
+              "support_gap": -0.42801364312887635,
+              "gap_change": -2.117259212970472
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.21413917092184803,
+              "historical_neutral": 0.22400622994044175,
+              "support_G": 0.038999561828824546,
+              "support_neutral": 0.03991164401407009,
+              "G_change": -0.17513960909302348,
+              "neutral_change": -0.18409458592637168,
+              "support_gap": 0.0009120821852455427,
+              "gap_change": -0.008954976833348179
+            }
+          }
+        },
+        {
+          "name": "DSCF1409.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 2500,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 4.474664683806541,
+              "historical_neutral": 5.203127897068284,
+              "support_G": 5.593863778766347,
+              "support_neutral": 5.539038133305698,
+              "G_change": 1.1191990949598063,
+              "neutral_change": 0.3359102362374138,
+              "support_gap": -0.0548256454606495,
+              "gap_change": -0.7832888587223925
+            },
+            "p95_dE00": {
+              "historical_G": 10.635226596892453,
+              "historical_neutral": 10.539920980272585,
+              "support_G": 11.796733436053866,
+              "support_neutral": 13.14996365238567,
+              "G_change": 1.1615068391614134,
+              "neutral_change": 2.610042672113085,
+              "support_gap": 1.353230216331804,
+              "gap_change": 1.4485358329516718
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.01994532613199676,
+              "historical_neutral": 0.03306079232177592,
+              "support_G": 0.02074300796849265,
+              "support_neutral": 0.016849184940880196,
+              "G_change": 0.0007976818364958914,
+              "neutral_change": -0.01621160738089572,
+              "support_gap": -0.003893823027612455,
+              "gap_change": -0.017009289217391612
+            }
+          }
+        },
+        {
+          "name": "DSCF1412.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.330177029241914,
+              "historical_neutral": 7.899078113817999,
+              "support_G": 7.204853733821744,
+              "support_neutral": 7.097103502215513,
+              "G_change": -0.12532329542016996,
+              "neutral_change": -0.8019746116024855,
+              "support_gap": -0.10775023160623043,
+              "gap_change": -0.6766513161823156
+            },
+            "p95_dE00": {
+              "historical_G": 13.74817644799625,
+              "historical_neutral": 15.289113301472032,
+              "support_G": 12.905399815695958,
+              "support_neutral": 14.285899999055738,
+              "G_change": -0.8427766323002928,
+              "neutral_change": -1.0032133024162935,
+              "support_gap": 1.3805001833597803,
+              "gap_change": -0.1604366701160007
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.029064025287395535,
+              "historical_neutral": 0.025635305837346037,
+              "support_G": 0.030368361057626556,
+              "support_neutral": 0.02170573199238179,
+              "G_change": 0.0013043357702310215,
+              "neutral_change": -0.003929573844964247,
+              "support_gap": -0.008662629065244766,
+              "gap_change": -0.005233909615195268
+            }
+          }
+        },
+        {
+          "name": "DSCF1392.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 16.122956707409617,
+              "historical_neutral": 16.277108223631906,
+              "support_G": 9.818927161707835,
+              "support_neutral": 9.34031374427632,
+              "G_change": -6.304029545701782,
+              "neutral_change": -6.936794479355585,
+              "support_gap": -0.4786134174315144,
+              "gap_change": -0.632764933653803
+            },
+            "p95_dE00": {
+              "historical_G": 25.32927830790049,
+              "historical_neutral": 26.300024671107792,
+              "support_G": 19.17574995852507,
+              "support_neutral": 18.517678039171525,
+              "G_change": -6.153528349375421,
+              "neutral_change": -7.782346631936267,
+              "support_gap": -0.6580719193535458,
+              "gap_change": -1.6288182825608466
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.19842048043043875,
+              "historical_neutral": 0.20064954218884,
+              "support_G": 0.06391583909610538,
+              "support_neutral": 0.048841360443932925,
+              "G_change": -0.13450464133433337,
+              "neutral_change": -0.1518081817449071,
+              "support_gap": -0.01507447865217245,
+              "gap_change": -0.017303540410573713
+            }
+          }
+        },
+        {
+          "name": "DSCF1379.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.854746144576042,
+              "historical_neutral": 7.178608361356015,
+              "support_G": 7.319419922710674,
+              "support_neutral": 6.773856884873512,
+              "G_change": -1.5353262218653683,
+              "neutral_change": -0.4047514764825033,
+              "support_gap": -0.5455630378371623,
+              "gap_change": 1.130574745382865
+            },
+            "p95_dE00": {
+              "historical_G": 18.152169333196717,
+              "historical_neutral": 17.759195456895085,
+              "support_G": 17.749285565994587,
+              "support_neutral": 16.969662958306404,
+              "G_change": -0.40288376720213037,
+              "neutral_change": -0.7895324985886809,
+              "support_gap": -0.7796226076881823,
+              "gap_change": -0.38664873138655054
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.052723730018536995,
+              "historical_neutral": 0.04553332319400245,
+              "support_G": 0.048707120487391745,
+              "support_neutral": 0.04256244436769475,
+              "G_change": -0.00401660953114525,
+              "neutral_change": -0.002970878826307699,
+              "support_gap": -0.006144676119696997,
+              "gap_change": 0.001045730704837551
+            }
+          }
+        },
+        {
+          "name": "DSCF1395.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 13.139972109737482,
+              "historical_neutral": 15.08315185365495,
+              "support_G": 7.6256824287676075,
+              "support_neutral": 7.043740925448219,
+              "G_change": -5.514289680969874,
+              "neutral_change": -8.039410928206731,
+              "support_gap": -0.5819415033193884,
+              "gap_change": -2.525121247236857
+            },
+            "p95_dE00": {
+              "historical_G": 16.668805151663356,
+              "historical_neutral": 19.985018082404817,
+              "support_G": 10.796557657310952,
+              "support_neutral": 10.7515931628813,
+              "G_change": -5.872247494352404,
+              "neutral_change": -9.233424919523518,
+              "support_gap": -0.044964494429653,
+              "gap_change": -3.361177425171114
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.2633715281419769,
+              "historical_neutral": 0.280860656146425,
+              "support_G": 0.09089427964195808,
+              "support_neutral": 0.04942180341846434,
+              "G_change": -0.17247724850001883,
+              "neutral_change": -0.2314388527279607,
+              "support_gap": -0.04147247622349374,
+              "gap_change": -0.05896160422794187
+            }
+          }
+        },
+        {
+          "name": "DSCF1398.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 16.400468805039353,
+              "historical_neutral": 17.39922109827756,
+              "support_G": 5.3970150277996165,
+              "support_neutral": 4.812253277379846,
+              "G_change": -11.003453777239736,
+              "neutral_change": -12.586967820897716,
+              "support_gap": -0.5847617504197702,
+              "gap_change": -1.5835140436579787
+            },
+            "p95_dE00": {
+              "historical_G": 21.325776364629263,
+              "historical_neutral": 22.286828291664342,
+              "support_G": 12.319392239601619,
+              "support_neutral": 12.589526963068883,
+              "G_change": -9.006384125027644,
+              "neutral_change": -9.69730132859546,
+              "support_gap": 0.2701347234672635,
+              "gap_change": -0.6909172035678157
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.20470607255489887,
+              "historical_neutral": 0.20063572882695088,
+              "support_G": 0.04102269756756532,
+              "support_neutral": 0.02535699794762287,
+              "G_change": -0.16368337498733354,
+              "neutral_change": -0.17527873087932802,
+              "support_gap": -0.015665699619942446,
+              "gap_change": -0.011595355891994463
+            }
+          }
+        },
+        {
+          "name": "DSCF1388.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.561614832841719,
+              "historical_neutral": 7.9362647818397285,
+              "support_G": 6.040243471392799,
+              "support_neutral": 5.389972987489657,
+              "G_change": -1.52137136144892,
+              "neutral_change": -2.546291794350071,
+              "support_gap": -0.6502704839031415,
+              "gap_change": -1.0249204329011512
+            },
+            "p95_dE00": {
+              "historical_G": 12.660719323423944,
+              "historical_neutral": 17.548195425281836,
+              "support_G": 10.594618081714769,
+              "support_neutral": 9.194233657582826,
+              "G_change": -2.066101241709175,
+              "neutral_change": -8.35396176769901,
+              "support_gap": -1.4003844241319428,
+              "gap_change": -6.287860525989835
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.035133836419649386,
+              "historical_neutral": 0.026319805094867796,
+              "support_G": 0.027531265305042785,
+              "support_neutral": 0.02375416423093528,
+              "G_change": -0.007602571114606601,
+              "neutral_change": -0.0025656408639325168,
+              "support_gap": -0.0037771010741075063,
+              "gap_change": 0.005036930250674084
+            }
+          }
+        },
+        {
+          "name": "DSCF1386.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.563881381448222,
+              "historical_neutral": 5.446015021848988,
+              "support_G": 5.9083234552109865,
+              "support_neutral": 5.14786576520074,
+              "G_change": -0.6555579262372353,
+              "neutral_change": -0.298149256648248,
+              "support_gap": -0.7604576900102469,
+              "gap_change": 0.3574086695889873
+            },
+            "p95_dE00": {
+              "historical_G": 13.033525825643952,
+              "historical_neutral": 11.501889583151106,
+              "support_G": 12.135850278833601,
+              "support_neutral": 10.912355516785173,
+              "G_change": -0.8976755468103512,
+              "neutral_change": -0.5895340663659336,
+              "support_gap": -1.2234947620484284,
+              "gap_change": 0.3081414804444176
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04870098128800871,
+              "historical_neutral": 0.041281808209995066,
+              "support_G": 0.04422425595057418,
+              "support_neutral": 0.040090124738335176,
+              "G_change": -0.0044767253374345325,
+              "neutral_change": -0.0011916834716598906,
+              "support_gap": -0.004134131212239003,
+              "gap_change": 0.003285041865774642
+            }
+          }
+        },
+        {
+          "name": "DSCF1397.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 17.077258005146337,
+              "historical_neutral": 18.679258678351065,
+              "support_G": 5.128656242060132,
+              "support_neutral": 4.333684098452523,
+              "G_change": -11.948601763086206,
+              "neutral_change": -14.345574579898543,
+              "support_gap": -0.7949721436076089,
+              "gap_change": -2.3969728168123368
+            },
+            "p95_dE00": {
+              "historical_G": 20.996654012683358,
+              "historical_neutral": 24.536122295874534,
+              "support_G": 12.671968509908405,
+              "support_neutral": 12.099715120695981,
+              "G_change": -8.324685502774953,
+              "neutral_change": -12.436407175178553,
+              "support_gap": -0.572253389212424,
+              "gap_change": -4.1117216724036005
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.21685670979364396,
+              "historical_neutral": 0.20655724728200248,
+              "support_G": 0.03430238530740767,
+              "support_neutral": 0.028148155337583733,
+              "G_change": -0.1825543244862363,
+              "neutral_change": -0.17840909194441873,
+              "support_gap": -0.0061542299698239405,
+              "gap_change": 0.004145232541817548
+            }
+          }
+        },
+        {
+          "name": "DSCF1405.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 5.838629015645716,
+              "historical_neutral": 4.588729521977537,
+              "support_G": 6.021333532189809,
+              "support_neutral": 4.991322183206757,
+              "G_change": 0.18270451654409303,
+              "neutral_change": 0.4025926612292201,
+              "support_gap": -1.0300113489830522,
+              "gap_change": 0.21988814468512707
+            },
+            "p95_dE00": {
+              "historical_G": 10.49738292463365,
+              "historical_neutral": 13.372025457968029,
+              "support_G": 10.12089459421276,
+              "support_neutral": 9.463190733277614,
+              "G_change": -0.37648833042088903,
+              "neutral_change": -3.908834724690415,
+              "support_gap": -0.6577038609351469,
+              "gap_change": -3.532346394269526
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.01471128842443963,
+              "historical_neutral": 0.01535983272777717,
+              "support_G": 0.01577815226598246,
+              "support_neutral": 0.013261008741505454,
+              "G_change": 0.001066863841542828,
+              "neutral_change": -0.0020988239862717167,
+              "support_gap": -0.0025171435244770047,
+              "gap_change": -0.0031656878278145447
+            }
+          }
+        },
+        {
+          "name": "DSCF1387.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.6479039461203016,
+              "historical_neutral": 5.345019245719495,
+              "support_G": 5.825816960928919,
+              "support_neutral": 4.788881056439872,
+              "G_change": -0.8220869851913823,
+              "neutral_change": -0.5561381892796229,
+              "support_gap": -1.036935904489047,
+              "gap_change": 0.26594879591175946
+            },
+            "p95_dE00": {
+              "historical_G": 13.203833988687087,
+              "historical_neutral": 11.792194062080863,
+              "support_G": 12.249091221869653,
+              "support_neutral": 10.721211919863263,
+              "G_change": -0.954742766817434,
+              "neutral_change": -1.0709821422176002,
+              "support_gap": -1.52787930200639,
+              "gap_change": -0.11623937540016627
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.0442593841726511,
+              "historical_neutral": 0.04123359303718496,
+              "support_G": 0.03979908161167415,
+              "support_neutral": 0.03794957732689936,
+              "G_change": -0.004460302560976952,
+              "neutral_change": -0.0032840157102856024,
+              "support_gap": -0.001849504284774789,
+              "gap_change": 0.0011762868506913493
+            }
+          }
+        },
+        {
+          "name": "DSCF1391.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 16.998552629514318,
+              "historical_neutral": 18.896770121374885,
+              "support_G": 4.243606070616396,
+              "support_neutral": 3.170840669593912,
+              "G_change": -12.754946558897922,
+              "neutral_change": -15.725929451780974,
+              "support_gap": -1.072765401022484,
+              "gap_change": -2.9709828928830513
+            },
+            "p95_dE00": {
+              "historical_G": 20.965007913722093,
+              "historical_neutral": 25.117582103382823,
+              "support_G": 7.846702836863777,
+              "support_neutral": 5.3314240615666115,
+              "G_change": -13.118305076858316,
+              "neutral_change": -19.78615804181621,
+              "support_gap": -2.5152787752971655,
+              "gap_change": -6.667852964957895
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.20668600414774796,
+              "historical_neutral": 0.19461823435209658,
+              "support_G": 0.03526235813976154,
+              "support_neutral": 0.020900289615382206,
+              "G_change": -0.17142364600798643,
+              "neutral_change": -0.17371794473671437,
+              "support_gap": -0.014362068524379337,
+              "gap_change": -0.002294298728727953
+            }
+          }
+        },
+        {
+          "name": "DSCF1381.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 8.355980302883037,
+              "historical_neutral": 6.432134797289299,
+              "support_G": 7.3076190283634075,
+              "support_neutral": 6.095526710406013,
+              "G_change": -1.0483612745196291,
+              "neutral_change": -0.33660808688328636,
+              "support_gap": -1.2120923179573948,
+              "gap_change": 0.7117531876363428
+            },
+            "p95_dE00": {
+              "historical_G": 16.221732287809306,
+              "historical_neutral": 15.491615061935999,
+              "support_G": 15.905688219329829,
+              "support_neutral": 14.735373070254195,
+              "G_change": -0.31604406847947786,
+              "neutral_change": -0.7562419916818044,
+              "support_gap": -1.170315149075634,
+              "gap_change": -0.44019792320232654
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.052119875267586546,
+              "historical_neutral": 0.04568627346677522,
+              "support_G": 0.049196538422296425,
+              "support_neutral": 0.04335185467148461,
+              "G_change": -0.0029233368452901212,
+              "neutral_change": -0.002334418795290609,
+              "support_gap": -0.005844683750811812,
+              "gap_change": 0.0005889180499995122
+            }
+          }
+        },
+        {
+          "name": "DSCF1411.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.329276001315219,
+              "historical_neutral": 6.005357401137559,
+              "support_G": 6.957817796232496,
+              "support_neutral": 5.72571710700031,
+              "G_change": -0.37145820508272287,
+              "neutral_change": -0.27964029413724845,
+              "support_gap": -1.232100689232186,
+              "gap_change": 0.09181791094547442
+            },
+            "p95_dE00": {
+              "historical_G": 13.264482151847673,
+              "historical_neutral": 12.347590126116792,
+              "support_G": 12.611410764451028,
+              "support_neutral": 11.525010205633947,
+              "G_change": -0.6530713873966452,
+              "neutral_change": -0.8225799204828448,
+              "support_gap": -1.0864005588170809,
+              "gap_change": -0.16950853308619962
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04023484665719004,
+              "historical_neutral": 0.03596089168056053,
+              "support_G": 0.03848277521804212,
+              "support_neutral": 0.030984678353369773,
+              "G_change": -0.0017520714391479203,
+              "neutral_change": -0.004976213327190761,
+              "support_gap": -0.00749809686467235,
+              "gap_change": -0.0032241418880428405
+            }
+          }
+        },
+        {
+          "name": "DSCF1389.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.702845863321915,
+              "historical_neutral": 6.953206873550224,
+              "support_G": 5.891272738235521,
+              "support_neutral": 4.656536779972558,
+              "G_change": -0.8115731250863947,
+              "neutral_change": -2.2966700935776663,
+              "support_gap": -1.234735958262963,
+              "gap_change": -1.4850969684912716
+            },
+            "p95_dE00": {
+              "historical_G": 12.305582598053949,
+              "historical_neutral": 12.364742119060761,
+              "support_G": 10.763150755101618,
+              "support_neutral": 9.731001559862825,
+              "G_change": -1.5424318429523307,
+              "neutral_change": -2.6337405591979355,
+              "support_gap": -1.0321491952387927,
+              "gap_change": -1.0913087162456048
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.03508230455226239,
+              "historical_neutral": 0.029068720365860553,
+              "support_G": 0.03123421300979075,
+              "support_neutral": 0.020590928118131516,
+              "G_change": -0.003848091542471642,
+              "neutral_change": -0.008477792247729037,
+              "support_gap": -0.010643284891659232,
+              "gap_change": -0.004629700705257395
+            }
+          }
+        },
+        {
+          "name": "DSCF1384.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.57158542696699,
+              "historical_neutral": 6.177132828539923,
+              "support_G": 7.26033836625015,
+              "support_neutral": 5.913061012860402,
+              "G_change": -0.3112470607168403,
+              "neutral_change": -0.26407181567952076,
+              "support_gap": -1.3472773533897477,
+              "gap_change": 0.04717524503731951
+            },
+            "p95_dE00": {
+              "historical_G": 15.165162764715944,
+              "historical_neutral": 14.025672824078928,
+              "support_G": 13.974414184408348,
+              "support_neutral": 13.518139826918917,
+              "G_change": -1.1907485803075968,
+              "neutral_change": -0.5075329971600109,
+              "support_gap": -0.45627435748943057,
+              "gap_change": 0.6832155831475859
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.052147660886461104,
+              "historical_neutral": 0.04119905446452283,
+              "support_G": 0.047454375318622205,
+              "support_neutral": 0.03835016808065508,
+              "G_change": -0.004693285567838899,
+              "neutral_change": -0.002848886383867752,
+              "support_gap": -0.009104207237967128,
+              "gap_change": 0.0018443991839711474
+            }
+          }
+        },
+        {
+          "name": "DSCF1385.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.618877906833956,
+              "historical_neutral": 6.190155233625766,
+              "support_G": 7.171077441108804,
+              "support_neutral": 5.734274039431979,
+              "G_change": -0.44780046572515175,
+              "neutral_change": -0.45588119419378703,
+              "support_gap": -1.4368034016768254,
+              "gap_change": -0.008080728468635279
+            },
+            "p95_dE00": {
+              "historical_G": 14.922423688590548,
+              "historical_neutral": 13.90697332583463,
+              "support_G": 13.903246754094077,
+              "support_neutral": 13.411820002830359,
+              "G_change": -1.0191769344964712,
+              "neutral_change": -0.4951533230042706,
+              "support_gap": -0.4914267512637185,
+              "gap_change": 0.5240236114922006
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.050826909894862965,
+              "historical_neutral": 0.04293196690800639,
+              "support_G": 0.04556725728437318,
+              "support_neutral": 0.03910138594226249,
+              "G_change": -0.005259652610489787,
+              "neutral_change": -0.0038305809657438947,
+              "support_gap": -0.006465871342110685,
+              "gap_change": 0.0014290716447458926
+            }
+          }
+        },
+        {
+          "name": "DSCF1413.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.523611769036288,
+              "historical_neutral": 7.199874891878464,
+              "support_G": 8.314783043805997,
+              "support_neutral": 6.631728026509619,
+              "G_change": 0.7911712747697095,
+              "neutral_change": -0.5681468653688446,
+              "support_gap": -1.683055017296378,
+              "gap_change": -1.3593181401385541
+            },
+            "p95_dE00": {
+              "historical_G": 16.56400724746537,
+              "historical_neutral": 13.671660619976151,
+              "support_G": 16.76795162793023,
+              "support_neutral": 16.24794018547281,
+              "G_change": 0.2039443804648613,
+              "neutral_change": 2.576279565496659,
+              "support_gap": -0.5200114424574203,
+              "gap_change": 2.3723351850317975
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.03688299608018153,
+              "historical_neutral": 0.04934941884282217,
+              "support_G": 0.05612868705570745,
+              "support_neutral": 0.03577621957676157,
+              "G_change": 0.01924569097552592,
+              "neutral_change": -0.013573199266060605,
+              "support_gap": -0.020352467478945882,
+              "gap_change": -0.032818890241586525
+            }
+          }
+        },
+        {
+          "name": "DSCF1406.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 4.973168904813644,
+              "historical_neutral": 6.680224040026862,
+              "support_G": 7.3710876980160895,
+              "support_neutral": 5.673850415046884,
+              "G_change": 2.3979187932024457,
+              "neutral_change": -1.006373624979978,
+              "support_gap": -1.6972372829692057,
+              "gap_change": -3.4042924181824237
+            },
+            "p95_dE00": {
+              "historical_G": 9.370154704342426,
+              "historical_neutral": 13.54705722724896,
+              "support_G": 11.870993241066337,
+              "support_neutral": 9.522423534931864,
+              "G_change": 2.5008385367239114,
+              "neutral_change": -4.024633692317096,
+              "support_gap": -2.348569706134473,
+              "gap_change": -6.525472229041007
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.017686833956804184,
+              "historical_neutral": 0.01995333327251369,
+              "support_G": 0.019225510441041146,
+              "support_neutral": 0.0150938386650048,
+              "G_change": 0.0015386764842369623,
+              "neutral_change": -0.004859494607508889,
+              "support_gap": -0.004131671776036346,
+              "gap_change": -0.006398171091745852
+            }
+          }
+        },
+        {
+          "name": "DSCF1396.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 5.9626925584722645,
+              "historical_neutral": 4.568329885236339,
+              "support_G": 4.812729662250237,
+              "support_neutral": 3.037913718895412,
+              "G_change": -1.1499628962220276,
+              "neutral_change": -1.5304161663409266,
+              "support_gap": -1.7748159433548247,
+              "gap_change": -0.38045327011889896
+            },
+            "p95_dE00": {
+              "historical_G": 11.11354660448998,
+              "historical_neutral": 10.224602473507197,
+              "support_G": 9.00299182842786,
+              "support_neutral": 9.787401157292802,
+              "G_change": -2.11055477606212,
+              "neutral_change": -0.43720131621439506,
+              "support_gap": 0.7844093288649425,
+              "gap_change": 1.6733534598477249
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.0386954689142835,
+              "historical_neutral": 0.04351352498133344,
+              "support_G": 0.033200067421737665,
+              "support_neutral": 0.017524461802386135,
+              "G_change": -0.005495401492545834,
+              "neutral_change": -0.025989063178947308,
+              "support_gap": -0.01567560561935153,
+              "gap_change": -0.020493661686401474
+            }
+          }
+        },
+        {
+          "name": "DSCF1418.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.023473017557729,
+              "historical_neutral": 4.469934627392309,
+              "support_G": 6.080442840952888,
+              "support_neutral": 4.203606356936024,
+              "G_change": -0.9430301766048403,
+              "neutral_change": -0.2663282704562855,
+              "support_gap": -1.8768364840168648,
+              "gap_change": 0.6767019061485549
+            },
+            "p95_dE00": {
+              "historical_G": 10.937698305569992,
+              "historical_neutral": 9.826418780797695,
+              "support_G": 9.670679961561166,
+              "support_neutral": 9.86857768303421,
+              "G_change": -1.2670183440088252,
+              "neutral_change": 0.042158902236515416,
+              "support_gap": 0.19789772147304419,
+              "gap_change": 1.3091772462453406
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.02823015374212426,
+              "historical_neutral": 0.020580443852532028,
+              "support_G": 0.025881505261164162,
+              "support_neutral": 0.01990022564591279,
+              "G_change": -0.0023486484809600965,
+              "neutral_change": -0.0006802182066192389,
+              "support_gap": -0.005981279615251373,
+              "gap_change": 0.0016684302743408576
+            }
+          }
+        },
+        {
+          "name": "DSCF1420.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 15.744458737917512,
+              "historical_neutral": 17.06247947921122,
+              "support_G": 7.331212110108504,
+              "support_neutral": 5.397762055137176,
+              "G_change": -8.413246627809007,
+              "neutral_change": -11.664717424074045,
+              "support_gap": -1.9334500549713285,
+              "gap_change": -3.2514707962650364
+            },
+            "p95_dE00": {
+              "historical_G": 20.064359346821064,
+              "historical_neutral": 22.819955457398386,
+              "support_G": 11.9984261895167,
+              "support_neutral": 11.674750087256852,
+              "G_change": -8.065933157304364,
+              "neutral_change": -11.145205370141534,
+              "support_gap": -0.32367610225984755,
+              "gap_change": -3.0792722128371697
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.22432891108646488,
+              "historical_neutral": 0.24676705205032443,
+              "support_G": 0.06146714809560254,
+              "support_neutral": 0.026925772715386893,
+              "G_change": -0.16286176299086236,
+              "neutral_change": -0.21984127933493752,
+              "support_gap": -0.03454137538021565,
+              "gap_change": -0.05697951634407519
+            }
+          }
+        },
+        {
+          "name": "DSCF1415.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.418581324934854,
+              "historical_neutral": 7.096915674278135,
+              "support_G": 8.417431994511562,
+              "support_neutral": 6.461919799019648,
+              "G_change": 0.9988506695767079,
+              "neutral_change": -0.634995875258487,
+              "support_gap": -1.955512195491914,
+              "gap_change": -1.6338465448351949
+            },
+            "p95_dE00": {
+              "historical_G": 15.43875335836743,
+              "historical_neutral": 16.179069773849093,
+              "support_G": 17.843173192834783,
+              "support_neutral": 15.099098952463672,
+              "G_change": 2.404419834467353,
+              "neutral_change": -1.0799708213854213,
+              "support_gap": -2.744074240371111,
+              "gap_change": -3.484390655852774
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.03812805905870141,
+              "historical_neutral": 0.04239784043113492,
+              "support_G": 0.04556546724047146,
+              "support_neutral": 0.037360410817943106,
+              "G_change": 0.00743740818177005,
+              "neutral_change": -0.005037429613191813,
+              "support_gap": -0.008205056422528355,
+              "gap_change": -0.012474837794961863
+            }
+          }
+        },
+        {
+          "name": "DSCF1403.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.235645759470511,
+              "historical_neutral": 4.798588359815448,
+              "support_G": 6.553002262427499,
+              "support_neutral": 4.510769240887113,
+              "G_change": -0.6826434970430126,
+              "neutral_change": -0.28781911892833545,
+              "support_gap": -2.042233021540386,
+              "gap_change": 0.3948243781146772
+            },
+            "p95_dE00": {
+              "historical_G": 10.814984765617837,
+              "historical_neutral": 10.049676672745182,
+              "support_G": 9.881483833957674,
+              "support_neutral": 8.969619588184138,
+              "G_change": -0.9335009316601628,
+              "neutral_change": -1.0800570845610444,
+              "support_gap": -0.9118642457735362,
+              "gap_change": -0.14655615290088164
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.029291542664580963,
+              "historical_neutral": 0.028955117880877703,
+              "support_G": 0.025692453175731374,
+              "support_neutral": 0.019748448391883427,
+              "G_change": -0.003599089488849589,
+              "neutral_change": -0.009206669488994276,
+              "support_gap": -0.005944004783847948,
+              "gap_change": -0.005607580000144687
+            }
+          }
+        },
+        {
+          "name": "DSCF1421.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 12.000056242157669,
+              "historical_neutral": 12.441966639258126,
+              "support_G": 11.256468917022994,
+              "support_neutral": 9.188834354538884,
+              "G_change": -0.7435873251346745,
+              "neutral_change": -3.2531322847192428,
+              "support_gap": -2.067634562484111,
+              "gap_change": -2.5095449595845682
+            },
+            "p95_dE00": {
+              "historical_G": 20.38090717589851,
+              "historical_neutral": 20.28576493288839,
+              "support_G": 19.55421237506302,
+              "support_neutral": 16.87721242987587,
+              "G_change": -0.8266948008354902,
+              "neutral_change": -3.4085525030125225,
+              "support_gap": -2.676999945187152,
+              "gap_change": -2.5818577021770324
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.016968920127102372,
+              "historical_neutral": 0.01658551534128794,
+              "support_G": 0.017241780212618674,
+              "support_neutral": 0.01323448620067863,
+              "G_change": 0.00027286008551630214,
+              "neutral_change": -0.003351029140609311,
+              "support_gap": -0.004007294011940044,
+              "gap_change": -0.003623889226125613
+            }
+          }
+        },
+        {
+          "name": "DSCF1390.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 6.105018073742202,
+              "historical_neutral": 3.4324319499826608,
+              "support_G": 5.45392989144013,
+              "support_neutral": 3.2802839186569375,
+              "G_change": -0.6510881823020718,
+              "neutral_change": -0.1521480313257233,
+              "support_gap": -2.1736459727831927,
+              "gap_change": 0.4989401509763485
+            },
+            "p95_dE00": {
+              "historical_G": 11.43266392546707,
+              "historical_neutral": 7.632975029615196,
+              "support_G": 9.849372326446183,
+              "support_neutral": 6.953354063716252,
+              "G_change": -1.5832915990208871,
+              "neutral_change": -0.6796209658989438,
+              "support_gap": -2.896018262729931,
+              "gap_change": 0.9036706331219433
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.04201423967868833,
+              "historical_neutral": 0.024217452166503266,
+              "support_G": 0.036300932792866246,
+              "support_neutral": 0.01931480893034963,
+              "G_change": -0.005713306885822084,
+              "neutral_change": -0.0049026432361536365,
+              "support_gap": -0.016986123862516616,
+              "gap_change": 0.0008106636496684472
+            }
+          }
+        },
+        {
+          "name": "DSCF1416.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 4000,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.709469822601744,
+              "historical_neutral": 8.446253166205558,
+              "support_G": 8.777379248748835,
+              "support_neutral": 6.481955355636528,
+              "G_change": 1.0679094261470903,
+              "neutral_change": -1.9642978105690299,
+              "support_gap": -2.2954238931123063,
+              "gap_change": -3.03220723671612
+            },
+            "p95_dE00": {
+              "historical_G": 16.520761177066465,
+              "historical_neutral": 15.30466104203417,
+              "support_G": 18.5806144489199,
+              "support_neutral": 15.209544987008275,
+              "G_change": 2.0598532718534344,
+              "neutral_change": -0.09511605502589404,
+              "support_gap": -3.371069461911624,
+              "gap_change": -2.1549693268793284
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.0650922355719008,
+              "historical_neutral": 0.06022430406512343,
+              "support_G": 0.060923834416370004,
+              "support_neutral": 0.04934191545499668,
+              "G_change": -0.004168401155530799,
+              "neutral_change": -0.010882388610126748,
+              "support_gap": -0.011581918961373325,
+              "gap_change": -0.006713987454595949
+            }
+          }
+        },
+        {
+          "name": "DSCF1410.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 3.5297437799014535,
+              "historical_neutral": 3.7106779290707177,
+              "support_G": 6.536790601207614,
+              "support_neutral": 3.1227293874659963,
+              "G_change": 3.0070468213061607,
+              "neutral_change": -0.5879485416047214,
+              "support_gap": -3.414061213741618,
+              "gap_change": -3.594995362910882
+            },
+            "p95_dE00": {
+              "historical_G": 9.217796716904854,
+              "historical_neutral": 11.026036944639218,
+              "support_G": 11.416603018092285,
+              "support_neutral": 9.148479687579481,
+              "G_change": 2.1988063011874317,
+              "neutral_change": -1.8775572570597365,
+              "support_gap": -2.268123330512804,
+              "gap_change": -4.076363558247168
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.02668042313228389,
+              "historical_neutral": 0.026061881304564237,
+              "support_G": 0.026341789617281883,
+              "support_neutral": 0.018335678001344898,
+              "G_change": -0.0003386335150020077,
+              "neutral_change": -0.0077262033032193395,
+              "support_gap": -0.008006111615936985,
+              "gap_change": -0.007387569788217332
+            }
+          }
+        },
+        {
+          "name": "DSCF1422.RAF",
+          "capture_dr": 200,
+          "session": 14,
+          "source_wb_mode": 1,
+          "source_kelvin": null,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 7.818173380601561,
+              "historical_neutral": 9.783657358692935,
+              "support_G": 10.519869504880388,
+              "support_neutral": 4.988922579762276,
+              "G_change": 2.7016961242788273,
+              "neutral_change": -4.794734778930659,
+              "support_gap": -5.530946925118112,
+              "gap_change": -7.496430903209486
+            },
+            "p95_dE00": {
+              "historical_G": 16.76086760442596,
+              "historical_neutral": 16.954304736052265,
+              "support_G": 16.623221905053917,
+              "support_neutral": 13.502120917734215,
+              "G_change": -0.13764569937204385,
+              "neutral_change": -3.4521838183180495,
+              "support_gap": -3.1211009873197018,
+              "gap_change": -3.3145381189460057
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.01754619848502624,
+              "historical_neutral": 0.0160063225125846,
+              "support_G": 0.01784810160361607,
+              "support_neutral": 0.012616088387245364,
+              "G_change": 0.00030190311858982813,
+              "neutral_change": -0.003390234125339236,
+              "support_gap": -0.005232013216370705,
+              "gap_change": -0.0036921372439290643
+            }
+          }
+        },
+        {
+          "name": "DSCF1419.RAF",
+          "capture_dr": 100,
+          "session": 14,
+          "source_wb_mode": 4080,
+          "source_kelvin": 5600,
+          "metrics": {
+            "mean_dE00": {
+              "historical_G": 15.866598506532235,
+              "historical_neutral": 18.233830078620393,
+              "support_G": 12.514242192057562,
+              "support_neutral": 5.800267458080685,
+              "G_change": -3.3523563144746724,
+              "neutral_change": -12.433562620539707,
+              "support_gap": -6.713974733976877,
+              "gap_change": -9.081206306065035
+            },
+            "p95_dE00": {
+              "historical_G": 19.441668296443773,
+              "historical_neutral": 22.127077967946725,
+              "support_G": 15.794658845276455,
+              "support_neutral": 8.551505687947522,
+              "G_change": -3.6470094511673175,
+              "neutral_change": -13.575572279999204,
+              "support_gap": -7.243153157328933,
+              "gap_change": -9.928562828831886
+            },
+            "linear_l1_unclamped": {
+              "historical_G": 0.13988004676850066,
+              "historical_neutral": 0.1649156387764708,
+              "support_G": 0.09373700123247386,
+              "support_neutral": 0.030077323750808852,
+              "G_change": -0.0461430455360268,
+              "neutral_change": -0.13483831502566196,
+              "support_gap": -0.06365967748166501,
+              "gap_change": -0.08869526948963516
+            }
+          }
+        }
+      ]
+    }
+  },
+  "interpretation": "Identity inputs are identical in both arms. Differences reflect fitted predictor behavior. Seed 42 has both positive and negative scene gaps; seed 43's DR100 absolute errors decreased in both arms across the twelve scenes. The original primary and five-screen decisions stay frozen.",
+  "correction_hypothesis": "Route identity G sources to the supported G predictor, and W/P treated sources to the same-seed supported neutral predictor. This retains the complete original development roster and both fitted predictors."
+}
