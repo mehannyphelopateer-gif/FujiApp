@@ -37,4 +37,19 @@ The [study data adapter](../dr100_support_study_data.py) routes historical pairs
 
 The [full data preflight](../diagnostics/dr100-support-study-full-preflight.json) passed all 580 unique pairs (571 historical, nine candidates) with identical paired targets and conditions. All 38 historical identity pairs and all nine candidate identity pairs were checked. The historical loader revalidated the existing bindings, including the frozen checkpoint fingerprint; no fitted model weights were loaded. Fresh random initialization reproduced all three historical initialization digests. The inherited synthetic exact-resume fixture passed with zero maximum weight difference, and stale and unknown checkpoint identities were refused. Synthetic report tests passed for both repeatable improvement and the case where G alone worsens.
 
-Production optimizer updates remain at zero. The next execution operation is the disposable full-resolution `smoke` check, followed by the six fixed-budget production runs and the paired report. Each old run completed about 2.4 hours after the preceding one on this machine, suggesting roughly 14–15 hours for all six new runs including their normal evaluation overhead. The actual rate will be measured during execution.
+At preflight, production optimizer updates were zero. Each old run completed about 2.4 hours after the preceding one on this machine, suggesting roughly 14–15 hours for all six new runs including their normal evaluation overhead.
+
+## Completed outcome
+
+The [disposable smoke](../diagnostics/dr100-support-study-smoke.json) passed, and the user [authorized production execution](../diagnostics/dr100-support-study-production-authorization.json) of the six runs. Each completed 9,100 updates and the fixed epoch-20 evaluation. The [completion verification](../diagnostics/dr100-support-study-completion-verification.json) checked all six endpoints, 54,600 total production updates, evaluation hashes, seven numerical canaries per endpoint and the independently reduced decision arithmetic. The [full report](../runs/dr100-support-study-report.json) and six evaluation records were committed and pushed in `93519d1`.
+
+Absolute mean CIEDE2000 on the 12 DR100 development scenes decreased in both arms for every seed.
+
+| Arm | Historical mean | Follow-up mean | Reduction |
+| --- | ---: | ---: | ---: |
+| G | 17.6293 | 7.4666 | 57.6% |
+| Neutral | 18.9591 | 7.3781 | 61.1% |
+
+The mean neutral-minus-G gap on DR100 changed from +1.3298 to −0.0885 across seeds. The preregistered repeatable-retention criterion failed because the paired gap increased by 3.3739 in seed 43, even as that seed's neutral absolute error decreased by 8.3361. The five prospective neutral-WB screens passed 4/5. Seed 42's mean neutral-minus-G error across the 37 identity development scenes was +0.2285, above the +0.10 margin. The new screen verdict is FAIL; the original frozen verdict also remains FAIL (4/5).
+
+The completed internal study supports the substantial benefit of the budget-matched low-ISO DR100 substitution package for absolute DR100 development accuracy. Its preregistered neutral-retention decision is negative. The candidate session and geometry limits continue to apply. No independent acceptance tier was evaluated and no model was promoted to the app.
