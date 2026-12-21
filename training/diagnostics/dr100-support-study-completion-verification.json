@@ -1,0 +1,97 @@
+{
+  "schema": "dr100-support-study-completion-verification-v1",
+  "verified": true,
+  "execution_sha256": "25a820e70bcc57d85e3a3fa6268e6004884bae9f85f995cefde6a681bb58be3e",
+  "report_sha256": "f8fa0843722139d54a3a7f3a7936dc07ddd3b1368400d3226ef9b5ac5974e1a0",
+  "verifier_sha256": "b32e36576d84d8aaf7df3a3efe1d63a04a2ab6a15628697d69fcc27348cff36f",
+  "endpoints": {
+    "42/G": {
+      "endpoint_sha256": "7d5627032fbb2f79be314e6c43e217614157fe073f47ce2340dc349a99c3bbc9",
+      "state_sha256": "40e03b2fd084dbeda69220daa37d5caaca2a9225df5fead6dd900a90cde4fada",
+      "evaluation_sha256": "1635399bb85e6c9bc6d7ae5156daa52fd99bf662204d126ea6722362ef39a5cf",
+      "completed_updates": 9100,
+      "canaries_verified": 7
+    },
+    "42/neutral": {
+      "endpoint_sha256": "32924d40f1136430b1674bac94a8462c4a45a586f1e9a7fcb08a429e02c3e9c9",
+      "state_sha256": "c4760d1da980fd84aba1643304a93ccd78ca9ab06f1566dfa00296bf9b6f22b4",
+      "evaluation_sha256": "e2d1c0ccf02bae77dca9c279e76bc6de1a3ba6b577a47e139bceb733fa7b2ca2",
+      "completed_updates": 9100,
+      "canaries_verified": 7
+    },
+    "43/G": {
+      "endpoint_sha256": "7090dad30e844adbc695599794054c9ef3ec57b02181f6b22e86c180ddd9ae9e",
+      "state_sha256": "25b9163a46082ac5f4c69202fdee4e53d09ebf6f8c867283f892aeb9dddc63c2",
+      "evaluation_sha256": "293760402764368ba680962cc8bdf511a8a4b4872ab004a3d8fba9deb8e9cf74",
+      "completed_updates": 9100,
+      "canaries_verified": 7
+    },
+    "43/neutral": {
+      "endpoint_sha256": "6b75ec47156484eaf7f689f9eeb584fe0c40c63094f8b034083ae56bd91cc3cc",
+      "state_sha256": "f9928969ede2378f6f9dcec7259859bbcfad91d4f202a2f19624aa1c19ce2542",
+      "evaluation_sha256": "2a97cb7bc98cf17d133d0e3571dc8c683d692f82ea1323c55228735101b63869",
+      "completed_updates": 9100,
+      "canaries_verified": 7
+    },
+    "44/G": {
+      "endpoint_sha256": "ae31ae80868e56c5a1aa291b4f8fe3b11898d3ca0424c1f679e5c2b3c8d68b94",
+      "state_sha256": "898289c4e445671fa18195992a279cf2a68537b7098e0d424663c88681a838b8",
+      "evaluation_sha256": "6b5bdeaf67dba6d5f2410211b8da604a4e3062c5b6fb08c9128c0ddf148726b4",
+      "completed_updates": 9100,
+      "canaries_verified": 7
+    },
+    "44/neutral": {
+      "endpoint_sha256": "a51462db3596007a38e77de3a7c3521d3b394914607104d1c5d3ea977dfe86da",
+      "state_sha256": "08c7dbb77b4a2989fa376986a5378013adea86ebb67b6407478878586de12541",
+      "evaluation_sha256": "b79e8186fdfad08c6f8131ffda5bad4fff194ac0e0dd93595f73427e692801d3",
+      "completed_updates": 9100,
+      "canaries_verified": 7
+    }
+  },
+  "completed_runs": 6,
+  "total_production_updates": 54600,
+  "independent_decision": {
+    "per_seed": {
+      "42": {
+        "dr100_neutral_change": -15.98903994614559,
+        "dr100_G_change": -10.260774646900803,
+        "dr100_paired_gap_change": -5.728265299244789,
+        "dev_paired_mean": -1.0828954995767086,
+        "dev_paired_p95": -0.5930023874054172,
+        "treated_paired_mean": -1.6970866932795161,
+        "identity_paired_mean": 0.22848569778874525
+      },
+      "43": {
+        "dr100_neutral_change": -8.336137809632353,
+        "dr100_G_change": -11.710009122175023,
+        "dr100_paired_gap_change": 3.3738713125426703,
+        "dev_paired_mean": -1.9856835637919417,
+        "dev_paired_p95": -2.6442414836433596,
+        "treated_paired_mean": -2.327816463663533,
+        "identity_paired_mean": -1.255183588390436
+      },
+      "44": {
+        "dr100_neutral_change": -10.41801701114566,
+        "dr100_G_change": -8.517478406738796,
+        "dr100_paired_gap_change": -1.9005386044068637,
+        "dev_paired_mean": -1.3595469568370917,
+        "dev_paired_p95": -0.6633041632077609,
+        "treated_paired_mean": -1.4607558306572435,
+        "identity_paired_mean": -1.1434523343562275
+      }
+    },
+    "primary_repeatable_dr100_neutral_retention_improvement": false,
+    "new_paired_screen": {
+      "checks": {
+        "pooled_dev_mean": true,
+        "every_seed_dev_mean": true,
+        "pooled_dev_scene_p95": true,
+        "treated_pooled_mean": true,
+        "identity_each_seed": false
+      },
+      "passed": false
+    },
+    "historical_screen_passed": false
+  },
+  "scope": "Completeness, endpoint integrity, recorded numerical canaries and independently reduced internal development metrics. No protected evaluation or model promotion."
+}
