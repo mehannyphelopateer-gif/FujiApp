@@ -1,0 +1,145 @@
+{
+  "schema": "dr100-support-study-pair-readiness-v1",
+  "plan_sha256": "02c6ce3bae2246a2aee13861a9a288e987ae4a3fbe89bcc5ad3d31ebc7cca43e",
+  "cache_preparation_script_sha256": "073f8df20540f4e8c710ee5ae7b8da23d7c2a905c641801076ba5783b621f34d",
+  "candidate_pairs_verified": 9,
+  "rows": [
+    {
+      "name": "DSCF1424.RAF",
+      "source_sha256": "1cc1634a1422884f035e055007ccf7e33945775fd5c91cbf8b03af85820df814",
+      "input": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1424/input.npy",
+        "sha256": "dcd382d7e5f0cc98c9a74c7806cc1724c928cc465aa146ce3e8f3e5053753555",
+        "working_sha256": "161cd7ae974a95df120fcd9ef7deffcc5b698055789f1ba0b844ab78e159715c"
+      },
+      "target": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1424/target.npy",
+        "sha256": "602656ddaf8335868a445f8ad49e7113bc3ac1622e4cb1754609d2a9a9559677",
+        "working_sha256": "29855acef2c98298e5a909a4ff564f5bfb3598031213eabf9d74f1c1a8b845b5"
+      }
+    },
+    {
+      "name": "DSCF1426.RAF",
+      "source_sha256": "dbd7ac1258f40e0d9070ebd0fa314a889dde9f4e41b472061f167d2fec9ffbd3",
+      "input": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1426/input.npy",
+        "sha256": "8ad448e7eae70bba104d332ea9dbc13e3ab3e1143f9801a74a1a86cdfd008d30",
+        "working_sha256": "e9dbfdb08f86e41dd67f6f59dc84240399028226a56a22adf0dc3709f4e599f8"
+      },
+      "target": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1426/target.npy",
+        "sha256": "46a57dbabdae0d5dc782915844247646c46d0cca81013744fc50d3f322d487eb",
+        "working_sha256": "9366a53d4c1b54d81cecd3f9a6d8a5eadc0495261558679cabeaec95f8d5fc14"
+      }
+    },
+    {
+      "name": "DSCF1428.RAF",
+      "source_sha256": "74dabb4db0cefc18e84f0e1235608f47ae0090ff17bb0edcba16892dc836c2dd",
+      "input": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1428/input.npy",
+        "sha256": "27dcb00a328305c50060783ff8bb10b0be39af6a2d3d4c4f43955ec91ce1d941",
+        "working_sha256": "553f1a0a812566ebff2152eae0dd669cbd87e0eb36330adf26e9da0f9bc196cc"
+      },
+      "target": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1428/target.npy",
+        "sha256": "1298be330746ac03160d719a52164b748b232f9a66e703a2109816fbb97d11b7",
+        "working_sha256": "89a7ce9c9224f32a353353ab9d085339754e398903d3944f3f886c8015186505"
+      }
+    },
+    {
+      "name": "DSCF1430.RAF",
+      "source_sha256": "167dcd2bc764ca5e0c47aa23155e96e19121b9341dc222d42003180dee3e0024",
+      "input": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1430/input.npy",
+        "sha256": "b82a41b97cf5ce1f74204d5a2d2326f4abd4b5ec5f8a63126da4e068ef9bac13",
+        "working_sha256": "61571956d5a2b198a9fb28df407e6e165ab4d62a2033b87b6c761ac526a0492b"
+      },
+      "target": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1430/target.npy",
+        "sha256": "97c25f8f8c773fb1c84d171809c5d20a04d770d5af1f655579e46ba368347269",
+        "working_sha256": "9c097f9edc01df20478b07babbcff7231685d4ea21bbf9fed60e5c8500c1dd6c"
+      }
+    },
+    {
+      "name": "DSCF1432.RAF",
+      "source_sha256": "d2c24146bb9839088f0c810bb4894e8451a1246b821a410f7eda63b54016e1ed",
+      "input": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1432/input.npy",
+        "sha256": "0536c2273340aedd6daa1e5fb87853d4842d323d504c42e0997c06b734270ac1",
+        "working_sha256": "edf0394fabb5f8aefca0c70fd7267679c004623697a27dd71d100d1b4fa2ec46"
+      },
+      "target": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1432/target.npy",
+        "sha256": "15f8212e97820c7e79190b982bed9aff09fd18db3e3c1255a59b2f192d6123a6",
+        "working_sha256": "2b01eac5dd0741a4ee125760688973173f4f431eeff7e3fb37a5b0d8e4ec7cd7"
+      }
+    },
+    {
+      "name": "DSCF1434.RAF",
+      "source_sha256": "bdb3fbfad77c6e4b79ac69a989fc4db28278811443eea436bf21d6da6525f5f6",
+      "input": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1434/input.npy",
+        "sha256": "9ccd96db2539afaf92cd88886051d5006eb5413eb3e4eb340dc74cf262d1217d",
+        "working_sha256": "09c1eac16272d6dbb13472612da16020828647b780224a635ea8405d51c6a4d3"
+      },
+      "target": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1434/target.npy",
+        "sha256": "03a62827c1a6d55bb1c56e3d3825d31d08e7b443b3a27be315b34d2fa735848c",
+        "working_sha256": "442c1110752a6758f2c52db922ebfaf724c4d4deca03ad24cb49b3622b8c8c21"
+      }
+    },
+    {
+      "name": "DSCF1436.RAF",
+      "source_sha256": "1eec08367c459f203b8136b6dc050a21aebd525863c7a75e3b98ab9d50ebe355",
+      "input": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1436/input.npy",
+        "sha256": "4a51f33419d30dca507abe1c6fdcedf2dbf761144c0f450da759dca7f3c8add8",
+        "working_sha256": "8e26981a810f448ddffb53d4c2c8a94a7863bb9682b9fca1efdb8b17d366feb5"
+      },
+      "target": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1436/target.npy",
+        "sha256": "d6bb59005b2d1c1930c35a37e7d0524a4640c53f17f50269221dca5ec312983e",
+        "working_sha256": "3ba19e7bedae61764f30dc7785649a89778701755bd17b84aceea6cef6a91650"
+      }
+    },
+    {
+      "name": "DSCF1438.RAF",
+      "source_sha256": "0a7848dd04688a3b335ff02f2969cf54221378b45663764544ef73b4da7a1836",
+      "input": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1438/input.npy",
+        "sha256": "a4aa592defece73a56942570b602fe8a48e706b361bef935c90ab05137a1c276",
+        "working_sha256": "e736ed1b6040273899ffc9fa4cdc8adba6b44658f6e90c515d0c2fe043a7b57e"
+      },
+      "target": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1438/target.npy",
+        "sha256": "e901d11b6bb4a716e4b458892250293215c0a2db66ce934d7caea67bea2c169d",
+        "working_sha256": "72017a8fde75d31db200324e56fcaa727c385598b1b93e02ae48b840d499d1c9"
+      }
+    },
+    {
+      "name": "DSCF1440.RAF",
+      "source_sha256": "fae46e92f072776b2f1bff323af46579e8b5d77c51b289403aedea618d71df79",
+      "input": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1440/input.npy",
+        "sha256": "beff65ba6336ab29fc6bf43a20f7a9d68eec60418bb9fc81231e4f54273e77c5",
+        "working_sha256": "f6c20d78b347906cfec2fb33905cf9cf574bf9bd3bfa61b4a2ac74a0c5a7ce6a"
+      },
+      "target": {
+        "file": "training/checkpoints/dr100-support-study-pairs/DSCF1440/target.npy",
+        "sha256": "d8e17af11379dd28c96ec88a75fbc5df68498be0760d0727c55c768fa146f55d",
+        "working_sha256": "a1813ef2ba5af548d553ffba8a498f2470bad9489174d5bb503c85c825055532"
+      }
+    }
+  ],
+  "working_wh": [
+    1026,
+    1536
+  ],
+  "input_identity_in_both_proposed_arms": true,
+  "fixed_acquisition_targets": true,
+  "host_adaptation": "AppleDouble companions of expected entries accepted only after checking file signature; all payload hashes verified unchanged.",
+  "historical_pairs": "Existing 571-pair committed preflight bound; no historical pixel reads in this preparation.",
+  "training_admission": false,
+  "models_accessed": false,
+  "protected_access": false
+}
