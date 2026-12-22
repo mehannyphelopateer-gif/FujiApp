@@ -1,0 +1,41 @@
+{
+  "schema": "final-heldout-routing-readiness-plan-v1",
+  "scope_version": "1adc0e029e3b86fdd0c5c588db6cf42913f3af7f6450bff3084bd49f263a1509",
+  "bindings": {
+    "training/prepare_finalheldout_routing_readiness.py": "576849ce37ae129a67a8dacf16272d5b9f55ecdc7e13a79083d068d4d000b754",
+    "calibration-input/phase4-corpus-manifest.json": "ed953ff1c30cca959605338f357658b355fbb3aaa0c505999eaa2acea4a89378",
+    "training/diagnostics/dr100-candidate-all-protected-scope-clearance.json": "0a271a4674e1ad73f1e1f93ab37fed4aba7e9a26c023d9e30bf6e566221a9c32",
+    "training/diagnostics/wb-alignment-report.json": "09356b8e23c1933bb6313485cffd58eed45786e7f56669f9e72e2511610262e6",
+    "training/coordination/.local/dr100-approved-583-capture-ledger.json": "911a953cf4ca127e13f1db97d06fc8d966a473a17b5614ab4d413590bd746a46",
+    "training/diagnostics/dr100-independent-validation-plan.json": "80de9959ac32fb485f88e2788c6f4aa38b74100190423d9d178bb3b33e3589a4",
+    "scripts/read-finalheldout-routing-metadata.mjs": "53c9ceaaa9e752df82e9a90916eb5be51d54f251e6edcfdb701028ac38e9335d",
+    "scripts/lib/raf-training-candidate-metadata.mjs": "53a41c1860f9dbb4c0267da890155bca96ba6f09ead864bca85f5ede1d7e8b6d",
+    "scripts/lib/raf-wb-coefficients.mjs": "5653e9e049e3fb2139909035f6b49cb830bfe9d6250397198370b09347481993",
+    "training/wb_alignment_metrics.py": "d8744d7f3c0daebe475717643ea807edf3bddd803f587e55c9265e4e24c0d2d4",
+    "training/neutral_wb_domain_plan.py": "8e63402e7c749e04571b45ef1b6741914571d8313b07ce9dba48586289125363",
+    "training/tiff_wb_header.py": "332817b34fac7a92aa5d7d34dee3012a70804a188ff05a992a3d96b8c4a972da",
+    "training/cuban_exports.py": "b7edae81165be62dc4e8d9d562237e433cc5ad0dfa62eff1b83f298ff8c2e25c"
+  },
+  "roster_count": 94,
+  "scope": "Complete reserved final-held-out roster, metadata, source hashes and existing TIFF headers only. Determine source policy coverage and reference acquisition needs; no held-out pixel decoding, fitting, scoring or release gate consumption.",
+  "reference_settings": {
+    "FilmMode": 0,
+    "DevelopmentDynamicRange": 100,
+    "ColorSpace": 1,
+    "HighlightTone": 0,
+    "ShadowTone": 0,
+    "Saturation": 0,
+    "Sharpness": 3,
+    "ColorChromeEffect": 0,
+    "ColorChromeFXBlue": 0,
+    "NoiseReduction": 0,
+    "Clarity": 0,
+    "GrainEffectRoughness": 0,
+    "GrainEffectSize": 0,
+    "WBFineTune": [
+      0,
+      0
+    ]
+  },
+  "authorization": "User requested independent held-out validation. The incomplete final set needs preparation before any evaluation."
+}
