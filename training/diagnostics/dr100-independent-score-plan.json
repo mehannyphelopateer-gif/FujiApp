@@ -1,0 +1,51 @@
+{
+  "schema": "dr100-independent-score-plan-v1",
+  "validation_plan_sha256": "80de9959ac32fb485f88e2788c6f4aa38b74100190423d9d178bb3b33e3589a4",
+  "local_input_proof_sha256": "a6a01c8a3b52869b8e9558c0a57f9a97bb8614971d017bf6f2eb42ea67830253",
+  "bindings": {
+    "training/run_dr100_independent_validation.py": "b269e5f4b897a577c1c200282e318a6782010ef4c74ee27b50efd685eb286a6f",
+    "training/diagnostics/dr100-independent-validation-plan.json": "80de9959ac32fb485f88e2788c6f4aa38b74100190423d9d178bb3b33e3589a4",
+    "training/diagnostics/dr100-independent-validation-readiness.json": "ba42d4bc432ddf3d095a0b613d3bcccb2a8a2ef2d52fe75c2dff31f5f6d6283c",
+    "training/diagnostics/dr100-independent-input-capture-plan.json": "360000a499e55ddb368cd23ad9147cc7b6e1d458ba6490a1dc8cea6d942dccfb",
+    "training/diagnostics/dr100-independent-input-verification.json": "7d8719c21023361c1efa0984019a148b24692e6b84582932fa2acc7a29c427bc",
+    "training/diagnostics/dr100-support-identity-routing-plan.json": "a2831e3fe9808236725aa680d9e8ea49fae877b1c45403445bd9ae02f9653451",
+    "training/diagnostics/dr100-support-identity-routing-verification.json": "f118259959a0e9f90ed195b6e9a3ec6eb326de347ba8169b12b2bcc72e67a0d7",
+    "training/diagnostics/dr100-support-study-execution.json": "25a820e70bcc57d85e3a3fa6268e6004884bae9f85f995cefde6a681bb58be3e",
+    "training/prepare_dr100_independent_validation.py": "50168f29c52a37266d22b8e5cd26c7fba8170bf750962bbfc82c0282924c7978",
+    "training/prepare_dr100_support_study.py": "8a008d7b99c58f49980cd1425948b826fa880a5b516f9f12c4efc0fbcf6d0561",
+    "training/run_dr100_support_study.py": "7bca31479379687181c136e45f5386d226c98eb70f2d894a17e338287a12f99b",
+    "training/neutral_wb_study_data.py": "dd122a721a73563346b314254ba02da9cbecafeecbd8a084057e61336d8307d5",
+    "training/model.py": "88265512b07bda8378306b47b42dde7f0c9f72e6b8eb8ea5c28904b907342072",
+    "training/matched_gamma_data.py": "216e080f0a3a11bc397ba2ee73cbd5d47bbe3615828b5d7dd8ba130c3e1b16c3",
+    "training/provia_color_pilot.py": "828d629201ef141c1e199a3eb3702d28f9c95cc5a2f4dae9b342c247c7fa9bf9",
+    "training/color_metrics.py": "c8a797a0804811740409738fa55eb51ecd3d3f7aab865a04dfe76c5db1984ca6",
+    "training/target_tiff.py": "58c8742603373081391e4d2613d05ff8b29dfdd7e9264c0a09caf07668095e52",
+    "training/fjlrg_v2.py": "c2fc1d2d512cb63bd2f7a312af0965db3ac712de79d2f0ef9e00c0ec15806280",
+    "training/fjlrg.py": "b3345693ed3902dc162f380adb2522315862abee2b2f15239cc553cc0815e2c8",
+    "training/diagnose_signed_errors.py": "f2c65f71478ad577b220d6b20f5c16b1a86c08bb176f3d32c00afde96e69fed7",
+    "training/run_round11_drconditioning.py": "b29e7a7d6d957a3f0cdf370ffdf331d4b99755839a9f66d77068d469f764284f"
+  },
+  "endpoint_fingerprints": {
+    "42/G": "7d5627032fbb2f79be314e6c43e217614157fe073f47ce2340dc349a99c3bbc9",
+    "42/neutral": "32924d40f1136430b1674bac94a8462c4a45a586f1e9a7fcb08a429e02c3e9c9",
+    "43/G": "7090dad30e844adbc695599794054c9ef3ec57b02181f6b22e86c180ddd9ae9e",
+    "43/neutral": "6b75ec47156484eaf7f689f9eeb584fe0c40c63094f8b034083ae56bd91cc3cc",
+    "44/G": "ae31ae80868e56c5a1aa291b4f8fe3b11898d3ca0424c1f679e5c2b3c8d68b94",
+    "44/neutral": "a51462db3596007a38e77de3a7c3521d3b394914607104d1c5d3ea977dfe86da"
+  },
+  "selected_incumbent_sha256": "1cfd2682dfe390b5fdb95d516889050f21bf00662c27f1f4a51f9d68005c291c",
+  "device": "cpu",
+  "cpu_threads": 6,
+  "canary_case_ids": [
+    "case-12",
+    "case-10"
+  ],
+  "canary_tolerances": {
+    "mean_dE00": 1e-05,
+    "p95_dE00": 0.0001,
+    "linear_l1_unclamped": 1e-07
+  },
+  "archived_incumbent_L1_reproduction_limit": 0.0005,
+  "archive_tolerance_basis": "Previously frozen Round 11 5e-4 per-value browser parity tolerance also bounds mean absolute linear-RGB error change. Actual CPU vs archived MPS differences are recorded.",
+  "scope": "All 20 identity-WB cases, current R11 incumbent and same-seed supported G routes for all three seeds. Fixed acquisition targets and original working grid. No treated cases present."
+}
