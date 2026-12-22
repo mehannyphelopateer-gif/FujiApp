@@ -1,0 +1,8 @@
+{
+  "schema": "final-heldout-profile-staging-readiness-v1",
+  "local_profile_receipt_sha256": "d9c83b8037479bf657056b2e4699f9c4aaff2b045f57b9a4b17db7aa999b86b7",
+  "template_sha256": "1b726b3e063119d64513aa978a96d2fc0c7b5693619c4fc49c9ca16011fbdf4a",
+  "profiles_prepared": 53,
+  "output_header_verification_pending": true,
+  "scope": "Local SSD X RAW Studio input profiles; exact previously verified neutral Provia output-DR100 as-shot template with source filenames substituted. Actual camera references pending."
+}
