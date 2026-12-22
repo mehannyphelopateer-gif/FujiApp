@@ -1,0 +1,14 @@
+{
+  "schema": "final-heldout-reference-staging-readiness-v1",
+  "final_holdout_readiness_sha256": "1e6d38013b6f4f0ceb76dd9763fc72205fa7100a05cc048f7addc941370e1b1a",
+  "local_staging_receipt_sha256": "8b7c720e321f26f8ccf352a5c4d4ac9e177dfadedb8ee907d1120297b9c40836",
+  "local_folder_label": "FinalHeldOut Missing 53",
+  "source_copies_verified": 53,
+  "source_bytes": 4573884416,
+  "policy_counts": {
+    "W": 2,
+    "P": 51
+  },
+  "camera_exports_completed": 0,
+  "scope": "Local SSD copies of missing held-out reference sources; no target rendering, pixel scoring or role change."
+}
