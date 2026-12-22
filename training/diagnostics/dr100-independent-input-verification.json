@@ -1,0 +1,13 @@
+{
+  "schema": "dr100-independent-input-verification-v1",
+  "verified": true,
+  "capture_plan_sha256": "360000a499e55ddb368cd23ad9147cc7b6e1d458ba6490a1dc8cea6d942dccfb",
+  "local_manifest_sha256": "dd0ce8c7aa46ffac953a4728750108cba10f543da6bb0640d6e459243e4331a2",
+  "local_input_proof_sha256": "a6a01c8a3b52869b8e9558c0a57f9a97bb8614971d017bf6f2eb42ea67830253",
+  "source_count": 20,
+  "exact_independent_repeats": 20,
+  "source_policy_counts": {
+    "G": 20
+  },
+  "scope": "Independently verified stored codec, sidecars, native strips and working RGB. Full native hashes are browser-reported. No target pixel scoring."
+}
