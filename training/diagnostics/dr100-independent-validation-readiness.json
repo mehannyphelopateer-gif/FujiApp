@@ -1,0 +1,29 @@
+{
+  "schema": "dr100-independent-validation-readiness-v1",
+  "plan_sha256": "80de9959ac32fb485f88e2788c6f4aa38b74100190423d9d178bb3b33e3589a4",
+  "scope_version": "aaa88c4373d833f4e382ac9e071dd43a173d05ef52f217d6f956183e617a24e5",
+  "local_metadata_sha256": "4d15631f04eb7ddeb66bc838b0b79e0f835e2db379e4c007118052d89b1aa92e",
+  "local_qualified_manifest_sha256": "dd0ce8c7aa46ffac953a4728750108cba10f543da6bb0640d6e459243e4331a2",
+  "source_count": 20,
+  "source_sha256_disjoint_from_583_approved_and_nine_candidates": true,
+  "target_hashes_match_original_acceptance_records": 20,
+  "target_settings_qualified": 20,
+  "target_settings_failure_counts": {},
+  "source_policy_counts": {
+    "G": 20
+  },
+  "iso_counts": {
+    "low": 10,
+    "high": 10
+  },
+  "ready_for_input_capture": true,
+  "final_heldout_availability": {
+    "reserved_scenes": 94,
+    "sessions": 1,
+    "assigned_shoot_folders": 59,
+    "existing_canonical_tiff_paths": 41,
+    "pair_ready_flags": 0,
+    "scope": "Metadata and canonical path availability only; no final-held-out photo was opened or scored."
+  },
+  "scope": "Metadata and file integrity only. Detailed protected records remain local."
+}

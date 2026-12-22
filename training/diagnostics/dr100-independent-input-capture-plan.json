@@ -1,0 +1,22 @@
+{
+  "schema": "dr100-independent-G-capture-plan-v1",
+  "validation_plan_sha256": "80de9959ac32fb485f88e2788c6f4aa38b74100190423d9d178bb3b33e3589a4",
+  "readiness_sha256": "ba42d4bc432ddf3d095a0b613d3bcccb2a8a2ef2d52fe75c2dff31f5f6d6283c",
+  "local_qualified_manifest_sha256": "dd0ce8c7aa46ffac953a4728750108cba10f543da6bb0640d6e459243e4331a2",
+  "source_count": 20,
+  "policy_counts": {
+    "G": 20
+  },
+  "capture_repeats_per_source": 2,
+  "bindings": {
+    "scripts/export-dr100-independent-inputs.mjs": "804ae66559ca1d9edb1c1cb64356892562a40c549d1b02adc314a20f077b8e09",
+    "scripts/lib/decode-dr100-candidate-g.mjs": "57b7a5c236468ce3fb30b80402b2d05cdc2d02bd940afd751ba49ea1b6793e85",
+    "scripts/lib/fjlrg-v2.mjs": "06c395ffaafd93b0c17a20db1eabc1ec34e2ce9d3167ea393db1f7f8199e76b9",
+    "scripts/lib/raf-wb-coefficients.mjs": "5653e9e049e3fb2139909035f6b49cb830bfe9d6250397198370b09347481993",
+    "node_modules/libraw-wasm/dist/index.js": "3eb710aa5473c58c3b9dec74457b2ad2095d15b9a6df0056c96a3a011b720ca6",
+    "node_modules/libraw-wasm/dist/worker.js": "af074781439ddf9c47fcbd3b3f115049ab884fdf61ec49ab358f28a8c42a4d4c",
+    "node_modules/libraw-wasm/dist/libraw.js": "e23952fca5b268550af1f84619af5c0c035e5db3bde0e4d5a20300f1614a9487",
+    "node_modules/libraw-wasm/dist/libraw.wasm": "8947f7e668e488461c3e9defe7007583aa8477b4886aa603b36b407f2f0846ff"
+  },
+  "scope": "Local evaluation-only true-linear G input capture. All source names and pixels remain local. Independently repeat every exact source."
+}
