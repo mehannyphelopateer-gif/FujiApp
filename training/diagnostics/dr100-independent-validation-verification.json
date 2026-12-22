@@ -1,0 +1,15 @@
+{
+  "schema": "dr100-independent-validation-verification-v1",
+  "verified": true,
+  "score_plan_sha256": "da9c43567a1217ce7dbabe927b0169be36ac4608d344e6c6a87dab13ce8b9ecb",
+  "report_sha256": "e826ef130e8fb3aad6085fcd9705bcdb6e5df87ec6ea0e183af06472c05cf1f7",
+  "local_score_details_sha256": "6c13c4c60e7a2a32a1e342205ddae4c5a181416984c62a3160cdedbb5800eecc",
+  "independently_reproduced_endpoint_cases": 8,
+  "max_metric_abs_gaps": {
+    "mean_dE00": 0.0,
+    "p95_dE00": 0.0,
+    "linear_l1_unclamped": 0.0
+  },
+  "numeric_passed": true,
+  "scope": "Verified complete bounded DR100 benchmark, aggregate arithmetic and independently repeated CPU canaries. Broader routing acceptance remains separate."
+}
