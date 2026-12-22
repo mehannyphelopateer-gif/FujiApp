@@ -1,0 +1,23 @@
+{
+  "schema": "final-heldout-routing-readiness-v1",
+  "plan_sha256": "0fb7e52674a3c8c592342afef7c96325b2fb90902cf41b932d5e0ee64ff93ab8",
+  "scope_version": "1adc0e029e3b86fdd0c5c588db6cf42913f3af7f6450bff3084bd49f263a1509",
+  "local_metadata_sha256": "ee8aeb37db0fd41715fef21eeaafc7cc45a45e169a23c1295830edc933c65daf",
+  "local_inventory_sha256": "3f0a5598136b55a8268cab2d34aea94cff692d250d1c0456730da25dabf3b88b",
+  "reserved_sources": 94,
+  "all_source_hashes_disjoint_from_current_approved_and_candidate_pools": true,
+  "source_policy_counts": {
+    "P": 92,
+    "W": 2
+  },
+  "capture_DR_counts": {
+    "400": 94
+  },
+  "existing_tiffs": 41,
+  "existing_tiff_headers_compatible": 41,
+  "missing_tiffs": 53,
+  "existing_tiffs_needing_header_resolution_or_reexport": 0,
+  "qualified_pairs": 0,
+  "full_reference_set_ready": false,
+  "scope": "Source metadata and exact source hashes, existing TIFF header compatibility and byte fingerprints. Pixels and held-out scores remain unread. Compatible headers still need pair preparation and verified input contract."
+}
