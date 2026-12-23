@@ -8,6 +8,7 @@ import argparse
 from hashlib import file_digest, sha256
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import xml.etree.ElementTree as ET
@@ -61,6 +62,51 @@ def verify_source_header(raw, item, metadata):
     orientation, subsecond = exif.get(274), tags.get(37521)
     S.need(orientation in (1, 3, 6, 8) and exif.get(272) == expected["model"] and tags.get(36867) == expected["dateTimeOriginal"] and subsecond is not None and str(subsecond) == str(expected["subSecTimeOriginal"]), "Source EXIF orientation, identity or subsecond differs")
     return orientation, str(subsecond)
+
+
+def verify_staged_source(raw, item, metadata):
+    """Allow only a single XMP rating digit changed in the disposable copy.
+
+    Normalize that byte while hashing the entire file. The immutable original
+    must still match its frozen SHA-256, and every other byte must match it.
+    """
+    actual = digest_file(raw)
+    expected = item["source_sha256"]
+    if actual == expected:
+        return raw, {"staged_source_sha256": actual, "copy_difference": "exact"}
+    original = Path(item["source_path"])
+    S.need(digest_file(original) == expected and original.stat().st_size == raw.stat().st_size, "Original source changed or staging size differs")
+    identifier = b"http://ns.adobe.com/xap/1.0/\0"
+    pattern = re.compile(rb"<xmp:Rating>([0-5])</xmp:Rating>")
+    offsets = []
+    with original.open("rb") as stream:
+        for segment in metadata["metadata"]["preview"]["segments"]:
+            if segment["marker"] != "0xffe1" or segment.get("exif"):
+                continue
+            offset, length = segment["offset"], segment["length"]
+            S.need(2 <= length <= 65535, "Invalid XMP segment length")
+            stream.seek(offset)
+            header = stream.read(4)
+            S.need(header[:2] == b"\xff\xe1" and int.from_bytes(header[2:], "big") == length, "Frozen APP1 segment differs")
+            payload = stream.read(length - 2)
+            S.need(len(payload) == length - 2, "Truncated APP1 segment")
+            if payload.startswith(identifier):
+                offsets.extend((offset + 4 + match.start(1), match.group(1)) for match in pattern.finditer(payload))
+    S.need(len(offsets) == 1, "Cannot identify a unique bounded source XMP rating digit")
+    position, original_rating = offsets[0]
+    normalized = sha256()
+    with raw.open("rb") as stream:
+        offset = 0
+        while block := stream.read(4 << 20):
+            if offset <= position < offset + len(block):
+                index = position - offset
+                rating = block[index:index + 1]
+                S.need(rating in tuple(bytes([digit]) for digit in b"012345") and rating != original_rating, "Invalid or unchanged staging XMP rating")
+                block = block[:index] + original_rating + block[index + 1:]
+            normalized.update(block)
+            offset += len(block)
+    S.need(normalized.hexdigest() == expected and digest_file(raw) == actual, "Staging differs beyond the single XMP rating digit")
+    return original, {"staged_source_sha256": actual, "copy_difference": "single_xmp_rating_digit_only", "normalized_source_sha256": expected, "rating_byte_offset": position}
 
 
 def context():
@@ -147,11 +193,13 @@ def check_all(install, only_new=False):
                     missing += 1
                     continue
                 S.need(len(candidates) == 1, "Staged TIFF candidates differ")
-                orientation, subsecond = verify_source_header(raw, item, metadata[case])
+                source_for_header, staging_proof = verify_staged_source(raw, item, metadata[case])
+                orientation, subsecond = verify_source_header(source_for_header, item, metadata[case])
                 path = candidates[0]
                 fp4 = base.with_suffix(".FP4")
                 profile_sha = verify_output_profile(fp4, name, profile_settings)
                 result = check_tiff(path, item, metadata[case], icc_sha, orientation, subsecond)
+                result["staging_source_proof"] = staging_proof
                 result["output_profile_sha256"] = profile_sha
                 result["input_profile_sha256_at_staging"] = profile["profile_sha256"]
                 origin = "new_camera_reference"
@@ -170,7 +218,8 @@ def check_all(install, only_new=False):
     print("REFERENCE_COUNTS", len(qualified), "new", counts, "missing", missing, "failed", failed, flush=True)
     if install and len(qualified) == 94 and not missing and not failed:
         publish_once(PRIVATE, {"schema": "final-heldout-qualified-references-v1", "readiness_sha256": S.sha(R.REPORT), "inventory_sha256": S.sha(R.PRIVATE), "rows": qualified})
-        publish_once(PUBLIC, {"schema": "final-heldout-reference-verification-v1", "verified": True, "local_manifest_sha256": S.sha(PRIVATE), "readiness_sha256": S.sha(R.REPORT), "inventory_sha256": S.sha(R.PRIVATE), "reference_count": 94, "existing_verified": 41, "new_verified": 53, "new_policy_counts": counts, "reference_settings": P.RENDER_SETTINGS, "scope": "All 94 acquisition TIFFs, exact existing hashes or new camera output profile and source identities, complete 16-bit RGB strips, sRGB profile, RAW/TIFF orientation and capture subsecond metadata. Working-grid alignment is checked at pair preparation."})
+        rating_only = sum(r.get("staging_source_proof", {}).get("copy_difference") == "single_xmp_rating_digit_only" for r in qualified)
+        publish_once(PUBLIC, {"schema": "final-heldout-reference-verification-v1", "verified": True, "local_manifest_sha256": S.sha(PRIVATE), "readiness_sha256": S.sha(R.REPORT), "inventory_sha256": S.sha(R.PRIVATE), "reference_count": 94, "existing_verified": 41, "new_verified": 53, "new_policy_counts": counts, "staging_rating_only_differences_verified": rating_only, "reference_settings": P.RENDER_SETTINGS, "scope": "All 94 acquisition TIFFs, exact existing hashes or new camera output profile and source identities, complete 16-bit RGB strips, sRGB profile, RAW/TIFF orientation and capture subsecond metadata. A staging copy may differ solely in one bounded XMP star-rating digit, proved by exact whole-file normalized SHA-256 against the immutable original. Working-grid alignment is checked at pair preparation."})
     return 1 if failed else 2 if install and missing else 0
 
 
