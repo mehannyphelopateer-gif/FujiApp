@@ -1,0 +1,148 @@
+{
+  "schema": "final-heldout-treated-runtime-parity-v1",
+  "verified": true,
+  "plan_sha256": "5dd16d3247095cfd2d1e4a3b757282a6b123e22fb080e72c3e5b485690f91d9f",
+  "input_proof_sha256": "9a09c2bebee424b12c974420636bb39b29e61f1dca4469ef19b16f50a63e3e67",
+  "real_cases_per_seed": 2,
+  "synthetic_cases_per_seed": 3,
+  "per_seed": {
+    "42": {
+      "summary": {
+        "native": {
+          "cases": 5,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 8.51002113222421e-08
+        },
+        "wasm": {
+          "cases": 5,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 1.0208811992063326e-07
+        },
+        "webgpu": {
+          "cases": 5,
+          "max_abs": 1.430511474609375e-06,
+          "max_mean_abs": 8.865474287329023e-08
+        }
+      },
+      "batches": [
+        {
+          "summary": {
+            "native": {
+              "cases": 5,
+              "max_abs": 9.5367431640625e-07,
+              "max_mean_abs": 8.51002113222421e-08
+            },
+            "wasm": {
+              "cases": 5,
+              "max_abs": 9.5367431640625e-07,
+              "max_mean_abs": 1.0208811992063326e-07
+            },
+            "webgpu": {
+              "cases": 5,
+              "max_abs": 1.430511474609375e-06,
+              "max_mean_abs": 8.865474287329023e-08
+            }
+          },
+          "native_sha256": "959f1bb41752cc2429aa0e0316e48929a8c6fdeb55dc96f22dac3a4acffcd727",
+          "browser_sha256": "80093eb6f39517acd3c0aac7017473393179debc1c6a65a310ff648f7e2f3458"
+        }
+      ],
+      "graph_sha256": "829a3f987da58e1c4b7e07dd2e1e566759cbb330cea850068ef604a4ddd47f9f"
+    },
+    "43": {
+      "summary": {
+        "native": {
+          "cases": 5,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 8.778047799751221e-08
+        },
+        "wasm": {
+          "cases": 5,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 9.713768395095091e-08
+        },
+        "webgpu": {
+          "cases": 5,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 1.2317694056367063e-07
+        }
+      },
+      "batches": [
+        {
+          "summary": {
+            "native": {
+              "cases": 5,
+              "max_abs": 9.5367431640625e-07,
+              "max_mean_abs": 8.778047799751221e-08
+            },
+            "wasm": {
+              "cases": 5,
+              "max_abs": 9.5367431640625e-07,
+              "max_mean_abs": 9.713768395095091e-08
+            },
+            "webgpu": {
+              "cases": 5,
+              "max_abs": 9.5367431640625e-07,
+              "max_mean_abs": 1.2317694056367063e-07
+            }
+          },
+          "native_sha256": "7f9cbba88a6b24811c1600ada2753aa7cca4a269926a34da3bc058d769db6943",
+          "browser_sha256": "4de0456801560b920e28c385b17f105df49ab948fb302fb723acb740de47554f"
+        }
+      ],
+      "graph_sha256": "16c5da218a3a291e3da77773aa11db1a9e4eb8f4ac82a5fafc8ab42e7891dd3e"
+    },
+    "44": {
+      "summary": {
+        "native": {
+          "cases": 5,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 8.003436136050368e-08
+        },
+        "wasm": {
+          "cases": 5,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 8.032591118130524e-08
+        },
+        "webgpu": {
+          "cases": 5,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 8.311823149593252e-08
+        }
+      },
+      "batches": [
+        {
+          "summary": {
+            "native": {
+              "cases": 5,
+              "max_abs": 9.5367431640625e-07,
+              "max_mean_abs": 8.003436136050368e-08
+            },
+            "wasm": {
+              "cases": 5,
+              "max_abs": 9.5367431640625e-07,
+              "max_mean_abs": 8.032591118130524e-08
+            },
+            "webgpu": {
+              "cases": 5,
+              "max_abs": 9.5367431640625e-07,
+              "max_mean_abs": 8.311823149593252e-08
+            }
+          },
+          "native_sha256": "8e77643b9e09a3b737f5f0e98b34b64860d79249d8a10d1afa6c1ec29bb17191",
+          "browser_sha256": "4b9c92e970a6ea6ded366cb577bc17b2c2adab5ca82b14dc66c249316c252ed8"
+        }
+      ],
+      "graph_sha256": "fe5ae2cbbc9d1fbda018180beb8c18c9c6c91a00854407d5742fd249454ed115"
+    }
+  },
+  "native_tolerances": {
+    "max_abs": 0.0001,
+    "mean_abs": 1e-05
+  },
+  "browser_tolerances": {
+    "max_abs": 0.0005,
+    "mean_abs": 5e-05
+  },
+  "scope": "Frozen treated route only. Both source policy canaries then all 94 verified final-held-out inputs, all three paired seeds, synthetic capture-condition checks. No target pixels, model selection or app change."
+}
