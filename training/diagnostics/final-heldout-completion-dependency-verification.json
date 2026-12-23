@@ -1,0 +1,14 @@
+{
+  "schema": "final-heldout-completion-dependency-verification-v1",
+  "verified": true,
+  "completion_plan_sha256": "8385bafe355e70dc555aa29895ecce51a246dc83128f77146160a08e15db8342",
+  "completion_verification_sha256": "ad15aa72f526d33ecbf322457fc20f60096e6a21c91c2778b0f97f2575607c82",
+  "primary_equivalence_sha256": "0332409bd8c05ea3c72611a5d197230b57ce985f3f870cdc324d307a0dd0041c",
+  "dependencies": {
+    "original_score_plan_sha256": "228931ed7807aa19d72650ac714163035483bacd83f301acdd6900852cca3821",
+    "bound_dependencies_verified": 25,
+    "original_plan_commit": "855dafae44a082c34a9b07e659ec4f9c8f92f9ce",
+    "bound_dependency_commits_since_plan": 0
+  },
+  "scope": "All original score dependencies verified before acceptance and again after the completion verifier. No bound dependency commit changed since the original score plan."
+}
