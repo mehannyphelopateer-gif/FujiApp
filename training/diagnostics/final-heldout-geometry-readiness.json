@@ -1,0 +1,64 @@
+{
+  "schema": "final-heldout-geometry-readiness-v1",
+  "verified": true,
+  "plan_sha256": "a8c288f12f1563f0513f1f5b5a74615a86db8e691b6be33a7630b23718a45250",
+  "local_geometry_sha256": "34a6fba7ffbb91a66713ab89db4767f3ff84e694e0d7a930afc006536edc1e11",
+  "local_prior_score_checkpoint_manifest_sha256": "bf575ad1d2dcd97e15300eaa14527721f2570e3519a760d8ded02572fe31ce06",
+  "source_count": 94,
+  "groups": {
+    "5178x7752": {
+      "native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "orientation": 8,
+      "source_window": [
+        0.0028968713789107765,
+        0.0015479876160990713,
+        0.9978756276554654,
+        0.9984520123839009
+      ],
+      "target_window": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "historical_anchor_count": 1
+    },
+    "5149x7728": {
+      "native_wh": [
+        5149,
+        7728
+      ],
+      "working_wh": [
+        1023,
+        1536
+      ],
+      "orientation": 8,
+      "source_window": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "target_window": [
+        0.0005822981366459627,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "historical_anchor_count": 1
+    }
+  },
+  "group_counts": {
+    "5178x7752": 69,
+    "5149x7728": 25
+  },
+  "alternate_geometry_canary_case_id": "final-062",
+  "scope": "Every source matched a previously measured FIT native/crop/decoder geometry and fixed common-rectangle hypothesis before the score resumes. Source metadata and hashes only; geometry match is not itself pixel registration acceptance. Original scoring criteria and all original inputs, endpoints and targets remain frozen."
+}
