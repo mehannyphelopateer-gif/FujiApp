@@ -1,0 +1,15 @@
+{
+  "schema": "final-heldout-routing-input-canaries-v1",
+  "verified": true,
+  "plan_sha256": "057da639e4d79fe849c59935d49efdd5c2cb309dd05442c47d04d6fba0d06ad8",
+  "source_count": 2,
+  "source_policy_counts": {
+    "P": 1,
+    "W": 1
+  },
+  "exact_as_shot_controls": 2,
+  "exact_treatment_repeats": 2,
+  "treatments_differing_from_G": 2,
+  "local_proof_sha256": "97e2ea3e48331d318f7605d8d879818581fc413902847a49c5dd682b84e8e102",
+  "scope": "Independent Python verifies saved codecs, sidecars, strips, working RGB, options and source/WASM binding. Full native hashes are browser-reported. No target scoring."
+}
