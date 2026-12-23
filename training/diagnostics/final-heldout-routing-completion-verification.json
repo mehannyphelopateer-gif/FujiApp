@@ -1,0 +1,17 @@
+{
+  "schema": "final-heldout-routing-completion-verification-v1",
+  "verified": true,
+  "report_sha256": "d47e07563a25e000015fac7ddc3743edc449d12edbf1c7a52a17d6ffdccb6151",
+  "completion_plan_sha256": "8385bafe355e70dc555aa29895ecce51a246dc83128f77146160a08e15db8342",
+  "local_details_sha256": "a9b6b7ec4f99c9fd86087a809b0f26c79aef6f81ad3bb093624dc303caf95ebf",
+  "original_canaries_reproduced_before_resume": 2,
+  "alternate_geometry_canaries_reproduced": 1,
+  "independently_reproduced_endpoint_cases": 18,
+  "max_metric_abs_gaps": {
+    "mean_dE00": 0.0,
+    "p95_dE00": 0.0,
+    "linear_l1_unclamped": 0.0
+  },
+  "numeric_passed": true,
+  "scope": "Independent direct aggregate arithmetic; selected original and alternate-geometry CPU repeatability checks with identity and sensitivity metrics, same verified scorer helpers. No model selection."
+}
