@@ -1,0 +1,42 @@
+{
+  "schema": "final-heldout-historical-roster-overlap-v1",
+  "verified": true,
+  "bindings": {
+    "training/verify_finalheldout_historical_manifest_overlap.py": "f87f149464c9932ca66a4409ec57b6e3f9d5f5aa9293c7807d46b103f451e167",
+    "training/diagnostics/final-heldout-routing-readiness.json": "1e6d38013b6f4f0ceb76dd9763fc72205fa7100a05cc048f7addc941370e1b1a",
+    "calibration-input/phase3-corpus-manifest.json": "bef68f8b4b11e91a5b37151dad0f9bf92ac7ed60386257a243b1646f64e832b6",
+    "calibration-input/phase2-held-out-manifest.json": "57719463463e20bcec53900f457f6d3851fdd3edbd9c9a9382bf02e9d6187c67"
+  },
+  "local_details_sha256": "e5d388f5a5e45e5afeaa243eb2b5a3d293ab710f6d4fe271dec5fc9643dcd4cf",
+  "current_reserved_sources": 94,
+  "current_assigned_historical_shoots": 59,
+  "historical_roster_matches": {
+    "Phase 3": {
+      "trainShoots": {
+        "manifest_matches": 33,
+        "exact_source_hash_matches": 33
+      },
+      "validationShoots": {
+        "manifest_matches": 8,
+        "exact_source_hash_matches": 8
+      },
+      "heldOutShoots": {
+        "manifest_matches": 6,
+        "exact_source_hash_matches": 6
+      }
+    },
+    "Phase 2": {
+      "trainingShoots": {
+        "manifest_matches": 8,
+        "exact_source_hash_matches": 8
+      },
+      "heldOutShoots": {
+        "manifest_matches": 0,
+        "exact_source_hash_matches": 0
+      }
+    }
+  },
+  "distinct_sources_matching_either_phase": 55,
+  "distinct_sources_matching_both_phases": 0,
+  "scope": "Exact historical manifest membership and RAW alias SHA identity only. No older individual scores, pixels or model evaluations were read. Membership in earlier project rosters limits first-ever independence, while the current approved/candidate source clearance and frozen current model comparisons remain separately valid."
+}

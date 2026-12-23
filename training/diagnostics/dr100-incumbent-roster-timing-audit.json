@@ -1,0 +1,42 @@
+{
+  "schema": "dr100-incumbent-roster-timing-audit-v1",
+  "verified": true,
+  "bindings": {
+    "training/diagnostics/dr100-independent-validation-readiness.json": "ba42d4bc432ddf3d095a0b613d3bcccb2a8a2ef2d52fe75c2dff31f5f6d6283c",
+    "training/diagnostics/dr100-candidate-documented-gap-clearance.json": "7d21c3715916b2fdd5aebf4dfe63cc4a695cd16fcce6b7e8e0cc4eb341858812",
+    "training/runs/r11-drcond-seed42.json": "3c80fbb481e901c43905a8b79a0cf2f993cc7254d7862743159c0a304fa7a8d1",
+    "docs/phase4-scene-adaptive-scope.md": "d987919a19de92015e8e6fae4dddf1c4420f8bd4c6f83da05cb607bdac6bb8c0",
+    "calibration-input/phase4-corpus-manifest.json": "ed953ff1c30cca959605338f357658b355fbb3aaa0c505999eaa2acea4a89378",
+    "calibration-input/phase4-corpus-manifest.backup-2026-11-13-pre-dr.json": "7d3b2d535ee28adbd66353bdb1ad21669a72dc41906ed63d7d3384d8afd38c10"
+  },
+  "current_dr100_reference_count": 20,
+  "R11_registered_results_commit": "518399b",
+  "R11_results_commit_time": "2026-11-13T18:55:38-05:00",
+  "historical_DR100_capture_date": "2026-11-17",
+  "R11_train_count": 599,
+  "R11_monitor_count": 76,
+  "roster_name_comparisons": {
+    "phase4-corpus-manifest.json": {
+      "train": {
+        "roster_count": 599,
+        "exact_recorded_name_matches": 0
+      },
+      "monitor": {
+        "roster_count": 76,
+        "exact_recorded_name_matches": 0
+      }
+    },
+    "phase4-corpus-manifest.backup-2026-11-13-pre-dr.json": {
+      "train": {
+        "roster_count": 599,
+        "exact_recorded_name_matches": 0
+      },
+      "monitor": {
+        "roster_count": 76,
+        "exact_recorded_name_matches": 0
+      }
+    }
+  },
+  "current_scope_source_hash_disjoint_from_583_approved_and_nine_candidates": true,
+  "scope": "Recorded R11 train/monitor rosters and dated completion evidence precede the documented 20-frame DR100 shoot. No recorded filename overlaps. The current independent source clearance verifies 583 approved plus nine candidate RAWs; the complete historic 675 R11 sources were not rehashed by this audit. The DR100 cohort was previously scored with a documented single-session waiver."
+}
