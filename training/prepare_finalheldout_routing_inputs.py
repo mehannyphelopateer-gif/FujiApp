@@ -2,8 +2,9 @@
 
 import argparse
 from collections import Counter
-from hashlib import sha256
+from hashlib import file_digest, sha256
 import json
+from pathlib import Path
 import re
 
 import fjlrg_v2 as V
@@ -115,7 +116,11 @@ def verify_row(row, manifest, plan_sha):
         payloads[arm] = payload
     for first, second, keys in (("G", "C", ("native_sha256", "working_payload_sha256", "strips_sha256", "native_size", "working_size")), ("N", "R", ("sha256", "sidecar_sha256", "native_sha256", "working_payload_sha256", "strips_sha256", "native_size", "working_size", "options_json"))):
         S.need(all(seal["arms"][first][key] == seal["arms"][second][key] for key in keys) and payloads[first] == payloads[second], "Control or independent repeat differs")
-    S.need(seal["arms"]["N"]["native_size"] == seal["arms"]["G"]["native_size"] and S.sha(row["path"]) == row["raf_sha256"], "Source or arm geometry differs")
+    source_path = Path(row["path"])
+    S.need(source_path.is_file() and source_path.resolve(strict=True) == source_path, "External source path is missing or aliased")
+    with source_path.open("rb") as stream:
+        source_digest = file_digest(stream, "sha256").hexdigest()
+    S.need(seal["arms"]["N"]["native_size"] == seal["arms"]["G"]["native_size"] and source_digest == row["raf_sha256"], "Source or arm geometry differs")
     return {"case_id": row["case_id"], "seal_sha256": S.sha(folder / "seal.json"), "treatment_payload_differs_from_G": payloads["N"] != payloads["G"]}
 
 

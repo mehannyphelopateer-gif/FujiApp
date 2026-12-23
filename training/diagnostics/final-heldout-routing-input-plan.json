@@ -3,7 +3,7 @@
   "local_manifest_sha256": "c8a83642e3c1412ed87af41f048b49f119d70c0daff75f4f2c43df0710d96924",
   "scope_version": "1adc0e029e3b86fdd0c5c588db6cf42913f3af7f6450bff3084bd49f263a1509",
   "bindings": {
-    "training/prepare_finalheldout_routing_inputs.py": "a60d65a5e4b77e8ba881d243def64a6456d242a86a7462c1e1b330929e1a8795",
+    "training/prepare_finalheldout_routing_inputs.py": "52b13fd316084173ad925e1caed0bf37c8bf04e1bbb4b35e4e57758e0766869c",
     "training/diagnostics/final-heldout-routing-readiness.json": "1e6d38013b6f4f0ceb76dd9763fc72205fa7100a05cc048f7addc941370e1b1a",
     "training/diagnostics/final-heldout-routing-readiness-plan.json": "0fb7e52674a3c8c592342afef7c96325b2fb90902cf41b932d5e0ee64ff93ab8",
     "training/diagnostics/dr100-support-identity-routing-plan.json": "a2831e3fe9808236725aa680d9e8ea49fae877b1c45403445bd9ae02f9653451",
@@ -64,5 +64,9 @@
     },
     "limits": "Two single-session cohorts; W only two scenes; DR200 absent. No model selection, fitting, or release approval. Report P and W separately. Original release gate remains independently applicable."
   },
-  "scope": "Source-only G, explicit as-shot control, N/W or N/P treatment and independent treatment repeat. No TIFF pixel reads or scoring in this stage."
+  "scope": "Source-only G, explicit as-shot control, N/W or N/P treatment and independent treatment repeat. No TIFF pixel reads or scoring in this stage.",
+  "pre_bulk_revision": {
+    "prior_plan_sha256": "e4e778fc0f14783bd00a781b03b6e170dfbb6f624d44280bc60f9b88dcc07c0a",
+    "reason": "Correct independent Python hashing of authorized external-drive RAW paths; both trial arms passed independent corrected verification. Preserve original trial captures and regenerate canaries against this plan. No change to decoder, roster, options, endpoint or score criteria."
+  }
 }
