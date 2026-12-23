@@ -12,6 +12,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 import tifffile
+from PIL import Image
 
 import prepare_dr100_independent_validation as P
 import prepare_dr100_support_study as S
@@ -40,6 +41,27 @@ def verify_output_profile(path, name, settings):
     return sha256(data).hexdigest()
 
 
+def verify_source_header(raw, item, metadata):
+    S.need(digest_file(raw) == item["source_sha256"], "Reference source fingerprint changed")
+    preview = metadata["metadata"]["preview"]
+    segment = preview["exifSegment"]
+    offset, length = segment["offset"], segment["length"]
+    S.need(8 <= length <= 65535 and preview["jpegOffset"] <= offset and offset + 2 + length <= preview["jpegOffset"] + preview["jpegLength"], "Frozen EXIF metadata segment differs")
+    with raw.open("rb") as stream:
+        stream.seek(offset)
+        header = stream.read(4)
+        S.need(header[:2] == b"\xff\xe1" and int.from_bytes(header[2:], "big") == length, "EXIF marker differs")
+        payload = stream.read(length - 2)
+    S.need(len(payload) == length - 2 and payload.startswith(b"Exif\0\0"), "EXIF payload incomplete")
+    exif = Image.Exif()
+    exif.load(payload)
+    tags = exif.get_ifd(34665)
+    expected = metadata["metadata"]["exif"]
+    orientation, subsecond = exif.get(274), tags.get(37521)
+    S.need(orientation in (1, 3, 6, 8) and exif.get(272) == expected["model"] and tags.get(36867) == expected["dateTimeOriginal"] and subsecond is not None and str(subsecond) == str(expected["subSecTimeOriginal"]), "Source EXIF orientation, identity or subsecond differs")
+    return orientation, str(subsecond)
+
+
 def context():
     ready = S.read_committed(R.REPORT)
     staged = S.read_committed(P.DIAG / "final-heldout-reference-staging-readiness.json")
@@ -55,7 +77,7 @@ def context():
     return inventory["rows"], {r["case_id"]: r for r in metadata["rows"]}, Path(copies["folder"]), {r["case_id"]: r for r in copies["rows"]}, {r["case_id"]: r for r in sidecars["rows"]}, profile["settings"], prior["icc_sha256"]
 
 
-def check_tiff(path, item, metadata, icc_sha):
+def check_tiff(path, item, metadata, icc_sha, source_orientation, source_subsecond):
     initial = path.stat()
     settings, wb = P.read_settings(path), P.read_wb_header(path)
     source = item["source_policy"]["source"]
@@ -64,13 +86,15 @@ def check_tiff(path, item, metadata, icc_sha):
     with tifffile.TiffFile(path) as tif:
         pg = tif.pages[0]
         orientation = int(pg.tags["Orientation"].value)
-        checks.update(rgb16=pg.shape == (5152, 7728, 3) and pg.dtype.name == "uint16" and pg.photometric.name == "RGB" and pg.planarconfig.name == "CONTIG" and not pg.extrasamples and tuple(pg.tags["BitsPerSample"].value) == (16, 16, 16), orientation=orientation in (1, 3, 6, 8), icc=sha256(pg.tags[34675].value).hexdigest() == icc_sha, format=pg.compression.name == "NONE" and tif.byteorder == "<" and not pg.is_tiled and pg.predictor == pg.fillorder == pg.sampleformat == 1)
+        exif = pg.tags["ExifTag"].value
+        subsecond = exif.get("SubsecTimeOriginal", exif.get("SubSecTimeOriginal"))
+        checks.update(rgb16=pg.shape == (5152, 7728, 3) and pg.dtype.name == "uint16" and pg.photometric.name == "RGB" and pg.planarconfig.name == "CONTIG" and not pg.extrasamples and tuple(pg.tags["BitsPerSample"].value) == (16, 16, 16), orientation=orientation == source_orientation, subsecond=subsecond is not None and str(subsecond) == source_subsecond, icc=sha256(pg.tags[34675].value).hexdigest() == icc_sha, format=pg.compression.name == "NONE" and tif.byteorder == "<" and not pg.is_tiled and pg.predictor == pg.fillorder == pg.sampleformat == 1)
         checks["complete_strip"] = len(pg.dataoffsets) == len(pg.databytecounts) == 1 and 8 <= pg.dataoffsets[0] <= 32 << 20 and pg.databytecounts[0] == 5152 * 7728 * 6 and pg.dataoffsets[0] + pg.databytecounts[0] == initial.st_size
     S.need(all(checks.values()), "TIFF integrity/header check failed: " + str([key for key, passed in checks.items() if not passed]))
     digest = digest_file(path)
     final = path.stat()
     S.need((initial.st_size, initial.st_mtime_ns, initial.st_ino) == (final.st_size, final.st_mtime_ns, final.st_ino), "Reference changed during verification")
-    return {"sha256": digest, "bytes": final.st_size, "orientation": orientation, "checks": checks}
+    return {"sha256": digest, "source_sha256": item["source_sha256"], "bytes": final.st_size, "source_orientation": source_orientation, "orientation": orientation, "checks": checks}
 
 
 def copy_exclusive(source, destination, digest):
@@ -84,16 +108,20 @@ def copy_exclusive(source, destination, digest):
     S.need(digest_file(destination) == digest and digest_file(source) == digest, "Reference copy differs")
 
 
-def check_all(install):
+def check_all(install, only_new=False):
+    S.need(not (install and only_new), "Full reference set required for installation")
     rows, metadata, stage, copies, profiles, profile_settings, icc_sha = context()
     qualified, missing, failed = [], 0, 0
     counts = {"P": 0, "W": 0}
     for item in rows:
         case = item["case_id"]
+        if only_new and item["target"]["present"]:
+            continue
         try:
             if item["target"]["present"]:
                 path = P.ROOT / item["target"]["file"]
-                result = check_tiff(path, item, metadata[case], icc_sha)
+                orientation, subsecond = verify_source_header(Path(item["source_path"]), item, metadata[case])
+                result = check_tiff(path, item, metadata[case], icc_sha, orientation, subsecond)
                 S.need(result["sha256"] == item["target"]["sha256"], "Existing target bytes changed")
                 origin = "existing_frozen_reference"
             else:
@@ -105,11 +133,12 @@ def check_all(install):
                 if not candidates or not base.with_suffix(".FP4").is_file():
                     missing += 1
                     continue
-                S.need(len(candidates) == 1 and digest_file(raw) == copy["source_sha256"], "Staged source or TIFF candidates differ")
+                S.need(len(candidates) == 1, "Staged TIFF candidates differ")
+                orientation, subsecond = verify_source_header(raw, item, metadata[case])
                 path = candidates[0]
                 fp4 = base.with_suffix(".FP4")
                 profile_sha = verify_output_profile(fp4, name, profile_settings)
-                result = check_tiff(path, item, metadata[case], icc_sha)
+                result = check_tiff(path, item, metadata[case], icc_sha, orientation, subsecond)
                 result["output_profile_sha256"] = profile_sha
                 result["input_profile_sha256_at_staging"] = profile["profile_sha256"]
                 origin = "new_camera_reference"
@@ -127,13 +156,14 @@ def check_all(install):
             print("REFERENCE_HOLD", case, type(exc).__name__, str(exc).split(":")[0], flush=True)
     print("REFERENCE_COUNTS", len(qualified), "new", counts, "missing", missing, "failed", failed, flush=True)
     if install and len(qualified) == 94 and not missing and not failed:
-        S.write_once(PRIVATE, {"schema": "final-heldout-qualified-references-v1", "rows": qualified})
-        S.write_once(PUBLIC, {"schema": "final-heldout-reference-verification-v1", "verified": True, "local_manifest_sha256": S.sha(PRIVATE), "reference_count": 94, "existing_verified": 41, "new_verified": 53, "new_policy_counts": counts, "reference_settings": P.RENDER_SETTINGS, "scope": "All 94 acquisition TIFFs, exact existing hashes or new camera output profile and source checks, complete 16-bit RGB strips, sRGB profile, orientation and render metadata. Working-grid alignment is checked at pair preparation."})
-    return failed
+        S.write_once(PRIVATE, {"schema": "final-heldout-qualified-references-v1", "readiness_sha256": S.sha(R.REPORT), "inventory_sha256": S.sha(R.PRIVATE), "rows": qualified})
+        S.write_once(PUBLIC, {"schema": "final-heldout-reference-verification-v1", "verified": True, "local_manifest_sha256": S.sha(PRIVATE), "readiness_sha256": S.sha(R.REPORT), "inventory_sha256": S.sha(R.PRIVATE), "reference_count": 94, "existing_verified": 41, "new_verified": 53, "new_policy_counts": counts, "reference_settings": P.RENDER_SETTINGS, "scope": "All 94 acquisition TIFFs, exact existing hashes or new camera output profile and source identities, complete 16-bit RGB strips, sRGB profile, RAW/TIFF orientation and capture subsecond metadata. Working-grid alignment is checked at pair preparation."})
+    return 1 if failed else 2 if install and missing else 0
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--install", action="store_true", help="Copy qualified camera references to private evaluation paths")
+    parser.add_argument("--new-only", action="store_true", help="Verify available new camera outputs without rehashing the 41 existing references")
     args = parser.parse_args()
-    raise SystemExit(1 if check_all(args.install) else 0)
+    raise SystemExit(check_all(args.install, args.new_only))

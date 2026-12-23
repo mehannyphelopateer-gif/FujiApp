@@ -1,14 +1,14 @@
 {
   "schema": "final-heldout-runtime-parity-plan-v1",
   "bindings": {
-    "training/finalheldout_routing_runtime_parity.py": "a02b8c3b90ea139ac6aacf3b3dadb3557bc0791f159f6d5b0e8aabe8393fc64e",
+    "training/finalheldout_routing_runtime_parity.py": "052acf8dd6f5fe5f2b476b4ce0957ef5158cf6ef5de88e5004dc33cc728dcd91",
     "training/diagnostics/final-heldout-routing-input-plan.json": "057da639e4d79fe849c59935d49efdd5c2cb309dd05442c47d04d6fba0d06ad8",
     "training/diagnostics/final-heldout-routing-input-canaries.json": "9a09c2bebee424b12c974420636bb39b29e61f1dca4469ef19b16f50a63e3e67",
     "training/diagnostics/dr100-independent-runtime-parity-plan.json": "4aa3e93e07dcc33a082ee80dc0f55c470dfada80031bbc551bfa0b157ec011e4",
     "training/diagnostics/dr100-independent-runtime-parity-verification.json": "ebcd63e22a30206919ebf8184cd4d81f0596adc9a68df910d808433ca5aa7d3b",
     "training/diagnostics/dr100-support-identity-routing-plan.json": "a2831e3fe9808236725aa680d9e8ea49fae877b1c45403445bd9ae02f9653451",
     "training/diagnostics/dr100-support-study-execution.json": "25a820e70bcc57d85e3a3fa6268e6004884bae9f85f995cefde6a681bb58be3e",
-    "training/run_finalheldout_routing_validation.py": "02307c72066e002a909038355756211573dc17d2e4cd9968aae3968b3acf876f",
+    "training/run_finalheldout_routing_validation.py": "831e3898d527e732353efb7f2b2cae78074fe5c4a34dc37aef0acbcf21fa7021",
     "scripts/verify-round11-onnx-web.mjs": "a847ef27210e6d5205cdaa1fbcaa0dc8fdd0ea514b78e565f4083785b4679db9",
     "training/checkpoints/onnx-web-deps/node_modules/onnxruntime-web/package.json": "81fa53b6bf23c91d6fdd37dac97ebec558048bbd14ccbcc02e54fb47d3c1c699",
     "training/export_round11_onnx.py": "8aa9db73a2c175ecdacea1f4e0b9e1f8179a0e87e872e06ef40e723921064fd7",

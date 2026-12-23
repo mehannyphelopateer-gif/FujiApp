@@ -19,7 +19,7 @@ import run_dr100_support_study as R
 import neutral_wb_study_data as D
 import fjlrg_v2 as V
 import fjnrgb_profile as F
-from target_tiff import load_xraw_target_linear_matching
+from target_tiff import load_xraw_target_linear, resize_linear_rgb_to
 from provia_color_pilot import dev_metrics
 import geometry_registration_metrics as G
 from diagnose_common_geometry import measure
@@ -48,8 +48,11 @@ def context():
     S.need(dr100["verified"] and dr100["numeric_passed"] and dr100["report_sha256"] == S.sha(I.REPORT), "DR100 independent validation differs")
     manifest = S.read_json(A.LOCAL, expected_sha=input_plan["local_manifest_sha256"])[0]
     proofs = S.read_json(INPUT_LOCAL, expected_sha=inputs["local_proof_sha256"])[0]["rows"]
-    targets = S.read_json(T.PRIVATE, expected_sha=references["local_manifest_sha256"])[0]["rows"]
+    target_manifest = S.read_json(T.PRIVATE, expected_sha=references["local_manifest_sha256"])[0]
+    S.need(target_manifest["readiness_sha256"] == references["readiness_sha256"] == S.sha(T.R.REPORT) and target_manifest["inventory_sha256"] == references["inventory_sha256"], "Qualified reference inventory binding differs")
+    targets = target_manifest["rows"]
     S.need(len(manifest["rows"]) == len(proofs) == len(targets) == 94 and [r["case_id"] for r in manifest["rows"]] == [r["case_id"] for r in proofs] == [r["case_id"] for r in targets], "Complete score roster differs")
+    S.need(all((r["raf_sha256"], r["kind"]) == (t["source_sha256"], t["kind"]) and t["source_orientation"] == t["orientation"] for r, t in zip(manifest["rows"], targets, strict=True)), "Reference source identity or orientation differs")
     return input_plan, route, manifest, {r["case_id"]: r for r in proofs}, {r["case_id"]: r for r in targets}
 
 
@@ -112,9 +115,15 @@ def score_case(row, manifest, proof, reference, models, support, spec):
     neutral, n_native = frame(row, manifest, proof, "N")
     S.need(native == n_native and source.shape == neutral.shape and row["capture_dynamic_range"] == 400 and row["kind"] == reference["kind"], "Input geometry/reference role differs")
     path = Path(reference["file"])
-    S.need(T.digest_file(path) == reference["sha256"], "Frozen target bytes changed")
+    S.need(T.digest_file(path) == reference["sha256"] and row["raf_sha256"] == reference["source_sha256"], "Frozen target or source identity changed")
     height, width = source.shape[:2]
-    target_rgb = load_xraw_target_linear_matching(path, width, height)
+    full_target, target_width, target_height = load_xraw_target_linear(path)
+    orientation = reference["source_orientation"]
+    S.need(reference["orientation"] == orientation and orientation in (1, 3, 6, 8), "Source and reference orientation differ")
+    portrait = orientation in (6, 8)
+    S.need(native == ([5178, 7752] if portrait else [7752, 5178]) and (target_width, target_height) == ((5152, 7728) if portrait else (7728, 5152)), "Source/reference native geometry requires separate qualification")
+    target_rgb = resize_linear_rgb_to(full_target, width, height)
+    del full_target
     S.need(source.shape == target_rgb.shape and np.isfinite(target_rgb).all(), "Target working geometry differs")
     S.need(T.digest_file(path) == reference["sha256"], "Target changed during score")
     target, g, n = tensor(target_rgb), tensor(source), tensor(neutral)
@@ -185,23 +194,35 @@ def actual_rows(spec, expected):
             result = saved["row"]
         else:
             result = score_case(row, manifest, proofs[case], references[case], models, support, spec)
-            with tempfile.NamedTemporaryFile(mode="w", dir=CASES, prefix="score-stage-", delete=False) as stream:
-                temporary = Path(stream.name)
-                json.dump({"score_plan_sha256": expected, "row": result}, stream, indent=2, allow_nan=False)
-                stream.write("\n")
-            S.need(not path.exists(), "Score case appeared concurrently")
-            temporary.rename(path)
+            write_atomic(path, {"score_plan_sha256": expected, "row": result})
         rows.append(result)
         print("FINAL_HELDOUT_CASE_SCORED", len(rows), 94, flush=True)
     return rows
 
 
+def write_atomic(path, value):
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, prefix="score-stage-", delete=False) as stream:
+        temporary = Path(stream.name)
+        json.dump(value, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+    S.need(not path.exists(), "Score artifact appeared concurrently")
+    temporary.rename(path)
+
+
 def run(spec, expected):
-    S.need(not REPORT.exists() and not PRIVATE.exists(), "Independent final-held-out score already exists")
-    rows = actual_rows(spec, expected)
-    S.write_once(PRIVATE, {"schema": "final-heldout-routing-private-scores-v1", "score_plan_sha256": expected, "rows": rows})
+    S.need(not REPORT.exists(), "Independent final-held-out score already exists")
+    if PRIVATE.exists():
+        saved = P.read(PRIVATE)
+        S.need(saved["score_plan_sha256"] == expected and len(saved["rows"]) == 94, "Incomplete aggregate recovery evidence differs")
+        rows = saved["rows"]
+        for row in rows:
+            S.need(P.read(CASES / (row["case_id"] + ".json")) == {"score_plan_sha256": expected, "row": row}, "Stored case differs from aggregate recovery evidence")
+    else:
+        rows = actual_rows(spec, expected)
     results = aggregate(rows, spec)
-    S.write_once(REPORT, {"schema": "final-heldout-routing-result-v1", "completed": True, "score_plan_sha256": expected, "local_score_details_sha256": S.sha(PRIVATE), "coverage": spec["coverage"], "results": results, "scope_limits": spec["scope_limits"]})
+    if not PRIVATE.exists():
+        write_atomic(PRIVATE, {"schema": "final-heldout-routing-private-scores-v1", "score_plan_sha256": expected, "rows": rows})
+    write_atomic(REPORT, {"schema": "final-heldout-routing-result-v1", "completed": True, "score_plan_sha256": expected, "local_score_details_sha256": S.sha(PRIVATE), "coverage": spec["coverage"], "results": results, "scope_limits": spec["scope_limits"]})
     print("FINAL_HELDOUT_RESULT", S.sha(REPORT), results["primary"]["numeric_passed"], flush=True)
 
 
@@ -232,6 +253,14 @@ def verify(spec, expected):
         actual = score_case(row, manifest, proofs[case], references[case], models, support, spec)
         previous = recorded[case]
         S.need(actual["fixed_geometry_matches"] == previous["fixed_geometry_matches"] and actual["alignment"] == previous["alignment"], "Canary registration differs")
+        for key in KEYS:
+            gap = abs(actual["as_shot_identity"][key] - previous["as_shot_identity"][key])
+            S.need(gap <= spec["metric_tolerances"][key], "Identity baseline reproduction differs")
+            max_errors[key] = max(max_errors[key], gap)
+            if actual["fixed_geometry_matches"]:
+                gap = abs(actual["aligned_sensitivity"]["as_shot_identity"][key] - previous["aligned_sensitivity"]["as_shot_identity"][key])
+                S.need(gap <= spec["metric_tolerances"][key], "Aligned identity baseline reproduction differs")
+                max_errors[key] = max(max_errors[key], gap)
         for arm in ("G", "routed"):
             for seed in map(str, S.SEEDS):
                 for key in KEYS:

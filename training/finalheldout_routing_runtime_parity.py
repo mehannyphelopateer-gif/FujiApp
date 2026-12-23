@@ -2,10 +2,12 @@
 
 import argparse
 import copy
+from hashlib import sha256
 from pathlib import Path
 import shutil
 import subprocess
 from types import SimpleNamespace
+from uuid import uuid4
 
 import numpy as np
 import onnx
@@ -52,7 +54,7 @@ def input_cases(plan, canaries):
     proofs = {r["case_id"]: r for r in S.read_json(private, expected_sha=public["local_proof_sha256"])[0]["rows"]}
     rows = [r for r in manifest["rows"] if (r["case_id"] in plan["canary_case_ids"]) == canaries]
     S.need(len(rows) == (2 if canaries else 92), "Runtime input roster differs")
-    return manifest, proofs, rows
+    return manifest, proofs, rows, S.sha(INPUT_CANARIES if canaries else E.INPUT_PROOF)
 
 
 def model_reference(plan, seed, folder):
@@ -71,7 +73,8 @@ def model_reference(plan, seed, folder):
         replacements = replace_export_group_norms(exported)
         wrapper = InferenceWrapper(exported, support["model_config"]).eval()
         sample = torch.from_numpy(np.random.default_rng(11042).random((1, 3, 73, 111), dtype=np.float32))
-        S.need(not graph.exists(), "Unexpected incomplete graph export")
+        if graph.exists():
+            graph.rename(graph.with_name(f"graph-incomplete-{uuid4().hex}.onnx"))
         with torch.inference_mode():
             torch.onnx.export(wrapper, (sample, torch.tensor([[0.5]], dtype=torch.float32)), graph,
                               opset_version=20, dynamo=False, external_data=False, input_names=["linear_rgb", "capture_dr_condition"], output_names=["corrected_linear_rgb"], dynamic_axes={"linear_rgb": {2: "height", 3: "width"}, "corrected_linear_rgb": {2: "height", 3: "width"}})
@@ -92,10 +95,12 @@ def vectors(rows, manifest, proofs, synthetic):
             yield f"synthetic-dr{dr}", small, dr, "synthetic"
 
 
-def native_batch(folder, reference, graph, record, seed, rows, manifest, proofs, synthetic):
+def native_batch(folder, reference, graph, record, seed, rows, manifest, proofs, proof_sha, synthetic):
     native = folder / "native-report.json"
     if native.exists():
         return
+    if folder.exists():
+        folder.rename(folder.with_name(f"{folder.name}-incomplete-{uuid4().hex}"))
     folder.mkdir(parents=True, exist_ok=True)
     local_graph = folder / "treated.onnx"
     S.need(not local_graph.exists(), "Incomplete prior batch requires inspection")
@@ -122,17 +127,28 @@ def native_batch(folder, reference, graph, record, seed, rows, manifest, proofs,
         print("TREATED_NATIVE_PARITY", seed, name, passed, flush=True)
     response = float(np.abs(synthetic_values[0] - synthetic_values[-1]).mean()) if synthetic else None
     S.need(response is None or response > 1e-5, "Treated graph lost capture DR response")
-    S.write_once(native, {"format_version": 1, "opset": 20, "native_tolerances": I.NATIVE, "cases": cases, "models": [{"seed": seed, "model": local_graph.name, "model_sha256": record["graph_sha256"], "checkpoint_sha256": record["endpoint_sha256"], "native_cases": checks, "synthetic_dr_response": response}], "passed": all(c["passed"] for c in checks)})
+    E.write_atomic(native, {"format_version": 1, "opset": 20, "native_tolerances": I.NATIVE, "input_proof_sha256": proof_sha, "source_seals": {r["case_id"]: proofs[r["case_id"]]["seal_sha256"] for r in rows}, "cases": cases, "models": [{"seed": seed, "model": local_graph.name, "model_sha256": record["graph_sha256"], "checkpoint_sha256": record["endpoint_sha256"], "native_cases": checks, "synthetic_dr_response": response}], "passed": all(c["passed"] for c in checks)})
 
 
-def checked_batch(folder, record, seed, names):
+def checked_batch(folder, record, seed, rows, manifest, proofs, proof_sha, synthetic):
     native = P.read(folder / "native-report.json")
+    names = [r["case_id"] for r in rows] + (["synthetic-dr100", "synthetic-dr200", "synthetic-dr400"] if synthetic else [])
+    S.need(native["input_proof_sha256"] == proof_sha and native["source_seals"] == {r["case_id"]: proofs[r["case_id"]]["seal_sha256"] for r in rows}, "Native batch source seal or proof differs")
     S.need(native["passed"] and len(native["models"]) == 1 and [r["name"] for r in native["cases"]] == names, "Native parity coverage or thresholds differ")
     model = native["models"][0]
     S.need(model["seed"] == seed and model["checkpoint_sha256"] == record["endpoint_sha256"] and model["model_sha256"] == record["graph_sha256"] == S.sha(folder / model["model"]), "Native graph differs")
     for vector, check in zip(native["cases"], model["native_cases"], strict=True):
         S.need(vector["name"] == check["name"] and S.sha(folder / vector["input"]) == vector["input_sha256"] and S.sha(folder / check["expected"]) == check["expected_sha256"] and check["passed"] and check["max_abs"] <= I.NATIVE["max_abs"] and check["mean_abs"] <= I.NATIVE["mean_abs"], "Native parity bytes or thresholds differ")
+    for (name, image, dr, origin), vector in zip(vectors(rows, manifest, proofs, synthetic), native["cases"], strict=True):
+        S.need(name == vector["name"] and list(image.shape) == vector["shape"] and dr == vector["capture_dr"] and origin == vector["source"] and sha256(np.ascontiguousarray(image, dtype="<f4").tobytes()).hexdigest() == vector["input_sha256"], "Runtime vector does not match the verified source input")
     browser_path = folder / "browser-report.json"
+    if browser_path.exists():
+        previous = P.read(browser_path)
+        if not previous["passed"] and any(provider.get("error") for provider in previous["providers"]):
+            # Preserve incomplete runtime attempts. Numerical tolerance
+            # failures stay sealed and cannot be replaced by a retry.
+            S.need(not any(not case["passed"] for provider in previous["providers"] for model in provider.get("models", []) for case in model["cases"]), "Previous numerical browser parity failure")
+            browser_path.rename(browser_path.with_name(f"browser-transient-{uuid4().hex}.json"))
     if not browser_path.exists():
         result = subprocess.run(["node", str(I.WEB), "--vector-dir", str(folder), "--ort-dir", str(I.ORT)], cwd=P.ROOT)
         S.need(result.returncode == 0, "Browser runtime parity failed")
@@ -148,12 +164,15 @@ def checked_batch(folder, record, seed, names):
 
 
 def run(plan, canaries):
-    manifest, proofs, rows = input_cases(plan, canaries)
+    manifest, proofs, rows, proof_sha = input_cases(plan, canaries)
     public = CANARIES if canaries else REPORT
     S.need(not public.exists(), "Runtime parity report already exists")
     prior = None if canaries else S.read_committed(CANARIES)
     if prior is not None:
-        S.need(prior["verified"] and prior["plan_sha256"] == S.sha(PLAN), "Canary runtime proof differs")
+        S.need(prior["verified"] and prior["plan_sha256"] == S.sha(PLAN) and prior["input_proof_sha256"] == S.sha(INPUT_CANARIES), "Canary runtime proof differs")
+        canary_rows = [r for r in manifest["rows"] if r["case_id"] in plan["canary_case_ids"]]
+        canary_proofs = {r["case_id"]: r for r in S.read_json(LOCAL_CANARIES, expected_sha=S.read_committed(INPUT_CANARIES)["local_proof_sha256"])[0]["rows"]}
+        S.need(all(canary_proofs[r["case_id"]]["seal_sha256"] == proofs[r["case_id"]]["seal_sha256"] for r in canary_rows), "Full verified inputs differ from runtime canaries")
     torch.set_num_threads(2)
     results = {}
     batches = [rows] if canaries else [rows[i:i+BATCH_SIZE] for i in range(0, len(rows), BATCH_SIZE)]
@@ -165,19 +184,17 @@ def run(plan, canaries):
         for index, batch in enumerate(batches):
             name = "canaries" if canaries else f"batch-{index+1:02d}"
             output = folder / name
-            native_batch(output, reference, graph, record, seed, batch, manifest, proofs, canaries)
-            names = [r["case_id"] for r in batch] + (["synthetic-dr100", "synthetic-dr200", "synthetic-dr400"] if canaries else [])
-            entries.append(checked_batch(output, record, seed, names))
+            native_batch(output, reference, graph, record, seed, batch, manifest, proofs, proof_sha, canaries)
+            entries.append(checked_batch(output, record, seed, batch, manifest, proofs, proof_sha, canaries))
             print("TREATED_BATCH_PARITY_PASS", seed, name, flush=True)
         if prior:
-            canary_names = [r["case_id"] for r in manifest["rows"] if r["case_id"] in plan["canary_case_ids"]] + ["synthetic-dr100", "synthetic-dr200", "synthetic-dr400"]
-            verified = checked_batch(folder / "canaries", record, seed, canary_names)
+            verified = checked_batch(folder / "canaries", record, seed, canary_rows, manifest, canary_proofs, S.sha(INPUT_CANARIES), True)
             S.need(verified == prior["per_seed"][str(seed)]["batches"][0], "Runtime canary receipt changed")
             entries.insert(0, verified)
         aggregate = {provider: {"cases": sum(b["summary"][provider]["cases"] for b in entries), "max_abs": max(b["summary"][provider]["max_abs"] for b in entries), "max_mean_abs": max(b["summary"][provider]["max_mean_abs"] for b in entries)} for provider in ("native", "wasm", "webgpu")}
         S.need(all(v["cases"] == (5 if canaries else 97) for v in aggregate.values()), "Complete parity coverage differs")
         results[str(seed)] = {"summary": aggregate, "batches": entries, "graph_sha256": record["graph_sha256"]}
-    S.write_once(public, {"schema": "final-heldout-treated-runtime-parity-v1", "verified": True, "plan_sha256": S.sha(PLAN), "real_cases_per_seed": 2 if canaries else 94, "synthetic_cases_per_seed": 3, "per_seed": results, "native_tolerances": I.NATIVE, "browser_tolerances": I.BROWSER, "scope": plan["scope"]})
+    E.write_atomic(public, {"schema": "final-heldout-treated-runtime-parity-v1", "verified": True, "plan_sha256": S.sha(PLAN), "input_proof_sha256": proof_sha, "real_cases_per_seed": 2 if canaries else 94, "synthetic_cases_per_seed": 3, "per_seed": results, "native_tolerances": I.NATIVE, "browser_tolerances": I.BROWSER, "scope": plan["scope"]})
     print("TREATED_RUNTIME_PARITY_PROOF", S.sha(public), flush=True)
 
 
