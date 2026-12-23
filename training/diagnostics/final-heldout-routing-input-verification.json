@@ -1,0 +1,15 @@
+{
+  "schema": "final-heldout-routing-input-verification-v1",
+  "verified": true,
+  "plan_sha256": "057da639e4d79fe849c59935d49efdd5c2cb309dd05442c47d04d6fba0d06ad8",
+  "source_count": 94,
+  "source_policy_counts": {
+    "P": 92,
+    "W": 2
+  },
+  "exact_as_shot_controls": 94,
+  "exact_treatment_repeats": 94,
+  "treatments_differing_from_G": 94,
+  "local_proof_sha256": "096d934d6b913af22645bb84181c32fc9aa82b19714621a8844064a7a75ecad0",
+  "scope": "Independent Python verifies saved codecs, sidecars, strips, working RGB, options and source/WASM binding. Full native hashes are browser-reported. No target scoring."
+}
