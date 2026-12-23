@@ -1,0 +1,13 @@
+{
+  "schema": "final-heldout-routing-completion-preflight-v1",
+  "verified": true,
+  "plan_sha256": "8385bafe355e70dc555aa29895ecce51a246dc83128f77146160a08e15db8342",
+  "original_case_receipts_preserved": 50,
+  "original_canaries_reproduced": 2,
+  "endpoint_cases_reproduced": 12,
+  "max_metric_abs_gaps": {
+    "mean_dE00": 0.0,
+    "p95_dE00": 0.0,
+    "linear_l1_unclamped": 0.0
+  }
+}
