@@ -1,0 +1,21 @@
+{
+  "schema": "final-heldout-completion-primary-equivalence-v1",
+  "verified": true,
+  "completion_plan_sha256": "8385bafe355e70dc555aa29895ecce51a246dc83128f77146160a08e15db8342",
+  "code_sha256": "bd8ab8c9620fe2f19f927f2376f5cb4e86885968b0c8094f387214ac079549f6",
+  "dependencies": {
+    "original_score_plan_sha256": "228931ed7807aa19d72650ac714163035483bacd83f301acdd6900852cca3821",
+    "bound_dependencies_verified": 25,
+    "original_plan_commit": "855dafae44a082c34a9b07e659ec4f9c8f92f9ce",
+    "bound_dependency_commits_since_plan": 0
+  },
+  "original_geometry_canaries": 2,
+  "primary_endpoint_cases_compared": 12,
+  "identity_cases_compared": 2,
+  "max_primary_metric_abs_gaps": {
+    "mean_dE00": 0.0,
+    "p95_dE00": 0.0,
+    "linear_l1_unclamped": 0.0
+  },
+  "scope": "Actual alternate implementation's primary scores on the two previously fixed original-geometry canaries compared against immutable original receipts. Supplementary implementation test only; no criterion, saved score or endpoint changes."
+}
