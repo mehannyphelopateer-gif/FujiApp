@@ -1,0 +1,34 @@
+{
+  "schema": "final-heldout-geometry-readiness-plan-v1",
+  "bindings": {
+    "training/prepare_finalheldout_geometry_completion.py": "102cde6d20dd21843e9358af28050d7adec093446eb4d26a47f21cb820298222",
+    "training/diagnostics/final-heldout-routing-score-plan.json": "228931ed7807aa19d72650ac714163035483bacd83f301acdd6900852cca3821",
+    "training/run_finalheldout_routing_validation.py": "831e3898d527e732353efb7f2b2cae78074fe5c4a34dc37aef0acbcf21fa7021",
+    "training/diagnostics/final-heldout-routing-input-plan.json": "057da639e4d79fe849c59935d49efdd5c2cb309dd05442c47d04d6fba0d06ad8",
+    "training/diagnostics/final-heldout-routing-input-verification.json": "91228a9ac1b6638fa8de9a50c03a900e682e20cab58c0403827709b768a6ab33",
+    "training/diagnostics/final-heldout-reference-verification.json": "3d715b2e1b858d56b33a0aa7053a951f5fa8f184808158d295bfef802326c5b3",
+    "training/diagnostics/common-geometry-diagnostic-manifest.json": "a389aba20e1d5577baa2d361df08ca358c420a1362656ac67e364c6a4f69e05c",
+    "training/diagnostics/common-geometry-diagnostic-report.json": "6ac84a71665e7d7937c6c79cbf24af0987eb36f32a0688ea94c18591c381c29f",
+    "training/diagnostics/common-geometry-diagnostic-verification.json": "8d4ba672471ea888e131a6c63c9c6bff38ac26178394625cc67f503d20ab886a",
+    "training/diagnostics/dr100-candidate-reference-alignment-and-clearance.json": "68dbb2e21df39a0a09e1586db1dbe3c020ecf2edff9a1e7b4877114fce2df3d1",
+    "scripts/read-finalheldout-geometry.mjs": "6da953411b7303f6b1f6dbab59681f65fad3864eda892fa83a3fc9a1b87e0faf",
+    "scripts/lib/libraw-geometry-metadata.mjs": "9c6d261df5edc5df46abbac8fef4b9c04b492ebd70a93ec14f6ab12bad143100",
+    "training/raf_crop_header.py": "da645f6884ce1a237d690fe3a0ec1d75230163170c4fa1e3fa3741f6265835a6",
+    "training/raw_common_geometry.py": "317b09b455f536e4fa2e0feb84ed7ff3924795a2a645de09c7b3a8d88584ff7c",
+    "node_modules/libraw-wasm/dist/index.js": "3eb710aa5473c58c3b9dec74457b2ad2095d15b9a6df0056c96a3a011b720ca6",
+    "node_modules/libraw-wasm/dist/worker.js": "af074781439ddf9c47fcbd3b3f115049ab884fdf61ec49ab358f28a8c42a4d4c",
+    "node_modules/libraw-wasm/dist/libraw.js": "e23952fca5b268550af1f84619af5c0c035e5db3bde0e4d5a20300f1614a9487",
+    "node_modules/libraw-wasm/dist/libraw.wasm": "8947f7e668e488461c3e9defe7007583aa8477b4886aa603b36b407f2f0846ff"
+  },
+  "input_plan_sha256": "057da639e4d79fe849c59935d49efdd5c2cb309dd05442c47d04d6fba0d06ad8",
+  "local_input_manifest_sha256": "c8a83642e3c1412ed87af41f048b49f119d70c0daff75f4f2c43df0710d96924",
+  "original_score_plan_sha256": "228931ed7807aa19d72650ac714163035483bacd83f301acdd6900852cca3821",
+  "local_prior_score_checkpoint_manifest_sha256": "bf575ad1d2dcd97e15300eaa14527721f2570e3519a760d8ded02572fe31ce06",
+  "original_score_cases_preserved": 50,
+  "source_count": 94,
+  "observed_native_geometry_counts": {
+    "5178x7752": 69,
+    "5149x7728": 25
+  },
+  "scope": "The original score stopped after 50 identical-geometry cases at its hardcoded dimensions guard. No saved metric values were read to design this resolution. Check all source decoder geometry metadata and RAF crop descriptors against previously measured FIT anchors; preserve exact primary working-grid metrics, all targets, endpoints, and criteria. No target pixels or inference in this stage."
+}
