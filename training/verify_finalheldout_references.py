@@ -6,6 +6,7 @@ and detailed checks remain local to the independent evaluation directory.
 
 import argparse
 from hashlib import file_digest, sha256
+import json
 from pathlib import Path
 import shutil
 import tempfile
@@ -108,6 +109,18 @@ def copy_exclusive(source, destination, digest):
     S.need(digest_file(destination) == digest and digest_file(source) == digest, "Reference copy differs")
 
 
+def publish_once(path, value):
+    if path.exists():
+        S.need(P.read(path) == value, "Existing reference receipt differs")
+        return
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, prefix="reference-receipt-", delete=False) as stream:
+        temporary = Path(stream.name)
+        json.dump(value, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+    S.need(not path.exists(), "Reference receipt appeared concurrently")
+    temporary.rename(path)
+
+
 def check_all(install, only_new=False):
     S.need(not (install and only_new), "Full reference set required for installation")
     rows, metadata, stage, copies, profiles, profile_settings, icc_sha = context()
@@ -156,8 +169,8 @@ def check_all(install, only_new=False):
             print("REFERENCE_HOLD", case, type(exc).__name__, str(exc).split(":")[0], flush=True)
     print("REFERENCE_COUNTS", len(qualified), "new", counts, "missing", missing, "failed", failed, flush=True)
     if install and len(qualified) == 94 and not missing and not failed:
-        S.write_once(PRIVATE, {"schema": "final-heldout-qualified-references-v1", "readiness_sha256": S.sha(R.REPORT), "inventory_sha256": S.sha(R.PRIVATE), "rows": qualified})
-        S.write_once(PUBLIC, {"schema": "final-heldout-reference-verification-v1", "verified": True, "local_manifest_sha256": S.sha(PRIVATE), "readiness_sha256": S.sha(R.REPORT), "inventory_sha256": S.sha(R.PRIVATE), "reference_count": 94, "existing_verified": 41, "new_verified": 53, "new_policy_counts": counts, "reference_settings": P.RENDER_SETTINGS, "scope": "All 94 acquisition TIFFs, exact existing hashes or new camera output profile and source identities, complete 16-bit RGB strips, sRGB profile, RAW/TIFF orientation and capture subsecond metadata. Working-grid alignment is checked at pair preparation."})
+        publish_once(PRIVATE, {"schema": "final-heldout-qualified-references-v1", "readiness_sha256": S.sha(R.REPORT), "inventory_sha256": S.sha(R.PRIVATE), "rows": qualified})
+        publish_once(PUBLIC, {"schema": "final-heldout-reference-verification-v1", "verified": True, "local_manifest_sha256": S.sha(PRIVATE), "readiness_sha256": S.sha(R.REPORT), "inventory_sha256": S.sha(R.PRIVATE), "reference_count": 94, "existing_verified": 41, "new_verified": 53, "new_policy_counts": counts, "reference_settings": P.RENDER_SETTINGS, "scope": "All 94 acquisition TIFFs, exact existing hashes or new camera output profile and source identities, complete 16-bit RGB strips, sRGB profile, RAW/TIFF orientation and capture subsecond metadata. Working-grid alignment is checked at pair preparation."})
     return 1 if failed else 2 if install and missing else 0
 
 
