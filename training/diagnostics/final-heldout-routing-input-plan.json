@@ -1,0 +1,68 @@
+{
+  "schema": "final-heldout-routing-input-plan-v1",
+  "local_manifest_sha256": "c8a83642e3c1412ed87af41f048b49f119d70c0daff75f4f2c43df0710d96924",
+  "scope_version": "1adc0e029e3b86fdd0c5c588db6cf42913f3af7f6450bff3084bd49f263a1509",
+  "bindings": {
+    "training/prepare_finalheldout_routing_inputs.py": "a60d65a5e4b77e8ba881d243def64a6456d242a86a7462c1e1b330929e1a8795",
+    "training/diagnostics/final-heldout-routing-readiness.json": "1e6d38013b6f4f0ceb76dd9763fc72205fa7100a05cc048f7addc941370e1b1a",
+    "training/diagnostics/final-heldout-routing-readiness-plan.json": "0fb7e52674a3c8c592342afef7c96325b2fb90902cf41b932d5e0ee64ff93ab8",
+    "training/diagnostics/dr100-support-identity-routing-plan.json": "a2831e3fe9808236725aa680d9e8ea49fae877b1c45403445bd9ae02f9653451",
+    "training/diagnostics/dr100-support-identity-routing-verification.json": "f118259959a0e9f90ed195b6e9a3ec6eb326de347ba8169b12b2bcc72e67a0d7",
+    "training/diagnostics/dr100-independent-validation-verification.json": "c196ed2cebff4e535872f9d38d2099b6a5e50ab6acbe72998fe8b8b70d3d1246",
+    "training/diagnostics/dr100-independent-runtime-parity-verification.json": "ebcd63e22a30206919ebf8184cd4d81f0596adc9a68df910d808433ca5aa7d3b",
+    "scripts/export-finalheldout-routing-inputs.mjs": "ec1b9c0f78ff93ed8d4fd5086533a4974f60ff01cb9c53fffe1a4e8c9e2c461a",
+    "scripts/lib/decode-finalheldout-v2.mjs": "a16bff81465d5e2989f83e6bfb9136553390e877ce2fd4000e6a764143e03d1a",
+    "scripts/lib/decode-fjnrgb-profile-finalheldout.mjs": "dfcb839cfe3bd61610395dd0acf4f5af28442748b8313fe79f907f676944ec0a",
+    "scripts/lib/decode-provia-v2-research.mjs": "eae8b70d731384c430e0463704b0caf4e631369d9597deb5fda5a19c72617cdb",
+    "scripts/lib/decode-fjnrgb-profile-development.mjs": "759bdf54d093dac6f3bc872bb504497da6f5326249f185f4f0b82b82cee05ab9",
+    "scripts/lib/fjlrg-v2.mjs": "06c395ffaafd93b0c17a20db1eabc1ec34e2ce9d3167ea393db1f7f8199e76b9",
+    "scripts/lib/fjnrgb-profile.mjs": "c9e4fc9454bf269829b376560c59c7271154287a8995592d403e6c6c1f465bea",
+    "scripts/lib/raf-wb-coefficients.mjs": "5653e9e049e3fb2139909035f6b49cb830bfe9d6250397198370b09347481993",
+    "training/fjlrg_v2.py": "c2fc1d2d512cb63bd2f7a312af0965db3ac712de79d2f0ef9e00c0ec15806280",
+    "training/fjnrgb_profile.py": "b416fab4f1c41703cd45eddad4f1e5da40b70f988274dc85cc5edb3ad81e50f1",
+    "node_modules/libraw-wasm/dist/index.js": "3eb710aa5473c58c3b9dec74457b2ad2095d15b9a6df0056c96a3a011b720ca6",
+    "node_modules/libraw-wasm/dist/worker.js": "af074781439ddf9c47fcbd3b3f115049ab884fdf61ec49ab358f28a8c42a4d4c",
+    "node_modules/libraw-wasm/dist/libraw.js": "e23952fca5b268550af1f84619af5c0c035e5db3bde0e4d5a20300f1614a9487",
+    "node_modules/libraw-wasm/dist/libraw.wasm": "8947f7e668e488461c3e9defe7007583aa8477b4886aa603b36b407f2f0846ff"
+  },
+  "canary_case_ids": [
+    "final-021",
+    "final-048"
+  ],
+  "source_counts": {
+    "P": 92,
+    "W": 2
+  },
+  "source_text_equivalence_passed": true,
+  "evaluation_design": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "endpoint_fingerprints": {
+      "42/G": "7d5627032fbb2f79be314e6c43e217614157fe073f47ce2340dc349a99c3bbc9",
+      "42/neutral": "32924d40f1136430b1674bac94a8462c4a45a586f1e9a7fcb08a429e02c3e9c9",
+      "43/G": "7090dad30e844adbc695599794054c9ef3ec57b02181f6b22e86c180ddd9ae9e",
+      "43/neutral": "6b75ec47156484eaf7f689f9eeb584fe0c40c63094f8b034083ae56bd91cc3cc",
+      "44/G": "ae31ae80868e56c5a1aa291b4f8fe3b11898d3ca0424c1f679e5c2b3c8d68b94",
+      "44/neutral": "a51462db3596007a38e77de3a7c3521d3b394914607104d1c5d3ea977dfe86da"
+    },
+    "combined_counts": {
+      "G": 20,
+      "P": 92,
+      "W": 2
+    },
+    "comparison": "Same-seed supported G versus the frozen routed endpoint. G identity route is identical. Equal weight per scene per seed; 94 treated DR400 and 20 already evaluated identity DR100 scenes.",
+    "numeric_screen": {
+      "pooled_mean_dE00_delta_max": -0.25,
+      "each_seed_mean_dE00_delta_strict_max": 0.0,
+      "pooled_mean_scene_p95_delta_max": 0.0,
+      "treated_pooled_mean_dE00_delta_strict_max": 0.0,
+      "identity_each_seed_mean_dE00_delta_max": 0.1,
+      "zero_per_scene_linear_l1_regressions_vs_as_shot_identity": true
+    },
+    "limits": "Two single-session cohorts; W only two scenes; DR200 absent. No model selection, fitting, or release approval. Report P and W separately. Original release gate remains independently applicable."
+  },
+  "scope": "Source-only G, explicit as-shot control, N/W or N/P treatment and independent treatment repeat. No TIFF pixel reads or scoring in this stage."
+}
