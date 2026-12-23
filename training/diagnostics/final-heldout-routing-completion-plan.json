@@ -1,0 +1,105 @@
+{
+  "schema": "final-heldout-routing-completion-plan-v1",
+  "bindings": {
+    "training/run_finalheldout_routing_completion.py": "8a90a75a9369c82908073de14c15eecd261d12148394b0556a6483d30fabe050",
+    "training/diagnostics/final-heldout-routing-score-plan.json": "228931ed7807aa19d72650ac714163035483bacd83f301acdd6900852cca3821",
+    "training/run_finalheldout_routing_validation.py": "831e3898d527e732353efb7f2b2cae78074fe5c4a34dc37aef0acbcf21fa7021",
+    "training/diagnostics/final-heldout-geometry-readiness-plan.json": "a8c288f12f1563f0513f1f5b5a74615a86db8e691b6be33a7630b23718a45250",
+    "training/diagnostics/final-heldout-geometry-readiness.json": "b8b2a9a0cdc8cb91da3ebd45b2f35464d2627d5b75bdddc43af78e0f1a2518ae",
+    "training/diagnostics/final-heldout-runtime-parity-verification.json": "142c3498ef739b7c137268d33e89de3ec4babe0b1a0a2981614cec3181116fe4",
+    "training/diagnostics/final-heldout-routing-input-verification.json": "91228a9ac1b6638fa8de9a50c03a900e682e20cab58c0403827709b768a6ab33",
+    "training/diagnostics/final-heldout-reference-verification.json": "3d715b2e1b858d56b33a0aa7053a951f5fa8f184808158d295bfef802326c5b3",
+    "training/diagnostics/dr100-independent-validation-verification.json": "c196ed2cebff4e535872f9d38d2099b6a5e50ab6acbe72998fe8b8b70d3d1246",
+    "training/diagnostics/dr100-independent-validation-result.json": "e826ef130e8fb3aad6085fcd9705bcdb6e5df87ec6ea0e183af06472c05cf1f7"
+  },
+  "original_score_plan_sha256": "228931ed7807aa19d72650ac714163035483bacd83f301acdd6900852cca3821",
+  "local_prior_score_checkpoint_manifest_sha256": "bf575ad1d2dcd97e15300eaa14527721f2570e3519a760d8ded02572fe31ce06",
+  "local_geometry_manifest_sha256": "34a6fba7ffbb91a66713ab89db4767f3ff84e694e0d7a930afc006536edc1e11",
+  "original_case_count": 50,
+  "remaining_case_count": 44,
+  "geometry_groups": {
+    "5178x7752": {
+      "native_wh": [
+        5178,
+        7752
+      ],
+      "working_wh": [
+        1026,
+        1536
+      ],
+      "orientation": 8,
+      "source_window": [
+        0.0028968713789107765,
+        0.0015479876160990713,
+        0.9978756276554654,
+        0.9984520123839009
+      ],
+      "target_window": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "historical_anchor_count": 1
+    },
+    "5149x7728": {
+      "native_wh": [
+        5149,
+        7728
+      ],
+      "working_wh": [
+        1023,
+        1536
+      ],
+      "orientation": 8,
+      "source_window": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "target_window": [
+        0.0005822981366459627,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "historical_anchor_count": 1
+    }
+  },
+  "numeric_screen": {
+    "pooled_mean_dE00_delta_max": -0.25,
+    "each_seed_mean_dE00_delta_strict_max": 0.0,
+    "pooled_mean_scene_p95_delta_max": 0.0,
+    "treated_pooled_mean_dE00_delta_strict_max": 0.0,
+    "identity_each_seed_mean_dE00_delta_max": 0.1,
+    "zero_per_scene_linear_l1_regressions_vs_as_shot_identity": true
+  },
+  "endpoint_fingerprints": {
+    "42/G": "7d5627032fbb2f79be314e6c43e217614157fe073f47ce2340dc349a99c3bbc9",
+    "42/neutral": "32924d40f1136430b1674bac94a8462c4a45a586f1e9a7fcb08a429e02c3e9c9",
+    "43/G": "7090dad30e844adbc695599794054c9ef3ec57b02181f6b22e86c180ddd9ae9e",
+    "43/neutral": "6b75ec47156484eaf7f689f9eeb584fe0c40c63094f8b034083ae56bd91cc3cc",
+    "44/G": "ae31ae80868e56c5a1aa291b4f8fe3b11898d3ca0424c1f679e5c2b3c8d68b94",
+    "44/neutral": "a51462db3596007a38e77de3a7c3521d3b394914607104d1c5d3ea977dfe86da"
+  },
+  "coverage": {
+    "G": 20,
+    "P": 92,
+    "W": 2
+  },
+  "scope_limits": "Two single-session cohorts; W only two scenes; DR200 absent. No model selection, fitting, or release approval. Report P and W separately. Original release gate remains independently applicable.",
+  "primary_equivalence_tested": true,
+  "synthetic_geometry_checks_passed": true,
+  "original_canary_case_ids": [
+    "final-021",
+    "final-048"
+  ],
+  "alternate_geometry_canary_case_id": "final-062",
+  "metric_tolerances": {
+    "mean_dE00": 1e-05,
+    "p95_dE00": 0.0001,
+    "linear_l1_unclamped": 1e-07
+  },
+  "scope": "Metadata-only amendment after 50 completed case receipts and a native-dimension guard failure. Preserve all original score bytes; 19 remaining original-geometry and 25 alternate-geometry cases use the same frozen runtime-grid primary comparison and all endpoints/criteria. Geometry-specific source and target windows are a non-gating supplementary diagnostic. No interim saved score values were consulted when defining the amendment."
+}
