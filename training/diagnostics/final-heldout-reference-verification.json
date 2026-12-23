@@ -1,0 +1,35 @@
+{
+  "schema": "final-heldout-reference-verification-v1",
+  "verified": true,
+  "local_manifest_sha256": "d5bb4bb5c89ed036e4e6f8c896589de284a880ad1fa5d5efa847d13abb424742",
+  "readiness_sha256": "1e6d38013b6f4f0ceb76dd9763fc72205fa7100a05cc048f7addc941370e1b1a",
+  "inventory_sha256": "3f0a5598136b55a8268cab2d34aea94cff692d250d1c0456730da25dabf3b88b",
+  "reference_count": 94,
+  "existing_verified": 41,
+  "new_verified": 53,
+  "new_policy_counts": {
+    "P": 51,
+    "W": 2
+  },
+  "staging_rating_only_differences_verified": 2,
+  "reference_settings": {
+    "FilmMode": 0,
+    "DevelopmentDynamicRange": 100,
+    "ColorSpace": 1,
+    "HighlightTone": 0,
+    "ShadowTone": 0,
+    "Saturation": 0,
+    "Sharpness": 3,
+    "ColorChromeEffect": 0,
+    "ColorChromeFXBlue": 0,
+    "NoiseReduction": 0,
+    "Clarity": 0,
+    "GrainEffectRoughness": 0,
+    "GrainEffectSize": 0,
+    "WBFineTune": [
+      0,
+      0
+    ]
+  },
+  "scope": "All 94 acquisition TIFFs, exact existing hashes or new camera output profile and source identities, complete 16-bit RGB strips, sRGB profile, RAW/TIFF orientation and capture subsecond metadata. A staging copy may differ solely in one bounded XMP star-rating digit, proved by exact whole-file normalized SHA-256 against the immutable original. Working-grid alignment is checked at pair preparation."
+}
