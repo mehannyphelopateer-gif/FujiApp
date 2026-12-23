@@ -1,0 +1,91 @@
+{
+  "schema": "final-heldout-routing-score-plan-v1",
+  "bindings": {
+    "training/run_finalheldout_routing_validation.py": "831e3898d527e732353efb7f2b2cae78074fe5c4a34dc37aef0acbcf21fa7021",
+    "training/prepare_finalheldout_routing_inputs.py": "52b13fd316084173ad925e1caed0bf37c8bf04e1bbb4b35e4e57758e0766869c",
+    "training/diagnostics/final-heldout-routing-input-plan.json": "057da639e4d79fe849c59935d49efdd5c2cb309dd05442c47d04d6fba0d06ad8",
+    "training/diagnostics/final-heldout-routing-input-verification.json": "91228a9ac1b6638fa8de9a50c03a900e682e20cab58c0403827709b768a6ab33",
+    "training/diagnostics/final-heldout-reference-verification.json": "3d715b2e1b858d56b33a0aa7053a951f5fa8f184808158d295bfef802326c5b3",
+    "training/diagnostics/dr100-support-identity-routing-plan.json": "a2831e3fe9808236725aa680d9e8ea49fae877b1c45403445bd9ae02f9653451",
+    "training/diagnostics/dr100-support-identity-routing-verification.json": "f118259959a0e9f90ed195b6e9a3ec6eb326de347ba8169b12b2bcc72e67a0d7",
+    "training/diagnostics/dr100-support-study-execution.json": "25a820e70bcc57d85e3a3fa6268e6004884bae9f85f995cefde6a681bb58be3e",
+    "training/diagnostics/dr100-support-study-design.json": "02c6ce3bae2246a2aee13861a9a288e987ae4a3fbe89bcc5ad3d31ebc7cca43e",
+    "training/diagnostics/dr100-independent-validation-result.json": "e826ef130e8fb3aad6085fcd9705bcdb6e5df87ec6ea0e183af06472c05cf1f7",
+    "training/diagnostics/dr100-independent-validation-verification.json": "c196ed2cebff4e535872f9d38d2099b6a5e50ab6acbe72998fe8b8b70d3d1246",
+    "training/diagnostics/dr100-candidate-reference-alignment-and-clearance.json": "68dbb2e21df39a0a09e1586db1dbe3c020ecf2edff9a1e7b4877114fce2df3d1",
+    "training/verify_finalheldout_references.py": "c76e2a11527f69c4320e8f74d9cc7b6c7b2fe6fb9a5f79b8413e6fbc8e5bdc31",
+    "training/run_dr100_independent_validation.py": "b269e5f4b897a577c1c200282e318a6782010ef4c74ee27b50efd685eb286a6f",
+    "training/geometry_registration_metrics.py": "f2728a6aa72c13a9a1393b5af595da4ff0c59f2f85dec37b2dfa70a51f52ba3d",
+    "training/diagnose_common_geometry.py": "43abe69f8e5e4cde1a09202b66bf3511589d489cdbc197aa44e84593eeac46f8",
+    "training/target_tiff.py": "58c8742603373081391e4d2613d05ff8b29dfdd7e9264c0a09caf07668095e52",
+    "training/provia_color_pilot.py": "828d629201ef141c1e199a3eb3702d28f9c95cc5a2f4dae9b342c247c7fa9bf9",
+    "training/color_metrics.py": "c8a797a0804811740409738fa55eb51ecd3d3f7aab865a04dfe76c5db1984ca6",
+    "training/neutral_wb_study_data.py": "dd122a721a73563346b314254ba02da9cbecafeecbd8a084057e61336d8307d5",
+    "training/matched_gamma_data.py": "216e080f0a3a11bc397ba2ee73cbd5d47bbe3615828b5d7dd8ba130c3e1b16c3",
+    "training/run_dr100_support_study.py": "7bca31479379687181c136e45f5386d226c98eb70f2d894a17e338287a12f99b",
+    "training/model.py": "88265512b07bda8378306b47b42dde7f0c9f72e6b8eb8ea5c28904b907342072",
+    "training/fjlrg_v2.py": "c2fc1d2d512cb63bd2f7a312af0965db3ac712de79d2f0ef9e00c0ec15806280",
+    "training/fjnrgb_profile.py": "b416fab4f1c41703cd45eddad4f1e5da40b70f988274dc85cc5edb3ad81e50f1"
+  },
+  "input_plan_sha256": "057da639e4d79fe849c59935d49efdd5c2cb309dd05442c47d04d6fba0d06ad8",
+  "local_input_proof_sha256": "096d934d6b913af22645bb84181c32fc9aa82b19714621a8844064a7a75ecad0",
+  "local_reference_manifest_sha256": "d5bb4bb5c89ed036e4e6f8c896589de284a880ad1fa5d5efa847d13abb424742",
+  "endpoint_fingerprints": {
+    "42/G": "7d5627032fbb2f79be314e6c43e217614157fe073f47ce2340dc349a99c3bbc9",
+    "42/neutral": "32924d40f1136430b1674bac94a8462c4a45a586f1e9a7fcb08a429e02c3e9c9",
+    "43/G": "7090dad30e844adbc695599794054c9ef3ec57b02181f6b22e86c180ddd9ae9e",
+    "43/neutral": "6b75ec47156484eaf7f689f9eeb584fe0c40c63094f8b034083ae56bd91cc3cc",
+    "44/G": "ae31ae80868e56c5a1aa291b4f8fe3b11898d3ca0424c1f679e5c2b3c8d68b94",
+    "44/neutral": "a51462db3596007a38e77de3a7c3521d3b394914607104d1c5d3ea977dfe86da"
+  },
+  "cpu_threads": 6,
+  "numeric_screen": {
+    "pooled_mean_dE00_delta_max": -0.25,
+    "each_seed_mean_dE00_delta_strict_max": 0.0,
+    "pooled_mean_scene_p95_delta_max": 0.0,
+    "treated_pooled_mean_dE00_delta_strict_max": 0.0,
+    "identity_each_seed_mean_dE00_delta_max": 0.1,
+    "zero_per_scene_linear_l1_regressions_vs_as_shot_identity": true
+  },
+  "canary_case_ids": [
+    "final-021",
+    "final-048"
+  ],
+  "metric_tolerances": {
+    "mean_dE00": 1e-05,
+    "p95_dE00": 0.0001,
+    "linear_l1_unclamped": 1e-07
+  },
+  "geometry": {
+    "primary": "Existing oriented linear area resize to the full historical working grid. Source and both model predictions retain the runtime grid; no per-scene warp.",
+    "sensitivity": "For matching portrait geometry only, apply the already documented fixed historical source window to both predictions and raw identity after inference, then compare to the same target. This is a paired spatial sensitivity measurement; no fitted alignment or model input change.",
+    "expected_native_wh": [
+      5178,
+      7752
+    ],
+    "working_wh": [
+      1026,
+      1536
+    ],
+    "tiff_orientation": 8,
+    "fixed_source_window": [
+      0.0028968713789107765,
+      0.0015479876160990713,
+      0.9978756276554654,
+      0.9984520123839009
+    ],
+    "diagnostic_thresholds": {
+      "minimum_usable_tiles": 6,
+      "maximum_median_abs_dx": 0.5,
+      "maximum_median_abs_dy": 0.5,
+      "maximum_p95_shift_norm": 1
+    }
+  },
+  "coverage": {
+    "G": 20,
+    "P": 92,
+    "W": 2
+  },
+  "scope_limits": "Two single-session cohorts; W only two scenes; DR200 absent. No model selection, fitting, or release approval. Report P and W separately. Original release gate remains independently applicable.",
+  "verification": "Independent stored score arithmetic and one metadata-selected case of each treated branch per paired seed."
+}
