@@ -1,0 +1,81 @@
+{
+  "schema": "dr100-independent-runtime-parity-verification-v1",
+  "verified": true,
+  "plan_sha256": "4aa3e93e07dcc33a082ee80dc0f55c470dfada80031bbc551bfa0b157ec011e4",
+  "numeric_report_sha256": "e826ef130e8fb3aad6085fcd9705bcdb6e5df87ec6ea0e183af06472c05cf1f7",
+  "per_seed": {
+    "42": {
+      "native": {
+        "cases": 23,
+        "max_abs": 2.562999725341797e-06,
+        "max_mean_abs": 8.938191342622304e-08
+      },
+      "browser": {
+        "wasm": {
+          "cases": 23,
+          "max_abs": 2.2649765014648438e-06,
+          "max_mean_abs": 8.94383062500922e-08
+        },
+        "webgpu": {
+          "cases": 23,
+          "max_abs": 1.1920928955078125e-06,
+          "max_mean_abs": 9.095399935540043e-08
+        }
+      },
+      "local_native_report_sha256": "7d0b5ddbc5bb59dac65e77bd3362b9e1ac15c2df78d4f030420b7a936a14d3d6",
+      "local_browser_report_sha256": "5f10707a732738d269b031e7965d50469d6e6e7ad04591d1d305bb57fe89aeb6"
+    },
+    "43": {
+      "native": {
+        "cases": 23,
+        "max_abs": 9.5367431640625e-07,
+        "max_mean_abs": 9.222696917277062e-08
+      },
+      "browser": {
+        "wasm": {
+          "cases": 23,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 9.293433848419528e-08
+        },
+        "webgpu": {
+          "cases": 23,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 1.117559505012114e-07
+        }
+      },
+      "local_native_report_sha256": "9634af8c7513d616f8b4311313904a21923a916144e2b2c7e1849d689d5dc8af",
+      "local_browser_report_sha256": "52defaf884aaf5976db0b9a929460fc1719e16840961f93c2ba7970f362a1d54"
+    },
+    "44": {
+      "native": {
+        "cases": 23,
+        "max_abs": 9.5367431640625e-07,
+        "max_mean_abs": 8.485643832045753e-08
+      },
+      "browser": {
+        "wasm": {
+          "cases": 23,
+          "max_abs": 1.430511474609375e-06,
+          "max_mean_abs": 9.515734482215607e-08
+        },
+        "webgpu": {
+          "cases": 23,
+          "max_abs": 9.5367431640625e-07,
+          "max_mean_abs": 9.59848806159647e-08
+        }
+      },
+      "local_native_report_sha256": "5df1562957e170bc1e1abd9a476526f776475531b97028bb565377595bd49acc",
+      "local_browser_report_sha256": "6c4fe91dff7594706752a37db2afec0f2dcc13734c5b4216e71f4db494e6aa74"
+    }
+  },
+  "native_tolerances": {
+    "max_abs": 0.0001,
+    "mean_abs": 1e-05
+  },
+  "browser_tolerances": {
+    "max_abs": 0.0005,
+    "mean_abs": 5e-05
+  },
+  "real_heldout_cases_per_seed": 20,
+  "scope": "All three supported G endpoints, all 20 held-out DR100 inputs and three synthetic DR plane checks; local isolated export, no actual app change or model selection. Treated-branch runtime parity remains separate."
+}
