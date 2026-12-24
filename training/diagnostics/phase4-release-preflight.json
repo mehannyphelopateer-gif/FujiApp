@@ -1,0 +1,337 @@
+{
+  "status": "metadata rehearsal only; fresh holdout missing",
+  "parent": "d416942f282ec8d1fbe65fad6ad6a4e3c30d612d7938cc6052bc364885b018d0",
+  "design": "02c6ce3bae2246a2aee13861a9a288e987ae4a3fbe89bcc5ad3d31ebc7cca43e",
+  "alignment": "09356b8e23c1933bb6313485cffd58eed45786e7f56669f9e72e2511610262e6",
+  "full_replays": {
+    "42": "2ec78d4326622b54f2bdaa2b45df7745825581c2d183b6cd5d08ab8d6e5119b6",
+    "43": "e04bbce609f1afcbff13856ee6e3f6eebadcd63ee639e59e0705b9dfaf533391",
+    "44": "6b4e5602c58ad4b0248ca80ad6f93e6922bd70fc8545a8fc7fae14b20eeda480"
+  },
+  "selected_seed": null,
+  "normal_auto": [
+    {
+      "dr": 200,
+      "red": -1,
+      "blue": -5,
+      "session": 0,
+      "count": 3
+    },
+    {
+      "dr": 200,
+      "red": -1,
+      "blue": -5,
+      "session": 1,
+      "count": 2
+    },
+    {
+      "dr": 200,
+      "red": -1,
+      "blue": -5,
+      "session": 3,
+      "count": 1
+    },
+    {
+      "dr": 200,
+      "red": -1,
+      "blue": -5,
+      "session": 8,
+      "count": 5
+    },
+    {
+      "dr": 200,
+      "red": -1,
+      "blue": -5,
+      "session": 11,
+      "count": 4
+    },
+    {
+      "dr": 200,
+      "red": 3,
+      "blue": -4,
+      "session": 3,
+      "count": 1
+    },
+    {
+      "dr": 200,
+      "red": 3,
+      "blue": -4,
+      "session": 8,
+      "count": 2
+    },
+    {
+      "dr": 200,
+      "red": 3,
+      "blue": -4,
+      "session": 11,
+      "count": 12
+    },
+    {
+      "dr": 200,
+      "red": 3,
+      "blue": -4,
+      "session": 13,
+      "count": 1
+    },
+    {
+      "dr": 200,
+      "red": 3,
+      "blue": -2,
+      "session": 3,
+      "count": 1
+    },
+    {
+      "dr": 400,
+      "red": 4,
+      "blue": -5,
+      "session": 8,
+      "count": 3
+    },
+    {
+      "dr": 400,
+      "red": 4,
+      "blue": -5,
+      "session": 11,
+      "count": 13
+    },
+    {
+      "dr": 400,
+      "red": 4,
+      "blue": -5,
+      "session": 13,
+      "count": 115
+    },
+    {
+      "dr": 400,
+      "red": 5,
+      "blue": -6,
+      "session": 1,
+      "count": 1
+    },
+    {
+      "dr": 400,
+      "red": 5,
+      "blue": -6,
+      "session": 2,
+      "count": 5
+    },
+    {
+      "dr": 400,
+      "red": 5,
+      "blue": -6,
+      "session": 3,
+      "count": 27
+    },
+    {
+      "dr": 400,
+      "red": 5,
+      "blue": -6,
+      "session": 8,
+      "count": 6
+    },
+    {
+      "dr": 400,
+      "red": 5,
+      "blue": -6,
+      "session": 11,
+      "count": 77
+    },
+    {
+      "dr": 400,
+      "red": 5,
+      "blue": -6,
+      "session": 13,
+      "count": 9
+    }
+  ],
+  "scenes": 464,
+  "updates_per_seed": 72800,
+  "folds": [
+    {
+      "session": 0,
+      "route": "neutral",
+      "held": 3,
+      "counts": {
+        "200/W": 3
+      },
+      "profile_sessions": [
+        3,
+        8,
+        11
+      ],
+      "slots_per_epoch": 452,
+      "updates": 9040,
+      "order_sha256": {
+        "42": "02ae7199401f1d6f9232ed9626f96a5507af1595950b70862a4bb8eb296c6a2d",
+        "43": "6ad51964eaffbfafdb71d228e031d4721a1c1a70af70f35d3b297050507c946d",
+        "44": "5087899165a4e916941b873080158392b6ce2074d182694e341e60ee0dd1b52b"
+      }
+    },
+    {
+      "session": 1,
+      "route": "neutral",
+      "held": 3,
+      "counts": {
+        "200/W": 2,
+        "400/W": 1
+      },
+      "profile_sessions": [
+        3,
+        8,
+        11
+      ],
+      "slots_per_epoch": 452,
+      "updates": 9040,
+      "order_sha256": {
+        "42": "d1c64dc259bad867e142d4a827cd7f9bd6b098383620cfacd3a76154dd641de8",
+        "43": "0901e51dae88b9a9c43bd1628afc99f5a7b88fe1d8cb648f35673294145fe70c",
+        "44": "7a954ae7e0ea0cc4f089b7221fd665c391bb66e9ab5fdc860c2948a0012a84a5"
+      }
+    },
+    {
+      "session": 2,
+      "route": "neutral",
+      "held": 5,
+      "counts": {
+        "400/W": 5
+      },
+      "profile_sessions": [
+        3,
+        8,
+        11
+      ],
+      "slots_per_epoch": 450,
+      "updates": 9000,
+      "order_sha256": {
+        "42": "1b97a8d7896bd9b337dd8743974d2dc0227beb58c91b33a9a167481db6b7f4f0",
+        "43": "a623b59de5a0842be196b4d4b84d27c04162dc148e62e0d2de633ba53701221e",
+        "44": "8c99c685ad100c06c74f5507b39f7f610e355ba77663ecaa4d1355b47e600e6b"
+      }
+    },
+    {
+      "session": 3,
+      "route": "neutral",
+      "held": 48,
+      "counts": {
+        "200/W": 3,
+        "400/P": 18,
+        "400/W": 27
+      },
+      "profile_sessions": [
+        8,
+        11
+      ],
+      "slots_per_epoch": 407,
+      "updates": 8140,
+      "order_sha256": {
+        "42": "3d876280c5b2e4ef67af7bbcf18354d249fe776bb6303e16c1d21108de202547",
+        "43": "f4c77a4bd4830b3b3b67debd32022edbd4a227af34485b4921493cc78ade3e8a",
+        "44": "ad83a03599bf35eab65446bf658d93fc415da9834770f3c316f30bcadc19ac80"
+      }
+    },
+    {
+      "session": 8,
+      "route": "neutral",
+      "held": 122,
+      "counts": {
+        "200/W": 7,
+        "400/P": 106,
+        "400/W": 9
+      },
+      "profile_sessions": [
+        3,
+        11
+      ],
+      "slots_per_epoch": 333,
+      "updates": 6660,
+      "order_sha256": {
+        "42": "e20107c8838885100b73690c7dce8e9284f0ae2daea878b22269d28ec4ebe70a",
+        "43": "88bc5d790a5fa4a44ce89fc7fbe28c492e9b94191aa125eb0e843d45b8ce8b38",
+        "44": "c50a0f2d0ad4585fa5ac1745b01acb6d570a73f42a8c605ee9d455c07532fb99"
+      }
+    },
+    {
+      "session": 11,
+      "route": "neutral",
+      "held": 127,
+      "counts": {
+        "200/W": 16,
+        "400/P": 21,
+        "400/W": 90
+      },
+      "profile_sessions": [
+        3,
+        8
+      ],
+      "slots_per_epoch": 328,
+      "updates": 6560,
+      "order_sha256": {
+        "42": "052eaba746783be768177b105aaaafdc5ecfdac8a64b9a7e7680564e9d395b63",
+        "43": "b93738a6952e3e098dc31056b9d81ad30ca7d5e492c1a2f9c9bf3ae46603857f",
+        "44": "08b25225b6793801885f7578a25e398526f172ec142ef9488aa20e4202214b82"
+      }
+    },
+    {
+      "session": 13,
+      "route": "neutral",
+      "held": 146,
+      "counts": {
+        "200/W": 1,
+        "400/P": 21,
+        "400/W": 124
+      },
+      "profile_sessions": [
+        3,
+        8,
+        11
+      ],
+      "slots_per_epoch": 309,
+      "updates": 6180,
+      "order_sha256": {
+        "42": "b84ffffdaf0da2bea6bef4d9a7e12e007b77c37fecffcd98a6dd884afecc4115",
+        "43": "f285bd33fa94084c00060dd88490c766f9ef68620f65627a5d300e9e608f5f8e",
+        "44": "ee12e5ad5a0aa9de286db1a792f98fdf6ff1fc1ce7eeee13ba869e3adbf10877"
+      }
+    },
+    {
+      "session": 15,
+      "route": "G",
+      "held": 1,
+      "counts": {
+        "200/G": 1
+      },
+      "profile_sessions": [
+        3,
+        8,
+        11
+      ],
+      "slots_per_epoch": 454,
+      "updates": 9080,
+      "order_sha256": {
+        "42": "b832abc6b6cf764d85cd19feb531407eaaafebf55a400c2161045b5c196eb6ac",
+        "43": "893073acc68748d379f1567258d89b227d41a41c22842f822368ba019df3ed6a",
+        "44": "b9249360a249e332dbcf247be65eeaaee311ca107f083dcf2ddb990c62e71174"
+      }
+    },
+    {
+      "session": "support",
+      "route": "G",
+      "held": 9,
+      "counts": {
+        "100/G": 9
+      },
+      "profile_sessions": [
+        3,
+        8,
+        11
+      ],
+      "slots_per_epoch": 455,
+      "updates": 9100,
+      "order_sha256": {
+        "42": "327b381b011ec55698d904879e4819355878763c5961afe923a9d1c47426e987",
+        "43": "7356bb6ab5f0badbe8daaf75ffd9be9573fbb4c79748cf69f62b64efcfdfdc54",
+        "44": "8dc05854666fd109970b94e1c0ffb9f6bdfc23a7fe3ce8cb8badd82892017621"
+      }
+    }
+  ]
+}
