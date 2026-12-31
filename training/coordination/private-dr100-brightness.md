@@ -124,3 +124,28 @@ d=training/checkpoints/private-fuji/brightness
 node "$d/build.mjs" --auto-exposure
 (cd "$d" && node test.mjs --auto-exposure && python3 edits_gallery.py --auto-exposure && node verify.mjs --auto-exposure)
 ```
+
+## Automatic shadow lift
+
+The private `--shadows` mode keeps the previous frame meter. For metered lift s, pixel luminance Y and middle gray g = 0.18, apply min(0.5, s × (1 + (2g / (g + Y))²)) stops through the existing peak RGB shoulder. At middle gray this doubles the metered lift up to the cap. Darker tones receive more lift and bright tones approach the previous output. Zero preserves the original buffer. The meter and curve complete before the reference loads. The manual edit is only used for scoring and gallery comparison.
+
+We explored shadow strengths and falloff on subsamples of these same development photos before the full private browser run. The nine fit pairs previously produced zero metered lift. They cannot validate the new behavior. New scenes, particularly intentionally dark ones, remain untested.
+
+| Photo | Previous automatic luminance MAE | Shadow lift luminance MAE |
+|---|---:|---:|
+| 1 | .017802 | .013990 |
+| 3 | .025361 | .025004 |
+| 6 | .013502 | .012939 |
+| 7 | .016187 | .015647 |
+
+For photo 1 the manual edit scored .014107. The small brightness advantage survived 8-bit PNG export (.014014 vs .014130). Automatic RGB L1 improved from .038391 to .031947, still above the manual .030813. The comparison measures per-pixel luminance error and does not imply visually identical output.
+
+After the manual and automatic replays, run from the repository root. Open `Shadows.html` in the private folder for the comparison.
+
+```sh
+node --experimental-strip-types --test training/private-dr100/test-exposure.mjs
+python3 training/prepare_private_dr100.py
+d=training/checkpoints/private-fuji/brightness
+node "$d/build.mjs" --shadows
+(cd "$d" && node test.mjs --shadows && python3 edits_gallery.py --shadows && node verify.mjs --shadows)
+```

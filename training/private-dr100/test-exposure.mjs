@@ -47,3 +47,37 @@ test('automatic lift follows exposure and confidence continuously',()=>{
  assert.throws(()=>meter(.1,1))
  assert.throws(()=>autoStops(raw,model,1/3))
 })
+
+test('shadow lift is monotone, hue preserving and bounded by half a stop',()=>{
+ assert.equal(expose(raw,0,true),raw)
+ const limit=expose(raw,.5).data
+ for(const stops of [.01,.1,.2,.4,.5]){
+  const lifted=expose(raw,stops,true).data
+  const prior=expose(raw,stops).data
+  assert.equal(lifted[0],0)
+  assert.equal(lifted[256],1)
+  for(let i=1;i<257;i++){
+   assert.ok(lifted[i]>lifted[i-1])
+   assert.ok(lifted[i]>=prior[i] && lifted[i]<=limit[i])
+   assert.equal(lifted[i+257],lifted[i]/2)
+   assert.equal(lifted[i+514],lifted[i]/4)
+  }
+ }
+})
+
+test('metering stays stable after small crops and near the gray boundary',()=>{
+ function render(width,offset=0){
+  const data=Float32Array.from({length:width*3},(_,i)=>.04+.16*((i%width)+offset)/1000)
+  const input={width,height:1,data}
+  const prediction={...input,data:data.map(v=>v*1.1)}
+  return expose(input,autoStops(input,prediction,1/3),true).data
+ }
+ const full=render(1000),crop=render(980,10)
+ for(let i=0;i<980;i++)assert.ok(Math.abs(full[i+10]-crop[i])<1e-6)
+ const gray=v=>({width:1,height:1,data:Float32Array.of(v,v,v)})
+ for(const value of [0,.001,.17999,.18,.9]){
+  const frame=gray(value)
+  const result=expose(frame,autoStops(frame,gray(.95),1/3),true)
+  assert.ok(Math.abs(result.data[0]-value)<.0005)
+ }
+})

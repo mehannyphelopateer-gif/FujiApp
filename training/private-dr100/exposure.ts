@@ -1,8 +1,8 @@
 import type { LinearFrame } from '@/lib/raw/round11Processor'
 
-// A manual adjustment after the DR100 automatic preview. Map peak RGB through
+// Map peak RGB through
 // a smooth shoulder, scaling the other channels together to preserve hue.
-export function expose(frame: LinearFrame, stops: number): LinearFrame {
+export function expose(frame: LinearFrame, stops: number, shadows = false): LinearFrame {
   if (!Number.isFinite(stops) || Math.abs(stops) > 1) throw Error('Invalid exposure')
   if (stops === 0) return frame
   const {width, height, data} = frame
@@ -12,7 +12,16 @@ export function expose(frame: LinearFrame, stops: number): LinearFrame {
   const gain = 2 ** stops
   for (let i=0; i<n; i++) {
     const peak = Math.max(data[i], data[i+n], data[i+2*n])
-    const scale = gain / (1 + (gain-1)*peak)
+    let local = gain
+    if (shadows) {
+      // Add another metered stop fraction at middle gray. Fade toward
+      // highlights and bound the total lift even in the deepest shadows.
+      const gray = .18
+      const y = .2126*data[i] + .7152*data[i+n] + .0722*data[i+2*n]
+      const falloff = (2*gray / (gray + Math.max(0,y))) ** 2
+      local = 2 ** Math.min(.5, stops * (1 + falloff))
+    }
+    const scale = local / (1 + (local-1)*peak)
     out[i] = data[i]*scale
     out[i+n] = data[i+n]*scale
     out[i+2*n] = data[i+2*n]*scale
