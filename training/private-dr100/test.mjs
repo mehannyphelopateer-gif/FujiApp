@@ -3,16 +3,17 @@ import {createServer} from 'node:http'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {extname} from 'node:path'
 import assert from 'node:assert/strict'
-const adaptive=process.argv.includes('--adaptive')
+const edits=process.argv.includes('--edits')
+const adaptive=edits || process.argv.includes('--adaptive')
 const plain=process.argv.includes('--source-color')
-const output=adaptive?'adaptive':plain?'corrected':'browser'
+const output=edits?'edits':adaptive?'adaptive':plain?'corrected':'browser'
 const cases=JSON.parse(await readFile('cases.json'))
 const mime={'.js':'application/javascript','.mjs':'application/javascript','.html':'text/html','.css':'text/css','.wasm':'application/wasm'}
 const server=createServer(async(req,res)=>{
  try{
  const p=req.url==='/'?'/index.html':req.url
  if(req.headers.host!==server.address().address+':'+server.address().port||!/^\/(?:index\.html|assets\/[\w.-]+|fixtures\/(?:[0-9]|1[0-4])-(input|target)\.bin)$/.test(p))throw Error()
- const b=await readFile((p.startsWith('/fixtures/')?'.':(adaptive?'adaptive-site':plain?'corrected-site':'site'))+p)
+ const b=await readFile((p.startsWith('/fixtures/')?'.':(edits?'edits-site':adaptive?'adaptive-site':plain?'corrected-site':'site'))+p)
  res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream','Cache-Control':'no-store','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'"})
  res.end(b)
  }catch{res.writeHead(404);res.end()}
@@ -37,9 +38,28 @@ try{
  await page.waitForFunction(i=>document.querySelector('main [role=status]')?.textContent.startsWith('Failed')||JSON.parse(document.querySelector('[data-stats]')?.dataset.stats||'{}').i===i,i,{timeout:120000})
  const status=await page.locator('main [role=status]').textContent()
  if(status.startsWith('Failed'))throw Error(status)
+ const slider=page.getByRole('slider')
+ if(edits){
+  assert.equal(await slider.count(),c.dr===100?1:0)
+  if(!i){
+   assert.equal(await slider.inputValue(),'0')
+   for(let step=0;step<6;step++)await slider.press('ArrowRight')
+   assert.equal(Number(await slider.inputValue()),0.30)
+  }
+ }
  const stats=JSON.parse(await page.locator('[data-stats]').getAttribute('data-stats'))
  console.log(i,stats)
- if(adaptive){
+ if(edits){
+  assert.ok(Math.abs(stats.beforeY-ref[i].after.luma)<1e-6)
+  assert.equal(stats.stops,i===0?0.30:0)
+  if(i===0){
+   assert.ok(stats.afterY<=stats.neuralY && stats.current<stats.old)
+   assert.ok(Math.abs(stats.neuralY-0.01836232835)<1e-6)
+  }else{
+   assert.equal(stats.beforeY,stats.afterY)
+   assert.equal(stats.old,stats.current)
+  }
+ } else if(adaptive){
   const {before,after,weight,same}=ref[i]
   assert.ok(Math.abs(stats.old-before.l1)<1e-6 && Math.abs(stats.current-after.l1)<1e-6)
   assert.ok(Math.abs(stats.beforeY-before.luma)<1e-6 && Math.abs(stats.afterY-after.luma)<1e-6)
@@ -59,6 +79,12 @@ try{
  assert.ok(data.length>50000)
  await writeFile(output+'/'+i+'-'+j+'.png',Buffer.from(data,'base64'))
  }
+ if(edits){
+  const prior=await readFile('adaptive/'+i+'-1.png')
+  for(const j of (i===0?[0]:[0,1])){
+   assert.ok(prior.equals(await readFile(output+'/'+i+'-'+j+'.png')), 'Automatic PNG changed for photo '+(i+1))
+  }
+ }
  if(adaptive && ref[i].same){
   assert.deepEqual(await readFile(output+'/'+i+'-0.png'),await readFile(output+'/'+i+'-1.png'))
   if(c.dr===100)assert.deepEqual(await readFile(output+'/'+i+'-1.png'),await readFile('corrected/'+i+'-1.png'))
@@ -72,6 +98,21 @@ try{
  await page.screenshot({path:output+'/'+i+'.png'})
  results.push({...c,...stats})
  await writeFile(output+'.json',JSON.stringify({results,external},null,2))
+ }
+ if(edits){
+  await page.reload()
+  await page.getByRole('button',{name:/^1 · DR/}).click()
+  const slider=page.getByRole('slider')
+  await slider.waitFor({timeout:120000})
+  assert.equal(Number(await slider.inputValue()),.30)
+  const panel=page.locator('[data-stats]')
+  const readStats=async()=>JSON.parse(await panel.getAttribute('data-stats'))
+  assert.ok((await readStats()).afterY<=results[0].neuralY)
+  await page.getByRole('button',{name:'Reset to automatic'}).click()
+  assert.equal((await readStats()).afterY,results[0].beforeY)
+  for(let step=0;step<6;step++)await slider.press('ArrowRight')
+  assert.equal((await readStats()).afterY,results[0].afterY)
+  console.log('Reload, reset, and reapply passed')
  }
  assert.deepEqual(external,[])
 }finally{await browser.close();server.close()}

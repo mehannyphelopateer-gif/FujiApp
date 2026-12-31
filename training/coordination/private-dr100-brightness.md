@@ -71,3 +71,29 @@ node "$d/build.mjs" --adaptive
 ```
 
 Open `Adaptive.html` in that directory to compare the two curves or switch to the earlier comparisons. Only prepared frames were tested. This requires running three models per photo and is not a release candidate.
+
+## Manual photo 1 edit
+
+The private exposure control operates on the adaptive result. For a slider setting e in stops, gain g is 2^e. For each pixel with peak RGB value p it scales all channels by g / (1 + (g − 1)p). This gradually reduces the lift toward white. Reset returns the original frame. The slider is available on all of the private DR100 G examples. It saves the value by decoded frame digest and dimensions in local browser storage for that origin. The exported gallery retains the renders when the temporary test browser closes.
+
+I chose +0.30 stops for photo 1 after comparing exposure settings against its known Fuji reference. The setting is applied via the private app slider. There is no automatic photo-specific rule. The model and its automatic scores stay unchanged.
+
+| Photo 1 | Linear luminance MAE | Linear RGB L1 | Mean ΔE00 |
+|---|---:|---:|---:|
+| Original three-model neural average | .018362 | .032755 | 4.735 |
+| Automatic adaptive correction | .022877 | .043770 | 5.517 |
+| Manual exposure edit | .014107 | .030813 | 4.512 |
+
+Luminance MAE on the decoded 8-bit preview PNGs was .018351, .022890 and .014130 respectively. The manual edit improves mean brightness accuracy but slightly increases the highlight contribution to absolute luminance error versus adaptive (.000567 to .000648). It remains below the original neural highlight contribution (.001403).
+
+After the adaptive replay above, stage the latest scripts and run from the repository root.
+
+```sh
+node --experimental-strip-types --test training/private-dr100/test-exposure.mjs
+python3 training/prepare_private_dr100.py
+d=training/checkpoints/private-fuji/brightness
+node "$d/build.mjs" --edits
+(cd "$d" && node test.mjs --edits && python3 edits_gallery.py && node verify.mjs --edits)
+```
+
+Open `Exposure.html` to compare the edited preview with either baseline and Fuji. The browser test checks all prior automatic PNGs, rejects changes on the other fourteen frames and exercises reload, reset and reapplication. The edit is specific to this development example and provides no evidence of generalization.

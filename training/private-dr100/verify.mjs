@@ -1,12 +1,13 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
+const edits=process.argv.includes('--edits')
 const adaptive=process.argv.includes('--adaptive')
 const browser=await chromium.launch()
 try {
  const p=await browser.newPage()
- await p.goto(new URL(adaptive?'Adaptive.html':'FujiApp.html',import.meta.url).href)
- assert.match(await p.locator('strong').innerText(),adaptive?/Photo 1 /:/Photo 9 /)
- for(const mode of (adaptive?['adaptive','plain','new']:['plain','new'])){
+ await p.goto(new URL(edits?'Exposure.html':adaptive?'Adaptive.html':'FujiApp.html',import.meta.url).href)
+ assert.match(await p.locator('strong').innerText(),(edits||adaptive)?/Photo 1 /:/Photo 9 /)
+ for(const mode of (edits?['neural','auto']:adaptive?['adaptive','plain','new']:['plain','new'])){
   await p.locator('nav button').first().click()
   await p.locator('select').selectOption(mode)
   for(let i=0;i<15;i++){
