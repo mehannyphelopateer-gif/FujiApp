@@ -97,3 +97,30 @@ node "$d/build.mjs" --edits
 ```
 
 Open `Exposure.html` to compare the edited preview with either baseline and Fuji. The browser test checks all prior automatic PNGs, rejects changes on the other fourteen frames and exercises reload, reset and reapplication. The edit is specific to this development example and provides no evidence of generalization.
+
+## Automatic exposure in the private app
+
+The private build with `--auto-exposure` meters the mean linear luminance of the adaptive preview and the three-model average before loading the reference. It never looks up an edit. The existing adaptive weight is zero outside DR100 G and when the curve and neural estimate disagree strongly.
+
+For a positive adaptive mean below 18% gray and a brighter neural estimate, take the smallest of half a stop, half the distance to gray in stops, and the distance to the neural estimate in stops. Multiply by the square of the adaptive weight normalized to its maximum of one third. Apply the existing highlight roll-off. Otherwise leave pixels unchanged. This is a heuristic. A deliberately dark scene could be lifted.
+
+We inspected the existing development examples while designing this rule. The nine curve fit pairs produced no lift in a separate local check, so they cannot validate the positive adjustment. These measurements are from known examples and give no independent evidence of performance on new photos.
+
+| Photo | Automatic lift in stops | Previous luminance MAE | New luminance MAE |
+|---|---:|---:|---:|
+| 1 | +.1104 | .022877 | .017802 |
+| 3 | +.0180 | .025560 | .025361 |
+| 6 | +.0887 | .014561 | .013502 |
+| 7 | +.0470 | .016465 | .016187 |
+
+Photo 1 beats the original neural luminance MAE of .018362. Its RGB L1 improved from .043770 to .038391 and still trails neural at .032755. The reference-guided manual edit remains closer at .014107 luminance MAE. Decoded PNG luminance MAE also improved on all four adjusted frames. The remaining eight DR100 previews and three controls match the previous adaptive PNGs byte for byte.
+
+After the adaptive replay, run from the repository root and open `Automatic.html` in the private output folder.
+
+```sh
+node --experimental-strip-types --test training/private-dr100/test-exposure.mjs
+python3 training/prepare_private_dr100.py
+d=training/checkpoints/private-fuji/brightness
+node "$d/build.mjs" --auto-exposure
+(cd "$d" && node test.mjs --auto-exposure && python3 edits_gallery.py --auto-exposure && node verify.mjs --auto-exposure)
+```

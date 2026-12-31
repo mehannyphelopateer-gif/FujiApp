@@ -26,3 +26,24 @@ export async function editKey(raw: LinearFrame) {
   const hash = Array.from(new Uint8Array(digest), b=>b.toString(16).padStart(2,'0')).join('')
   return 'private-dr100-exposure-v1/'+raw.width+'x'+raw.height+'/'+hash
 }
+
+// Meter a positive lift only when both middle gray and the neural ensemble
+// suggest more light. Use the existing curve agreement to attenuate the lift.
+export function autoStops(frame: LinearFrame, model: LinearFrame, weight: number) {
+  if (!Number.isFinite(weight) || weight < 0 || weight > 1/3) throw Error('Invalid tone weight')
+  if (!weight) return 0
+  const n = frame.width * frame.height
+  if (!n || frame.width !== model.width || frame.height !== model.height ||
+      frame.data.length !== 3*n || model.data.length !== 3*n) throw Error('Invalid meter inputs')
+  function mean(data: Float32Array) {
+    let sum = 0
+    for (let i=0; i<n; i++) sum += .2126*data[i] + .7152*data[n+i] + .0722*data[2*n+i]
+    return sum/n
+  }
+  const current = mean(frame.data), predicted = mean(model.data)
+  if (!Number.isFinite(current+predicted)) throw Error('Invalid meter reading')
+  if (current <= 0 || current >= .18 || predicted <= current) return 0
+  // Travel at most halfway to middle gray in stops, capped at half a stop.
+  // Squaring normalized weight suppresses uncertain predictions smoothly.
+  return Math.min(.5, .5*Math.log2(.18/current), Math.log2(predicted/current)) * (3*weight)**2
+}

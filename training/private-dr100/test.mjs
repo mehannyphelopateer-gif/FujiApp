@@ -4,16 +4,18 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {extname} from 'node:path'
 import assert from 'node:assert/strict'
 const edits=process.argv.includes('--edits')
-const adaptive=edits || process.argv.includes('--adaptive')
+const automatic=process.argv.includes('--auto-exposure')
+if(automatic && edits)throw Error('Choose one exposure mode')
+const adaptive=automatic || edits || process.argv.includes('--adaptive')
 const plain=process.argv.includes('--source-color')
-const output=edits?'edits':adaptive?'adaptive':plain?'corrected':'browser'
+const output=automatic?'automatic':edits?'edits':adaptive?'adaptive':plain?'corrected':'browser'
 const cases=JSON.parse(await readFile('cases.json'))
 const mime={'.js':'application/javascript','.mjs':'application/javascript','.html':'text/html','.css':'text/css','.wasm':'application/wasm'}
 const server=createServer(async(req,res)=>{
  try{
  const p=req.url==='/'?'/index.html':req.url
  if(req.headers.host!==server.address().address+':'+server.address().port||!/^\/(?:index\.html|assets\/[\w.-]+|fixtures\/(?:[0-9]|1[0-4])-(input|target)\.bin)$/.test(p))throw Error()
- const b=await readFile((p.startsWith('/fixtures/')?'.':(edits?'edits-site':adaptive?'adaptive-site':plain?'corrected-site':'site'))+p)
+ const b=await readFile((p.startsWith('/fixtures/')?'.':(automatic?'auto-site':edits?'edits-site':adaptive?'adaptive-site':plain?'corrected-site':'site'))+p)
  res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream','Cache-Control':'no-store','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'"})
  res.end(b)
  }catch{res.writeHead(404);res.end()}
@@ -49,7 +51,13 @@ try{
  }
  const stats=JSON.parse(await page.locator('[data-stats]').getAttribute('data-stats'))
  console.log(i,stats)
- if(edits){
+ if(automatic){
+  assert.equal(await slider.count(),0)
+  assert.ok(Math.abs(stats.beforeY-ref[i].after.luma)<1e-6)
+  assert.ok(stats.afterY<=stats.beforeY && stats.current<=stats.old)
+  if(i===0)assert.ok(stats.afterY<=stats.neuralY && stats.stops>0)
+  if(c.dr!==100 || ref[i].same)assert.equal(stats.stops,0)
+ } else if(edits){
   assert.ok(Math.abs(stats.beforeY-ref[i].after.luma)<1e-6)
   assert.equal(stats.stops,i===0?0.30:0)
   if(i===0){
@@ -79,9 +87,9 @@ try{
  assert.ok(data.length>50000)
  await writeFile(output+'/'+i+'-'+j+'.png',Buffer.from(data,'base64'))
  }
- if(edits){
+ if(edits || automatic){
   const prior=await readFile('adaptive/'+i+'-1.png')
-  for(const j of (i===0?[0]:[0,1])){
+  for(const j of (stats.stops?[0]:[0,1])){
    assert.ok(prior.equals(await readFile(output+'/'+i+'-'+j+'.png')), 'Automatic PNG changed for photo '+(i+1))
   }
  }

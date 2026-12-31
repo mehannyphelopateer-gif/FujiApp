@@ -3,12 +3,13 @@ import {drawProcessorResult,renderRound11Frame as a} from './m42'
 import {renderRound11Frame as b} from './m43'
 import {renderRound11Frame as c} from './m44'
 import {adaptiveTone,anchor} from './tone'
-import {expose,editKey} from './exposure'
+import {autoStops,expose,editKey} from './exposure'
 import cases from './cases.json'
+declare const __AUTO_EXPOSURE__: boolean
 declare const __EDITS__: boolean
 declare const __ADAPTIVE__: boolean
 declare const __SOURCE_COLOR__: boolean
-const labels=[__EDITS__?'Automatic':__ADAPTIVE__?'Previous curve':'Neutral average','Brightness correction','Fuji reference']
+const labels=[__AUTO_EXPOSURE__?'Previous adaptive':__EDITS__?'Automatic':__ADAPTIVE__?'Previous curve':'Neutral average','Brightness correction','Fuji reference']
 export default function Private(){
  const [index,select]=useState(-1),[busy,setBusy]=useState(false),[status,set]=useState('Choose a development photo.')
  const [stops,setStops]=useState(0)
@@ -28,7 +29,7 @@ export default function Private(){
  return {width,height,data}
  }
  const raw=await read('input')
- const backends=[]
+ const backends:string[]=[]
  const data=new Float32Array(raw.data.length)
  for(const render of [a,b,c]){
    const frame=await render(raw,dr)
@@ -43,7 +44,9 @@ export default function Private(){
  const key=__EDITS__ && dr===100 && kind==='G' ? await editKey(raw) : null
  const saved=key ? Number(localStorage.getItem(key)) : 0
  const initial=Number.isFinite(saved) && Math.abs(saved)<=1 ? saved : 0
- const first=__EDITS__ ? next : old
+ const first=__EDITS__ || __AUTO_EXPOSURE__ ? next : old
+ const lift=__AUTO_EXPOSURE__ ? autoStops(next,model,adaptive!.weight) : initial
+ const preview=expose(next,lift)
  const target=await read('target')
  const canvases=panel.current!.querySelectorAll('canvas')
  drawProcessorResult(canvases[0],first)
@@ -56,8 +59,7 @@ export default function Private(){
      .7152*(f.data[j+n]-target.data[j+n])+.0722*(f.data[j+2*n]-target.data[j+2*n]))
    return error/n
  }
- function update(value:number){
- const output=expose(next,value)
+ function update(value:number,output=expose(next,value)){
  drawProcessorResult(canvases[1],output)
  setStops(value)
  const result={i,stops:value,neuralY:luma(model),weight:adaptive?.weight,beforeY:luma(first),afterY:luma(output),old:loss(first),current:loss(output),identity:loss(raw),backend:backends.join("/"),unchanged:next===old}
@@ -71,12 +73,12 @@ export default function Private(){
      update(value)
    }catch{set('Failed: unable to save the private adjustment.')}
  }
- update(initial)
+ update(lift,preview)
  }catch(e){set('Failed: '+String(e))}finally{setBusy(false)}
  }
  return <main style={{height:'100%',overflow:'auto',padding:'16px 22px',color:'#eee'}}>
  <h1 style={{fontSize:22,fontWeight:700}}>Provia <span style={{color:'#dcb772'}}> / Private comparison</span></h1>
- <p style={{color:'#aaa',fontSize:13,margin:'4px 0 15px'}}>X100VI · Local development photos · {__ADAPTIVE__?'Adaptive brightness':__SOURCE_COLOR__?'RAW colors':'Model colors'} · DR100 correction · Select a frame, then click any view to enlarge.</p>
+ <p style={{color:'#aaa',fontSize:13,margin:'4px 0 15px'}}>X100VI · Local development photos · {__AUTO_EXPOSURE__?'Automatic exposure · +'+stops.toFixed(3)+' stops':__ADAPTIVE__?'Adaptive brightness':__SOURCE_COLOR__?'RAW colors':'Model colors'} · DR100 correction · Select a frame, then click any view to enlarge.</p>
  <div style={{display:'flex',flexWrap:'wrap',gap:6}}>{cases.map(({i,dr,kind})=><button key={i} disabled={busy} onClick={()=>run(i)} style={{borderRadius:6,background:index===i?'#ebc177':'#282828',color:index===i?'#151515':'white',padding:'8px 12px',fontSize:13}}>{i+1} · DR{dr} {kind==='W'?'Auto':kind==='P'?'6600K':''}</button>)}</div>
  {__EDITS__ && !busy && editor.current && <div style={{display:'flex',gap:14,alignItems:'center',marginTop:12}}>
    <label>Exposure <input type="range" min="-1" max="1" step="0.05" value={stops} onChange={e=>editor.current?.(Number(e.target.value))}/></label>
