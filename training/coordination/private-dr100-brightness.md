@@ -149,3 +149,30 @@ d=training/checkpoints/private-fuji/brightness
 node "$d/build.mjs" --shadows
 (cd "$d" && node test.mjs --shadows && python3 edits_gallery.py --shadows && node verify.mjs --shadows)
 ```
+
+## Automatic color after shadow lift
+
+The private `--color` mode uses the existing exposure meter and shadow curve. For each pixel it takes the neural RGB channels minus neural luminance, scales that difference toward gray just enough to stay in gamut at the new luminance, and blends the resulting color with the shadow preview. The weight is twice the fraction of final luminance contributed by the lift, capped at one half. Pixels with no lift keep their original color. All rendering decisions precede reference loading and the manual comparison is confined to tests and the gallery.
+
+The app checks luminance preservation per pixel within 1e-7 and tests the change in mean absolute luminance error within 1e-8 for floating point rounding. The largest observed absolute change in the mean was below 4e-12. The first PNG pass with independent channel rounding raised photo 6's brightness error by about 0.0000003. The final display pass considers the adjacent bounding sRGB code on each channel and changes at most one code per pixel to minimize the difference from the intended luminance. The gallery checks decoded PNG errors against the previous previews with no allowance for increases.
+
+| Photo | Previous RGB L1 | New RGB L1 | Luminance MAE before and after |
+|---|---:|---:|---:|
+| 1 | .031947 | .028475 | .013990 |
+| 3 | .038104 | .037456 | .025004 |
+| 6 | .025880 | .022157 | .012939 |
+| 7 | .028250 | .026218 | .015647 |
+
+Photo 1's manual comparison scores .030813 RGB L1 and .014107 luminance MAE. We inspected subsamples of the four known lifted photos when choosing the color blend. The rule has no per-photo settings. Results from this development set do not establish performance on new scenes.
+
+On the final decoded PNGs the mean CIEDE2000 color difference for photo 1 fell from 4.511 to 3.443 (manual 4.516). It also fell on photos 3, 6 and 7. Decoded photo 1 RGB L1 was .028482 and luminance MAE was .014007. These figures use the same Fuji PNG and sRGB decoding for each comparison.
+
+After the shadow replay, run from the repository root. Open `Color.html` in the private folder.
+
+```sh
+node --experimental-strip-types --test training/private-dr100/test-exposure.mjs
+python3 training/prepare_private_dr100.py
+d=training/checkpoints/private-fuji/brightness
+node "$d/build.mjs" --color
+(cd "$d" && node test.mjs --color && python3 edits_gallery.py --color && node verify.mjs --color)
+```

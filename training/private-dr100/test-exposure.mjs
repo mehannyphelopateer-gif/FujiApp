@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {autoStops,editKey,expose} from './exposure.ts'
+import {autoStops,editKey,expose,shadowColor,roundLuminance} from './exposure.ts'
 
 const ramp = Float32Array.from({length:257},(_,i)=>i/256)
 const raw = {width:ramp.length,height:1,data:new Float32Array([...ramp,...ramp.map(v=>v/2),...ramp.map(v=>v/4)])}
@@ -79,5 +79,44 @@ test('metering stays stable after small crops and near the gray boundary',()=>{
   const frame=gray(value)
   const result=expose(frame,autoStops(frame,gray(.95),1/3),true)
   assert.ok(Math.abs(result.data[0]-value)<.0005)
+ }
+})
+
+test('color follows the lift and holds luminance through gamut compression',()=>{
+ const lifted=expose(raw,.2,true)
+ const luma=(data,i)=>.2126*data[i]+.7152*data[i+257]+.0722*data[i+514]
+ assert.equal(shadowColor(raw,raw,raw),raw)
+ for(const rgb of [[-.8,1.4,.5],[1,0,0],[0,0,1],[.5,.5,.5]]){
+  const model={...raw,data:Float32Array.from(raw.data,(_,i)=>rgb[Math.floor(i/257)])}
+  const result=shadowColor(raw,lifted,model)
+  assert.ok(result.data.every(v=>v>=0 && v<=1))
+  assert.notDeepEqual(result.data,lifted.data)
+  for(let i=0;i<257;i++)assert.ok(Math.abs(luma(result.data,i)-luma(lifted.data,i))<1e-7)
+ }
+ assert.throws(()=>shadowColor(raw,lifted,{...raw,width:2}))
+ assert.throws(()=>shadowColor(raw,lifted,{...raw,data:raw.data.map(()=>NaN)}))
+})
+
+test('display rounding reduces luminance error within adjacent sRGB codes',()=>{
+ const frame=expose(raw,.15,true)
+ const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4
+ const levels=Array.from({length:256},(_,i)=>linear(i/255))
+ const code=v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)
+ const pixels=Uint8ClampedArray.from({length:4*257},(_,i)=>
+  i%4===3?255:Math.round(code(frame.data[(i>>2)+257*(i%4)])))
+ const rounded=pixels.slice()
+ roundLuminance(frame,rounded)
+ assert.notDeepEqual(pixels,rounded)
+ for(let i=0;i<257;i++){
+  let before=0,after=0
+  for(const [c,w] of [.2126,.7152,.0722].entries()){
+   const target=frame.data[i+257*c]
+   const v=rounded[4*i+c]
+   assert.ok(Math.abs(code(target)-v)<1)
+   before+=w*(target-levels[pixels[4*i+c]])
+   after+=w*(target-levels[v])
+  }
+  assert.equal(rounded[4*i+3],255)
+  assert.ok(Math.abs(after)<=Math.abs(before)+1e-12)
  }
 })
