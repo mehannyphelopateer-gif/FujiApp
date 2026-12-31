@@ -3,15 +3,16 @@ import {createServer} from 'node:http'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {extname} from 'node:path'
 import assert from 'node:assert/strict'
+const adaptive=process.argv.includes('--adaptive')
 const plain=process.argv.includes('--source-color')
-const output=plain?'corrected':'browser'
+const output=adaptive?'adaptive':plain?'corrected':'browser'
 const cases=JSON.parse(await readFile('cases.json'))
 const mime={'.js':'application/javascript','.mjs':'application/javascript','.html':'text/html','.css':'text/css','.wasm':'application/wasm'}
 const server=createServer(async(req,res)=>{
  try{
  const p=req.url==='/'?'/index.html':req.url
  if(req.headers.host!==server.address().address+':'+server.address().port||!/^\/(?:index\.html|assets\/[\w.-]+|fixtures\/(?:[0-9]|1[0-4])-(input|target)\.bin)$/.test(p))throw Error()
- const b=await readFile((p.startsWith('/fixtures/')?'.':(plain?'corrected-site':'site'))+p)
+ const b=await readFile((p.startsWith('/fixtures/')?'.':(adaptive?'adaptive-site':plain?'corrected-site':'site'))+p)
  res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream','Cache-Control':'no-store','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'"})
  res.end(b)
  }catch{res.writeHead(404);res.end()}
@@ -28,7 +29,7 @@ try{
  await page.goto(url)
  await page.getByText('Experimental Provia',{exact:true}).click()
  await page.waitForSelector('canvas[aria-label="Brightness correction"]',{state:'attached',timeout:12000})
- assert.ok(await page.locator('main').evaluate(el=>getComputedStyle(el).backgroundColor!=='' && document.styleSheets.length>0)); const ref=JSON.parse(await readFile('native.json'));const results=[]
+ assert.ok(await page.locator('main').evaluate(el=>getComputedStyle(el).backgroundColor!=='' && document.styleSheets.length>0)); const ref=JSON.parse(await readFile(adaptive?'adaptive-native.json':'native.json'));const results=[]
  await mkdir(output,{recursive:true})
  for(const c of cases){
  const i=c.i
@@ -38,8 +39,17 @@ try{
  if(status.startsWith('Failed'))throw Error(status)
  const stats=JSON.parse(await page.locator('[data-stats]').getAttribute('data-stats'))
  console.log(i,stats)
- assert.ok(Math.abs(stats.old-ref[i].old.l1)<0.00001)
- assert.ok(Math.abs(stats.current-(c.dr===100?ref[i][plain?'plain':'new']:ref[i].old).l1)<1e-6)
+ if(adaptive){
+  const {before,after,weight,same}=ref[i]
+  assert.ok(Math.abs(stats.old-before.l1)<1e-6 && Math.abs(stats.current-after.l1)<1e-6)
+  assert.ok(Math.abs(stats.beforeY-before.luma)<1e-6 && Math.abs(stats.afterY-after.luma)<1e-6)
+  assert.ok(Math.abs(stats.weight-weight)<1e-5)
+  if(c.dr===100 && ![8,10].includes(i)) assert.ok(stats.afterY<stats.beforeY)
+  else assert.ok(same && stats.weight===0 && stats.afterY===stats.beforeY)
+ } else {
+  assert.ok(Math.abs(stats.old-ref[i].old.l1)<0.00001)
+  assert.ok(Math.abs(stats.current-(c.dr===100?ref[i][plain?'plain':'new']:ref[i].old).l1)<1e-6)
+ }
  if(c.dr===100)assert.ok(stats.current < stats.identity)
  else assert.equal(stats.old,stats.current)
  const canvases=page.locator('main canvas')
@@ -48,6 +58,10 @@ try{
  const data=await canvases.nth(j).evaluate(a=>a.toDataURL('image/png').split(',')[1])
  assert.ok(data.length>50000)
  await writeFile(output+'/'+i+'-'+j+'.png',Buffer.from(data,'base64'))
+ }
+ if(adaptive && ref[i].same){
+  assert.deepEqual(await readFile(output+'/'+i+'-0.png'),await readFile(output+'/'+i+'-1.png'))
+  if(c.dr===100)assert.deepEqual(await readFile(output+'/'+i+'-1.png'),await readFile('corrected/'+i+'-1.png'))
  }
  if(!i){
  await canvases.nth(1).click()

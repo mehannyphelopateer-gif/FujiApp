@@ -1,11 +1,12 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
+const adaptive=process.argv.includes('--adaptive')
 const browser=await chromium.launch()
 try {
  const p=await browser.newPage()
- await p.goto(new URL('FujiApp.html',import.meta.url).href)
- assert.match(await p.locator('strong').innerText(),/Photo 9 /)
- for(const mode of ['plain','new']){
+ await p.goto(new URL(adaptive?'Adaptive.html':'FujiApp.html',import.meta.url).href)
+ assert.match(await p.locator('strong').innerText(),adaptive?/Photo 1 /:/Photo 9 /)
+ for(const mode of (adaptive?['adaptive','plain','new']:['plain','new'])){
   await p.locator('nav button').first().click()
   await p.locator('select').selectOption(mode)
   for(let i=0;i<15;i++){
@@ -18,5 +19,5 @@ try {
  assert.equal(await p.locator('img').count(),1)
  await p.keyboard.press('Escape')
  assert.equal(await p.locator('img').count(),3)
- console.log('All 90 images, both modes, and zoom passed')
+ console.log('All gallery modes and zoom passed')
 }finally{await browser.close()}

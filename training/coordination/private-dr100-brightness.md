@@ -38,3 +38,36 @@ node "$d/build.mjs" --source-color
 ```
 
 Open `FujiApp.html` inside the local brightness directory. The reference and model outputs are private. Keep the gallery together with its adjacent image directories.
+
+## Adaptive brightness follow-up
+
+This private version uses the previous source-color correction as its baseline. A diagnostic blend probe used the twelve known development photos before choosing the rule, so the results describe tuning on those photos. No new data was collected. The rule depends only on the RAW decode, the fit-derived curve and three neutral model predictions. At render time the camera reference is read after both outputs have been computed.
+
+Compute the frame mean absolute difference between the curve luminance and the unclipped neural luminance. Let s be the largest luminance MAE of the nine within-outing curve checks (0.040559). As disagreement increases from 0.5s to 1.5s, use a smooth cubic transition from one-third model weight to zero. Blend in linear light, bounding the model luminance to [0,1] after measuring disagreement. Keep source chromaticity subject to the existing gamut limit. A zero weight returns the curve output unchanged. The weight is a heuristic, not a calibrated uncertainty estimate. Photo indices occur only in test assertions and gallery labels.
+
+| Photo | Previous brightness error | Adaptive brightness error |
+|---|---:|---:|
+| 1 | .027976 | .022877 |
+| 2 | .036980 | .036112 |
+| 3 | .031351 | .025560 |
+| 4 | .030224 | .025613 |
+| 6 | .021075 | .014561 |
+| 7 | .022208 | .016465 |
+| 10 | .017094 | .015436 |
+| 9 | .023189 | .023189 |
+| 11 | .017265 | .017265 |
+
+The seven requested photos improved from .026701 to .022375 mean luminance MAE (16.2%). Their average highlight contribution to error increased slightly, .000452 to .000483. Photo 1 remains behind the original neural average (.01836). All twelve improved from .024865 to .021960 on average, with ten lower errors and two ties. Mean ΔE00 fell from 4.871 to 4.559. No linear RGB L1 regression against as-shot occurred. The two zero-weight DR100 outputs and all three controls were byte-identical to their previous private app PNGs. Maximum browser vs native luminance MAE discrepancy was below 0.000000011. All fifteen cases used Chromium WebGPU.
+
+After running the previous local replay, stage the current scripts and run from the repository root. These commands retain the previous gallery.
+
+```sh
+python3 training/prepare_private_dr100.py
+python3 training/private_dr100_adaptive.py
+d=training/checkpoints/private-fuji/brightness
+node "$d/build.mjs" --adaptive
+(cd "$d" && node test.mjs --adaptive && python3 gallery.py --adaptive && node verify.mjs --adaptive)
+(cd training && python3 -m unittest test_private_dr100_adaptive)
+```
+
+Open `Adaptive.html` in that directory to compare the two curves or switch to the earlier comparisons. Only prepared frames were tested. This requires running three models per photo and is not a release candidate.
