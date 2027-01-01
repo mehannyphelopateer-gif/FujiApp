@@ -1,0 +1,172 @@
+{
+  "count": 12,
+  "controls": 3,
+  "linear": {
+    "luminance": {
+      "earlier": 0.013796773946183059,
+      "guided": 0.013772480420157858,
+      "balanced": 0.013757402143046145,
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0
+    },
+    "rgb": {
+      "earlier": 0.015151750650737107,
+      "guided": 0.015103908680110217,
+      "balanced": 0.015090913953062493,
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0
+    }
+  },
+  "decoded_png": {
+    "luminance": {
+      "earlier": 0.013843236133277583,
+      "guided": 0.01381967356853579,
+      "balanced": 0.013804799237589795,
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0
+    },
+    "rgb": {
+      "earlier": 0.015159457102684864,
+      "guided": 0.015111838268497208,
+      "balanced": 0.015098853629402505,
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0
+    },
+    "delta_e_00": {
+      "earlier": 2.32091634144541,
+      "guided": 2.299745248371224,
+      "balanced": 2.297636890591433,
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0
+    }
+  },
+  "whole": {
+    "edge_gradient_error": {
+      "before": 5.479557393238149,
+      "after": 5.478753770866956,
+      "lower": 8,
+      "higher": 4,
+      "minimum": -0.00598784523205298,
+      "maximum": 0.00021868206887143415
+    },
+    "edge_projection": {
+      "before": 0.3206406552527759,
+      "after": 0.32048069770874604,
+      "lower": 10,
+      "higher": 2,
+      "minimum": -0.0010863737223073544,
+      "maximum": 6.329207980071416e-05
+    },
+    "texture_gradient_error": {
+      "before": 1.7462883759525312,
+      "after": 1.740741577806346,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.01788804546570255,
+      "maximum": -0.0005090584605322857
+    },
+    "texture_projection": {
+      "before": 0.5160596726474326,
+      "after": 0.5136444074117197,
+      "lower": 8,
+      "higher": 4,
+      "minimum": -0.02244240950267773,
+      "maximum": 0.0009040843552516886
+    },
+    "flat_gradient_error": {
+      "before": 0.2495846390682734,
+      "after": 0.24444484553210585,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.022300099331943546,
+      "maximum": -0.0006293730842188427
+    },
+    "light_1": {
+      "before": 1.0920267462079818,
+      "after": 1.0871394555953875,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.010308013633433588,
+      "maximum": -0.0009155009447587847
+    },
+    "color_1": {
+      "before": 0.40157371722401286,
+      "after": 0.3990871122251202,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.00911244555286922,
+      "maximum": -7.1991629702616855e-06
+    },
+    "light_2": {
+      "before": 1.4476136093781162,
+      "after": 1.4423549942896063,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.010693537385530583,
+      "maximum": -0.0009755343860053944
+    },
+    "color_2": {
+      "before": 0.5404989963743988,
+      "after": 0.5382455258579397,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.009575806144872467,
+      "maximum": -1.0693602055411588e-05
+    }
+  },
+  "matched": {
+    "light_local_error": {
+      "before": 0.7478750878203684,
+      "after": 0.7449907616421569,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.009403774380549623,
+      "maximum": -5.39061830806542e-06
+    },
+    "light_local_projection": {
+      "before": 0.8028867095313089,
+      "after": 0.8021094160454094,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.002233742146999562,
+      "maximum": -8.665985153788469e-05
+    },
+    "color_local_error": {
+      "before": 0.49681537495418016,
+      "after": 0.4952185036165549,
+      "lower": 11,
+      "higher": 1,
+      "minimum": -0.006804795974578892,
+      "maximum": 1.6003017381749363e-05
+    },
+    "color_local_projection": {
+      "before": 0.7591589608503201,
+      "after": 0.7586850893105798,
+      "lower": 11,
+      "higher": 1,
+      "minimum": -0.001533760081243285,
+      "maximum": 1.8236094808665726e-06
+    }
+  },
+  "blocks": 2142
+}
