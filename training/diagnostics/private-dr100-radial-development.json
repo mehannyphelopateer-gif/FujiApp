@@ -1,0 +1,124 @@
+{
+  "count": 12,
+  "unchanged_controls": 3,
+  "worse_than_as_shot_rgb": 0,
+  "linear": {
+    "luminance": {
+      "neural": 0.03728555724681801,
+      "previous": 0.02097004694133556,
+      "current": 0.01535440193409762,
+      "vs_previous": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      },
+      "vs_neural": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      },
+      "vs_better_of_both": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      }
+    },
+    "rgb": {
+      "neural": 0.04345898751302213,
+      "previous": 0.027914556627139483,
+      "current": 0.01783069745322494,
+      "vs_previous": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      },
+      "vs_neural": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      },
+      "vs_better_of_both": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      }
+    }
+  },
+  "decoded_png": {
+    "luminance": {
+      "neural": 0.03262059269042272,
+      "previous": 0.020941810593442006,
+      "current": 0.015337894250285552,
+      "vs_previous": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      },
+      "vs_neural": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      },
+      "vs_better_of_both": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      }
+    },
+    "rgb": {
+      "neural": 0.03873298871680424,
+      "previous": 0.02786587965822632,
+      "current": 0.01779808365562741,
+      "vs_previous": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      },
+      "vs_neural": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      },
+      "vs_better_of_both": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      }
+    },
+    "delta_e_00": {
+      "neural": 6.571860102375802,
+      "previous": 4.2234296106796485,
+      "current": 3.234945033936101,
+      "vs_previous": {
+        "better": 10,
+        "worse": 2,
+        "tied": 0,
+        "worst_loss": 0.22667995457027734
+      },
+      "vs_neural": {
+        "better": 12,
+        "worse": 0,
+        "tied": 0,
+        "worst_loss": 0.0
+      },
+      "vs_better_of_both": {
+        "better": 10,
+        "worse": 2,
+        "tied": 0,
+        "worst_loss": 0.22667995457027734
+      }
+    }
+  }
+}

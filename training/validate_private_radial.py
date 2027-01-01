@@ -1,0 +1,122 @@
+"""Isolated, paired WebGPU check using the previous private renderer as the baseline."""
+import sys
+import json
+import subprocess
+from pathlib import Path
+from shutil import copyfile
+from validate_private_color import stage, DEST, ROOT, HERE, pairs, decode
+import numpy as np
+from color_metrics import linear_srgb_to_lab, ciede2000
+
+
+def prepare(folder,dev,direct=False):
+    stage(folder)
+    copyfile(HERE/'private-dr100/radial.ts',folder/'radial.ts')
+    copyfile(DEST/'radial.json',folder/'radial.json')
+    if dev:
+        copyfile(DEST/'cases.json',folder/'cases.json')
+        for path in (DEST/'fixtures').glob('[0-9]*.bin'):
+            link=folder/path.name
+            if not link.is_symlink():
+                link.symlink_to(path.resolve())
+            assert link.resolve()==path.resolve()
+    p=folder/'Private.tsx'
+    s="""import {calibrate} from './radial'
+import coefficients from './radial.json'
+"""+p.read_text()
+    a=s.index(' const first=')
+    b=s.index(' const target=',a)
+    s=s[:a]+""" const first=shadowColor(next,lifted,model)
+ const preview=calibrate(first,dr,kind,coefficients)
+"""+s[b:]
+    # Reproduce the previous canvas exactly, including its display rounding.
+    s=s.replace(' drawProcessorResult(canvases[2],target)',""" if(lift>0){
+   const ctx=canvases[0].getContext('2d')!
+   const pixels=ctx.getImageData(0,0,width,height)
+   roundLuminance(first,pixels.data)
+   ctx.putImageData(pixels,0,0)
+ }
+ drawProcessorResult(canvases[2],target)""")
+    s=s.replace('Previous shadow lift','Previous automatic').replace('Brightness correction','Radial calibration')
+    s=s.replace('Automatic shadow color','Radial calibration').replace('Local development photos','Local comparison')
+    if direct:
+        copyfile(DEST/'response.json',folder/'response.json')
+        s=s.replace("import {calibrate}", "import curve from './curve.json'\nimport {response}")
+        s=s.replace("from './radial.json'", "from './response.json'")
+        s=s.replace('calibrate(first,dr,kind,coefficients)','response(raw,first,dr,kind,curve.x,coefficients)')
+    p.write_text(s)
+    subprocess.run(['node',folder/'build.mjs','--color'],cwd=ROOT,check=True)
+    subprocess.run(['node','validation.mjs','--radial']+(['--development'] if dev else []),cwd=folder,check=True)
+
+
+def png_scores(folder,i):
+    ref=decode(folder/f'{i}-5.png')
+    lab=linear_srgb_to_lab(ref)
+    scores=[]
+    for j in (1,3,4):
+        x=decode(folder/f'{i}-{j}.png')
+        diff=x-ref
+        scores.append([abs(diff @ np.array([.2126,.7152,.0722])).mean(),
+                       abs(diff).mean(),ciede2000(linear_srgb_to_lab(x),lab).mean()])
+    return scores
+
+
+def comparison(scores):
+    assert np.isfinite(scores).all()
+    out={}
+    for k,name in enumerate(('luminance','rgb','delta_e_00')[:scores.shape[2]]):
+        neural,previous,current=scores[:,:,k].T
+        def versus(b):
+            d=current-b
+            return dict(better=int((d < -1e-8).sum()),worse=int((d > 1e-8).sum()),
+                        tied=int((abs(d)<=1e-8).sum()),worst_loss=float(max(0,d.max())))
+        out[name]=dict(neural=float(neural.mean()),previous=float(previous.mean()),current=float(current.mean()),
+                       vs_previous=versus(previous),vs_neural=versus(neural),
+                       vs_better_of_both=versus(np.minimum(neural,previous)))
+    return out
+
+
+def report(folder,dev,png):
+    rows=json.loads((folder/'scores.json').read_text())
+    n=12 if dev else 20
+    assert [row['i'] for row in rows]==list(range(15 if dev else 20))
+    assert len(png)==n
+    if dev:
+        for i in range(15):
+            assert (folder/f'{i}-3.png').read_bytes()==(DEST/f'color/{i}-1.png').read_bytes()
+            if i>=n:
+                assert (folder/f'{i}-3.png').read_bytes()==(folder/f'{i}-4.png').read_bytes()
+    values=np.array([row['scores'] for row in rows[:n]])
+    if not dev:
+        previous=json.loads((HERE/'diagnostics/private-dr100-retrospective.json').read_text())
+        for j,key in [(1,'neural'),(3,'final')]:
+            for c,metric in enumerate(['luminance','rgb']):
+                assert abs(values[:,j,c].mean()-previous['linear'][key]['mean'][metric])<1e-8
+    return dict(count=n,unchanged_controls=3 if dev else 0,
+                worse_than_as_shot_rgb=int((values[:,4,1]>values[:,0,1]).sum()),
+                linear=comparison(values[:,[1,3,4]]),decoded_png=comparison(np.array(png)))
+
+
+if __name__=='__main__':
+    import tempfile
+    dev=sys.argv[1]=='development'
+    if not dev and sys.argv[1]!='retrospective':
+        raise ValueError('Specify development or retrospective')
+    from contextlib import nullcontext
+    direct='--response' in sys.argv
+    workspace=nullcontext(DEST.parent/('response-dev' if direct else 'radial-dev')) if dev else tempfile.TemporaryDirectory(dir=DEST.parent)
+    with workspace as tmp:
+        folder=Path(tmp).resolve()
+        folder.mkdir(exist_ok=True)
+        if not dev:
+            pairs(folder)
+        prepare(folder,dev,direct)
+        results=report(folder,dev,[png_scores(folder,i) for i in range(12 if dev else 20)])
+        print(json.dumps(results,indent=2,allow_nan=False))
+        if direct:
+            for domain in ('linear','decoded_png'):
+                for metric in ('luminance','rgb'):
+                    if results[domain][metric]['vs_better_of_both']['worse']:
+                        raise SystemExit(f'Regression in {domain} {metric}')
+            if results['worse_than_as_shot_rgb']:
+                raise SystemExit('Regression against as-shot RGB')

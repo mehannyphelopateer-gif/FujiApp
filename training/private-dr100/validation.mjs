@@ -5,7 +5,9 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 
 const cases=JSON.parse(await readFile('cases.json'))
-assert.equal(cases.length,20)
+const radial=process.argv.includes('--radial')
+const dev=radial && process.argv.includes('--development')
+assert.equal(cases.length,dev?15:20)
 const browser=await chromium.launch({args:['--enable-unsafe-webgpu','--ignore-gpu-blocklist','--use-angle=metal']})
 try{
  const page=await browser.newPage({serviceWorkers:'block'})
@@ -25,9 +27,9 @@ try{
  })
  await page.goto(origin)
  await page.getByText('Experimental Provia',{exact:true}).click()
- for(const {i,width,height} of cases){
+ for(const {i,width,height,dr} of cases){
   assert.equal(i,results.length)
-  await page.getByRole('button',{name:new RegExp('^'+(i+1)+' · DR100')}).click()
+  await page.getByRole('button',{name:new RegExp('^'+(i+1)+' · DR'+dr)}).click()
   await page.waitForFunction(i=>document.querySelector('main [role=status]')?.textContent.startsWith('Failed')||
     JSON.parse(document.querySelector('[data-stats]')?.dataset.stats||'{}').i===i,i,{timeout:120000})
   const status=await page.locator('main [role=status]').textContent()
@@ -37,10 +39,13 @@ try{
   assert.equal(stats.scores.length,5)
   assert.ok(stats.scores.flat().every(Number.isFinite))
   assert.equal(await page.getByRole('slider').count(),0)
-  assert.ok(Math.abs(stats.beforeY-stats.afterY)<1e-8)
+  if(radial){
+   assert.deepEqual(stats.scores[3],[stats.beforeY,stats.old])
+   if(dr!==100)assert.deepEqual(stats.scores[3],stats.scores[4])
+  }else assert.ok(Math.abs(stats.beforeY-stats.afterY)<1e-8)
   assert.deepEqual(stats.scores[4],[stats.afterY,stats.current])
-  if(!stats.stops)assert.deepEqual(stats.scores[2],stats.scores[4])
-  for(let j=0;j<6;j++){
+  if(!radial && !stats.stops)assert.deepEqual(stats.scores[2],stats.scores[4])
+  for(const j of radial?[1,3,4,5]:[0,1,2,3,4,5]){
    const data=await page.evaluate(({j,width,height})=>{
     const canvas=window.validationCanvases[j]
     if(canvas.width!==width||canvas.height!==height)throw Error('Canvas dimensions')
