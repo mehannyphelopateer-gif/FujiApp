@@ -9,7 +9,7 @@ import numpy as np
 from color_metrics import linear_srgb_to_lab, ciede2000
 
 
-def prepare(folder,dev,direct=False,perceptual=False,aligned=False,denoise=False):
+def prepare(folder,dev,direct=False,perceptual=False,aligned=False,denoise=False,detail=False):
     stage(folder)
     copyfile(HERE/'private-dr100/radial.ts',folder/'radial.ts')
     copyfile(DEST/'radial.json',folder/'radial.json')
@@ -80,6 +80,16 @@ import normalized from './perceptual.json'
         s=s.replace('import {refineColor}', 'import {cleanLight,refineColor}')
         s=s.replace('const preview=refineColor(first,color,dr,kind)',
                     'const preview=cleanLight(first,refineColor(first,color,dr,kind),dr,kind)')
+    if detail:
+        assert denoise
+        copyfile(HERE/'private-dr100/detail.ts',folder/'detail.ts')
+        s="import {guideColor} from './detail'\n"+s
+        s=s.replace('const first=response(', 'const base=response(')
+        s=s.replace('const preview=cleanLight(first,refineColor(first,color,dr,kind),dr,kind)',"""const smooth=refineColor(base,color,dr,kind)
+ const first=cleanLight(base,smooth,dr,kind)
+ const preview=cleanLight(base,guideColor(base,color,smooth,dr,kind),dr,kind,true)""")
+        s=s.replace('Perceptual color','Guided color').replace('Prior calibration','Perceptual color')
+        assert 'const preview=cleanLight(base,guideColor(' in s
     p.write_text(s)
     subprocess.run(['node',folder/'build.mjs','--color'],cwd=ROOT,check=True)
     subprocess.run(['node','validation.mjs','--radial']+(['--denoise'] if denoise else [])+(['--aligned'] if aligned else [])+(['--perceptual'] if perceptual else [])+(['--development'] if dev else []),cwd=folder,check=True)

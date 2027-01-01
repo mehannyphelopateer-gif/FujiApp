@@ -87,7 +87,7 @@ export function sampleColor(base:LinearFrame,color:LinearFrame,offset:number[],d
 
 // Reduce luminance noise on the original grid. Use local variance and
 // checkerboard energy to avoid smoothing gradients and coherent features.
-export function cleanLight(base:LinearFrame,color:LinearFrame,dr:number,kind:string){
+export function cleanLight(base:LinearFrame,color:LinearFrame,dr:number,kind:string,detail=false){
   if(dr!==100 || kind!=='G')return base
   const {width:w,height:h,data}=base,n=w*h
   if(!n || color.width!==w || color.height!==h || data.length!==3*n ||
@@ -111,7 +111,21 @@ export function cleanLight(base:LinearFrame,color:LinearFrame,dr:number,kind:str
     // center-minus-neighborhood residual have the same sign.
     const noise=Math.min(1,mixed*mixed/(36*variance+1e-12))
     const fade=Math.min(1,Math.max(0,(.95-y)/.15))
-    const amount=.5*fade*noise/(1+(variance/.000036)**2)
+    // Correlated high frequencies in red, green and blue are more
+    // likely to be structure. Reduce filtering where they agree.
+    let strength=.5
+    if(detail && variance>0){
+      let energy=0,common=0
+      for(let k=i;k<3*n;k+=n){
+        const z=4*data[k]-2*(data[k+left]+data[k+right]+data[k+up]+data[k+down])
+          +data[k+up+left]+data[k+up+right]+data[k+down+left]+data[k+down+right]
+        common+=z
+        energy+=z*z
+      }
+      const agreement=common*common/(3*energy+1e-12)
+      strength=1-.8*agreement**4
+    }
+    const amount=strength*fade*noise/(1+(variance/.000036)**2)
     const delta=Math.sign(average)*Math.min(Math.abs(average),Math.max(0,-Math.sign(average)*mixed/6))
     const next=(r+amount*delta)**2
     const chroma=(j:number)=>data[j]-y+fade*(color.data[j]-data[j])

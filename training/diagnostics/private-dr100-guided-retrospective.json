@@ -1,0 +1,159 @@
+{
+  "count": 20,
+  "matched_images": 20,
+  "matched_blocks": 4492,
+  "whole": {
+    "edge_gradient_error": {
+      "before": 4.3325403429283975,
+      "after": 4.332463415594012,
+      "lower": 9,
+      "higher": 11,
+      "minimum": -0.0008728332484067014,
+      "maximum": 0.00042164821724299806
+    },
+    "edge_projection": {
+      "before": 0.6837818009463323,
+      "after": 0.6837537244651528,
+      "lower": 14,
+      "higher": 6,
+      "minimum": -0.00012809323494122893,
+      "maximum": 4.346109014363719e-05
+    },
+    "texture_gradient_error": {
+      "before": 1.3254429324922294,
+      "after": 1.32345885714621,
+      "lower": 16,
+      "higher": 4,
+      "minimum": -0.007078376444159873,
+      "maximum": 0.00048257435368642687
+    },
+    "texture_projection": {
+      "before": 0.7349958213048445,
+      "after": 0.7336794433166081,
+      "lower": 19,
+      "higher": 1,
+      "minimum": -0.012186710017529467,
+      "maximum": 8.590075228942506e-05
+    },
+    "flat_gradient_error": {
+      "before": 0.22510905527975195,
+      "after": 0.2189678438407682,
+      "lower": 19,
+      "higher": 1,
+      "minimum": -0.0169550235492561,
+      "maximum": 0.00013285282873234938
+    },
+    "light_1": {
+      "before": 0.9329893388401166,
+      "after": 0.9228166107785242,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -0.025689274308056786,
+      "maximum": -0.00019054747452706966
+    },
+    "color_1": {
+      "before": 0.45662952945439245,
+      "after": 0.4120230851662942,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -0.11872384953730553,
+      "maximum": -0.0061970201177291295
+    },
+    "light_2": {
+      "before": 1.212934576840167,
+      "after": 1.2033729313275996,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -0.024355003850351054,
+      "maximum": -2.5196358275469954e-05
+    },
+    "color_2": {
+      "before": 0.6268676649525129,
+      "after": 0.5637558672416627,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -0.1692036154008012,
+      "maximum": -0.009792606376033686
+    }
+  },
+  "matched": {
+    "light_local_error": {
+      "before": 0.7302035690632345,
+      "after": 0.7248370565040407,
+      "lower": 19,
+      "higher": 1,
+      "minimum": -0.01579863550619054,
+      "maximum": 2.7211927055459384e-05
+    },
+    "light_local_projection": {
+      "before": 0.8465332164699542,
+      "after": 0.8462848182402913,
+      "lower": 19,
+      "higher": 1,
+      "minimum": -0.0008366196011500016,
+      "maximum": 1.9912981821246234e-06
+    },
+    "color_local_error": {
+      "before": 0.6203792719529626,
+      "after": 0.5382974728266532,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -0.20862476352022252,
+      "maximum": -0.0005369507431834397
+    },
+    "color_local_projection": {
+      "before": 0.7897785503563993,
+      "after": 0.8064267205734856,
+      "lower": 5,
+      "higher": 15,
+      "minimum": -0.04599663737869131,
+      "maximum": 0.06578319308346992
+    }
+  },
+  "accuracy": {
+    "linear": {
+      "luminance": {
+        "previous": 0.010267336935275807,
+        "guided": 0.010235447548109925,
+        "better": 17,
+        "tied": 0,
+        "worse": 3,
+        "worst_loss": 2.9399817280039917e-06
+      },
+      "rgb": {
+        "previous": 0.011664284235327194,
+        "guided": 0.011575004879478648,
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      }
+    },
+    "decoded_png": {
+      "luminance": {
+        "previous": 0.010315165111991261,
+        "guided": 0.010283569810925871,
+        "better": 17,
+        "tied": 0,
+        "worse": 3,
+        "worst_loss": 1.9045614391549875e-06
+      },
+      "rgb": {
+        "previous": 0.011660592254254186,
+        "guided": 0.011571230876584522,
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "delta_e_00": {
+        "previous": 2.224629468797713,
+        "guided": 2.171505765127176,
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      }
+    }
+  }
+}
