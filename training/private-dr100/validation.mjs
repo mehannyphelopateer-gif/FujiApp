@@ -5,6 +5,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 
 const cases=JSON.parse(await readFile('cases.json'))
+const perceptual=process.argv.includes('--perceptual')
 const radial=process.argv.includes('--radial')
 const dev=radial && process.argv.includes('--development')
 assert.equal(cases.length,dev?15:20)
@@ -45,7 +46,8 @@ try{
   }else assert.ok(Math.abs(stats.beforeY-stats.afterY)<1e-8)
   assert.deepEqual(stats.scores[4],[stats.afterY,stats.current])
   if(!radial && !stats.stops)assert.deepEqual(stats.scores[2],stats.scores[4])
-  for(const j of radial?[1,3,4,5]:[0,1,2,3,4,5]){
+  if(perceptual && !process.argv.includes('--denoise') && !process.argv.includes('--aligned'))assert.ok(Math.abs(stats.beforeY-stats.afterY)<1e-8)
+  for(const j of perceptual?[1,2,3,4,5]:radial?[1,3,4,5]:[0,1,2,3,4,5]){
    const data=await page.evaluate(({j,width,height})=>{
     const canvas=window.validationCanvases[j]
     if(canvas.width!==width||canvas.height!==height)throw Error('Canvas dimensions')

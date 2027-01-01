@@ -1,0 +1,133 @@
+{
+  "count": 20,
+  "unchanged_controls": 0,
+  "linear": {
+    "luminance": {
+      "automatic": 0.015994776900826246,
+      "response": 0.010336288462566394,
+      "perceptual": 0.010175237890529371,
+      "vs_response": {
+        "better": 13,
+        "tied": 0,
+        "worse": 7,
+        "worst_loss": 0.0005013962149429344
+      },
+      "vs_automatic": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "vs_best": {
+        "better": 13,
+        "tied": 0,
+        "worse": 7,
+        "worst_loss": 0.0005013962149429344
+      },
+      "original_regressions": 0,
+      "recovered": 0
+    },
+    "rgb": {
+      "automatic": 0.020446727391301718,
+      "response": 0.013365504310242207,
+      "perceptual": 0.011529395750247825,
+      "vs_response": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "vs_automatic": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "vs_best": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "original_regressions": 0,
+      "recovered": 0
+    }
+  },
+  "decoded_png": {
+    "luminance": {
+      "automatic": 0.016025312654275557,
+      "response": 0.010388272461246833,
+      "perceptual": 0.010229081201266161,
+      "vs_response": {
+        "better": 13,
+        "tied": 0,
+        "worse": 7,
+        "worst_loss": 0.0004970129569809925
+      },
+      "vs_automatic": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "vs_best": {
+        "better": 13,
+        "tied": 0,
+        "worse": 7,
+        "worst_loss": 0.0004970129569809925
+      },
+      "original_regressions": 0,
+      "recovered": 0
+    },
+    "rgb": {
+      "automatic": 0.020455837202783468,
+      "response": 0.01336081848765815,
+      "perceptual": 0.011599467454754616,
+      "vs_response": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "vs_automatic": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "vs_best": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "original_regressions": 0,
+      "recovered": 0
+    },
+    "delta_e_00": {
+      "automatic": 4.165951421593404,
+      "response": 3.5732365871548657,
+      "perceptual": 2.234217082811813,
+      "vs_response": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "vs_automatic": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "vs_best": {
+        "better": 20,
+        "tied": 0,
+        "worse": 0,
+        "worst_loss": 0.0
+      },
+      "original_regressions": 6,
+      "recovered": 6
+    }
+  }
+}

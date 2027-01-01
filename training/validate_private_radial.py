@@ -9,7 +9,7 @@ import numpy as np
 from color_metrics import linear_srgb_to_lab, ciede2000
 
 
-def prepare(folder,dev,direct=False):
+def prepare(folder,dev,direct=False,perceptual=False,aligned=False,denoise=False):
     stage(folder)
     copyfile(HERE/'private-dr100/radial.ts',folder/'radial.ts')
     copyfile(DEST/'radial.json',folder/'radial.json')
@@ -44,9 +44,45 @@ import coefficients from './radial.json'
         s=s.replace("import {calibrate}", "import curve from './curve.json'\nimport {response}")
         s=s.replace("from './radial.json'", "from './response.json'")
         s=s.replace('calibrate(first,dr,kind,coefficients)','response(raw,first,dr,kind,curve.x,coefficients)')
+    if perceptual:
+        assert direct
+        copyfile(HERE/'private-dr100/perceptual.ts',folder/'perceptual.ts')
+        copyfile(DEST/'perceptual.json',folder/'perceptual.json')
+        s="""import {refineColor} from './perceptual'
+import normalized from './perceptual.json'
+"""+s
+        a=s.index(' const first=')
+        b=s.index(' const target=',a)
+        s=s[:a]+""" const automatic=shadowColor(next,lifted,model)
+ const first=response(raw,automatic,dr,kind,curve.x,coefficients)
+ const color=response(raw,automatic,dr,kind,curve.x,normalized)
+ const preview=refineColor(first,color,dr,kind)
+"""+s[b:]
+        s=s.replace('raw,model,next,first,output','raw,model,automatic,first,output')
+        if not denoise:
+            s=s.replace('if(__COLOR__ && value>0)',"if(dr===100 && kind==='G')")
+        s=s.replace('   return canvas',"""   if(f===automatic && lift>0){
+     const ctx=canvas.getContext('2d')!
+     const pixels=ctx.getImageData(0,0,width,height)
+     roundLuminance(f,pixels.data)
+     ctx.putImageData(pixels,0,0)
+   }
+   return canvas""")
+        s=s.replace('Previous automatic','Prior calibration').replace('Radial calibration','Perceptual color')
+    if aligned:
+        assert perceptual
+        copyfile(DEST/'offset.json',folder/'offset.json')
+        s=s.replace('import {refineColor}',"import offset from './offset.json'\nimport {sampleColor,refineColor}")
+        s=s.replace('const preview=refineColor(first,color,dr,kind)',
+                    'const preview=sampleColor(first,refineColor(first,color,dr,kind),offset,dr,kind)')
+    if denoise:
+        assert perceptual and not aligned
+        s=s.replace('import {refineColor}', 'import {cleanLight,refineColor}')
+        s=s.replace('const preview=refineColor(first,color,dr,kind)',
+                    'const preview=cleanLight(first,refineColor(first,color,dr,kind),dr,kind)')
     p.write_text(s)
     subprocess.run(['node',folder/'build.mjs','--color'],cwd=ROOT,check=True)
-    subprocess.run(['node','validation.mjs','--radial']+(['--development'] if dev else []),cwd=folder,check=True)
+    subprocess.run(['node','validation.mjs','--radial']+(['--denoise'] if denoise else [])+(['--aligned'] if aligned else [])+(['--perceptual'] if perceptual else [])+(['--development'] if dev else []),cwd=folder,check=True)
 
 
 def png_scores(folder,i):
