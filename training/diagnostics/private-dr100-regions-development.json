@@ -1,0 +1,247 @@
+{
+  "count": 12,
+  "controls": 3,
+  "linear": {
+    "luminance": {
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "preview_detail": 0.0031903073804625936,
+      "registered": 0.0078117697602477975,
+      "balanced": 0.013757402143046145
+    },
+    "rgb": {
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "preview_detail": 0.005364262198316728,
+      "registered": 0.009414171549044878,
+      "balanced": 0.015090913953062493
+    }
+  },
+  "decoded_png": {
+    "luminance": {
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "preview_detail": 0.0032840432087196795,
+      "registered": 0.007872738885681272,
+      "balanced": 0.013804799237589795
+    },
+    "rgb": {
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "preview_detail": 0.00535645534926247,
+      "registered": 0.009423257520717845,
+      "balanced": 0.015098853629402505
+    },
+    "delta_e_00": {
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "preview_detail": 1.2172651041290432,
+      "registered": 1.639130006490401,
+      "balanced": 2.297636890591433
+    }
+  },
+  "whole": {
+    "edge_gradient_error": {
+      "before": 2.3887046017900784,
+      "after": 0.23258866602173509,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -3.6459426484005006,
+      "maximum": -0.5718051204091211,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "edge_projection": {
+      "before": 0.79644915495528,
+      "after": 1.0096406815005827,
+      "lower": 0,
+      "higher": 12,
+      "minimum": 0.05714763042055915,
+      "maximum": 0.4182306248001093
+    },
+    "texture_gradient_error": {
+      "before": 0.889650941949891,
+      "after": 0.15836076381280004,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -1.4194454462012827,
+      "maximum": -0.15498250166442798,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "texture_projection": {
+      "before": 0.8679676798161085,
+      "after": 1.0011957013729418,
+      "lower": 2,
+      "higher": 10,
+      "minimum": -0.16951352329148373,
+      "maximum": 0.2943567153309308
+    },
+    "flat_gradient_error": {
+      "before": 0.14850227449952366,
+      "after": 0.08656309964211056,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.2434698020818692,
+      "maximum": -0.014622994019972593,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "light_1": {
+      "before": 0.6651222478227028,
+      "after": 0.1556050884737501,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -1.4852161655856957,
+      "maximum": -0.0595439740922865,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "color_1": {
+      "before": 0.3370035296185991,
+      "after": 0.26547294673876015,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.164989784048593,
+      "maximum": -0.0048909929197819835,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "light_2": {
+      "before": 0.7904332269391863,
+      "after": 0.17623183741232165,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -1.761081248938888,
+      "maximum": -0.07788939394443586,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "color_2": {
+      "before": 0.42526423961070753,
+      "after": 0.3394596371315704,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.17999917878375454,
+      "maximum": -0.008211130430867158,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    }
+  },
+  "matched": {
+    "light_local_error": {
+      "before": 0.80327453528986,
+      "after": 0.9373950261273579,
+      "lower": 4,
+      "higher": 8,
+      "minimum": -0.21751584422816272,
+      "maximum": 0.5277215972486319
+    },
+    "light_local_projection": {
+      "before": 0.7416720874144699,
+      "after": 0.6588039838581442,
+      "lower": 7,
+      "higher": 5,
+      "minimum": -0.5572049843467122,
+      "maximum": 0.12656626352608025
+    },
+    "color_local_error": {
+      "before": 0.4471606020779783,
+      "after": 0.407875228160614,
+      "lower": 9,
+      "higher": 3,
+      "minimum": -0.12254979709745084,
+      "maximum": 0.026589030237038347
+    },
+    "color_local_projection": {
+      "before": 0.7240628998549351,
+      "after": 0.4607173018611754,
+      "lower": 12,
+      "higher": 0,
+      "minimum": -0.44224238574699754,
+      "maximum": -0.10880005569762446
+    }
+  },
+  "blocks": 1997,
+  "audit": {
+    "prior_better_tiles": 3904,
+    "prior_worse_tiles": 4,
+    "recovered": 4,
+    "remaining": 0,
+    "new_losses": 0,
+    "total_losses": 0,
+    "better_than_balanced": 3908,
+    "worse_than_best": 0,
+    "blocks": 1997,
+    "tiles": 3908,
+    "better_tiles": 3908,
+    "worse_tiles": 0,
+    "strong_pixels": 1725967,
+    "better_pixels": 1660002,
+    "worse_pixels": 65884,
+    "same_canvas": {
+      "light": {
+        "before": 1.0628095786773346,
+        "after": 0.19776427910752203,
+        "lower": 12,
+        "higher": 0,
+        "minimum": -1.5485268367568283,
+        "maximum": -0.2989323222673732
+      },
+      "color": {
+        "before": 0.46990666732145714,
+        "after": 0.36526372513412353,
+        "lower": 12,
+        "higher": 0,
+        "minimum": -0.2074189991290828,
+        "maximum": -0.015044533870727073
+      }
+    },
+    "independent_matches": {
+      "light": {
+        "before": 0.8032745352897136,
+        "after": 0.19776427910752203,
+        "lower": 12,
+        "higher": 0,
+        "minimum": -1.204329395817832,
+        "maximum": -0.18930795120846752
+      },
+      "color": {
+        "before": 0.4471606020777139,
+        "after": 0.36526372513412353,
+        "lower": 12,
+        "higher": 0,
+        "minimum": -0.18902370056915263,
+        "maximum": -0.015928092928654325
+      }
+    }
+  },
+  "maps": 12
+}

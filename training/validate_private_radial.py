@@ -9,7 +9,7 @@ import numpy as np
 from color_metrics import linear_srgb_to_lab, ciede2000
 
 
-def prepare(folder,dev,direct=False,perceptual=False,aligned=False,denoise=False,detail=False,relight=False,edges=False):
+def prepare(folder,dev,direct=False,perceptual=False,aligned=False,denoise=False,detail=False,relight=False,edges=False,regions=False):
     stage(folder)
     copyfile(HERE/'private-dr100/radial.ts',folder/'radial.ts')
     copyfile(DEST/'radial.json',folder/'radial.json')
@@ -113,6 +113,24 @@ import normalized from './perceptual.json'
         s=s.replace('const preview=balanceLight(first,dr,kind)','const first=balanceLight(earlier,dr,kind)\n const preview=refineEdges(first,dr,kind,native[i])')
         s=s.replace('Balanced light','Edge correction').replace('Guided color','Balanced light')
         assert 'const preview=refineEdges(' in s and s.count('const earlier=')==1
+    if regions:
+        assert edges
+        from private_dr100_geometry import estimate
+        (folder/'geometry.json').write_text(json.dumps(estimate(folder,dev),allow_nan=False))
+        copyfile(HERE/'private-dr100/geometry.ts',folder/'geometry.ts')
+        s="import geometry from './geometry.json'\nimport {sampleGeometry,guideDetail,shadowDetail,roundShadows} from './geometry'\n"+s
+        s=s.replace('const earlier=cleanLight','const guided=cleanLight')
+        s=s.replace('const first=balanceLight(earlier','const earlier=balanceLight(guided')
+        s=s.replace('const preview=refineEdges(first,dr,kind,native[i])',
+                    'const first=refineEdges(earlier,dr,kind,native[i])\n const mapped=sampleGeometry(earlier,first,geometry[i])\n const preview=mapped===first?first:shadowDetail(guideDetail(mapped,await read("guide"),first))')
+        # Only the new output uses the shadow quantizer.
+        s=s.replace('if(__COLOR__ && value>0){','if(__COLOR__ && (value>0 || mapped!==first)){')
+        s=s.replace('roundLuminance(output,image.data)','if(mapped===first)roundLuminance(output,image.data)\n   else roundShadows(output,image.data)')
+        assert 'else roundShadows(' in s
+        validation=folder/'validation.mjs'
+        validation.write_text(validation.read_text().replace('input|target','input|guide|target'))
+        s=s.replace('Edge correction','Preview detail').replace('Balanced light','Edge correction')
+        assert s.index('const preview=mapped')<s.index("const target=await read('target')")
     p.write_text(s)
     subprocess.run(['node',folder/'build.mjs','--color'],cwd=ROOT,check=True)
     subprocess.run(['node','validation.mjs','--radial']+(['--denoise'] if denoise else [])+(['--aligned'] if aligned else [])+(['--perceptual'] if perceptual else [])+(['--development'] if dev else []),cwd=folder,check=True)
