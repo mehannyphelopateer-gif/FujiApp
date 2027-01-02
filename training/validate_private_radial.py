@@ -9,7 +9,7 @@ import numpy as np
 from color_metrics import linear_srgb_to_lab, ciede2000
 
 
-def prepare(folder,dev,direct=False,perceptual=False,aligned=False,denoise=False,detail=False,relight=False):
+def prepare(folder,dev,direct=False,perceptual=False,aligned=False,denoise=False,detail=False,relight=False,edges=False):
     stage(folder)
     copyfile(HERE/'private-dr100/radial.ts',folder/'radial.ts')
     copyfile(DEST/'radial.json',folder/'radial.json')
@@ -101,6 +101,18 @@ import normalized from './perceptual.json'
         s=s.replace('f===automatic && lift>0','f===earlier && lift>0')
         s=s.replace('Guided color','Balanced light').replace('Perceptual color','Guided color')
         assert 'const preview=balanceLight(' in s and 'raw,model,earlier,first,output' in s
+    if edges:
+        assert relight
+        from private_dr100_edges import native_sizes
+        (folder/'native.json').write_text(json.dumps(native_sizes(dev)))
+        s="import native from './native.json'\n"+s
+        copyfile(HERE/'private-dr100/edges.ts',folder/'edges.ts')
+        s="import {refineEdges} from './edges'\n"+s
+        s=s.replace(' const earlier=cleanLight(base,smooth,dr,kind)\n','')
+        s=s.replace('const first=cleanLight(base,guideColor','const earlier=cleanLight(base,guideColor')
+        s=s.replace('const preview=balanceLight(first,dr,kind)','const first=balanceLight(earlier,dr,kind)\n const preview=refineEdges(first,dr,kind,native[i])')
+        s=s.replace('Balanced light','Edge correction').replace('Guided color','Balanced light')
+        assert 'const preview=refineEdges(' in s and s.count('const earlier=')==1
     p.write_text(s)
     subprocess.run(['node',folder/'build.mjs','--color'],cwd=ROOT,check=True)
     subprocess.run(['node','validation.mjs','--radial']+(['--denoise'] if denoise else [])+(['--aligned'] if aligned else [])+(['--perceptual'] if perceptual else [])+(['--development'] if dev else []),cwd=folder,check=True)

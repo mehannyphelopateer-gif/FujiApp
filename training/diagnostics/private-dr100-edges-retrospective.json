@@ -1,0 +1,238 @@
+{
+  "count": 20,
+  "controls": 0,
+  "linear": {
+    "luminance": {
+      "improved": 20,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "registered": 0.005961379406958187,
+      "balanced": 0.01020901896023866,
+      "guided": 0.010235447548109925
+    },
+    "rgb": {
+      "improved": 20,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "registered": 0.007553838133064201,
+      "balanced": 0.011553611149384453,
+      "guided": 0.011575004879478648
+    }
+  },
+  "decoded_png": {
+    "luminance": {
+      "improved": 20,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "registered": 0.006018632282953012,
+      "balanced": 0.010257577675907601,
+      "guided": 0.010283569810925871
+    },
+    "rgb": {
+      "improved": 20,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "registered": 0.007550403222810869,
+      "balanced": 0.011549872182481666,
+      "guided": 0.011571230876584522
+    },
+    "delta_e_00": {
+      "improved": 20,
+      "tied": 0,
+      "worse": 0,
+      "worst_loss": 0.0,
+      "old_losses": 0,
+      "recovered": 0,
+      "registered": 1.7141229314461401,
+      "balanced": 2.1652462938346297,
+      "guided": 2.171505765127176
+    }
+  },
+  "whole": {
+    "edge_gradient_error": {
+      "before": 4.332209358983102,
+      "after": 2.056974168558967,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -8.017073699527128,
+      "maximum": -0.23166162687864944,
+      "old_losses": 13,
+      "recovered": 13,
+      "worse_than_best": 0
+    },
+    "edge_projection": {
+      "before": 0.6834926996820573,
+      "after": 0.8944114072801632,
+      "lower": 0,
+      "higher": 20,
+      "minimum": 0.013900376236852696,
+      "maximum": 0.6082490222153984
+    },
+    "texture_gradient_error": {
+      "before": 1.3165681119691766,
+      "after": 0.7422982217470013,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -1.7200014083428128,
+      "maximum": -0.04060978337054161,
+      "old_losses": 2,
+      "recovered": 2,
+      "worse_than_best": 0
+    },
+    "texture_projection": {
+      "before": 0.7282023437126199,
+      "after": 0.9090614772689426,
+      "lower": 0,
+      "higher": 20,
+      "minimum": 0.00907027049064979,
+      "maximum": 0.41747098971370766
+    },
+    "flat_gradient_error": {
+      "before": 0.20818953752118324,
+      "after": 0.15029353946414145,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -0.11693414444877648,
+      "maximum": -0.0036689882241332517,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "light_1": {
+      "before": 0.9107100922200347,
+      "after": 0.6120132863236456,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -1.0149034587043044,
+      "maximum": -0.020825603974427426,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "color_1": {
+      "before": 0.407806114939801,
+      "after": 0.36468243857807014,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -0.12030987143225025,
+      "maximum": -0.0022319280039291567,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "light_2": {
+      "before": 1.1908058947475564,
+      "after": 0.724202263562732,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -1.5535561072821897,
+      "maximum": -0.031137552707219518,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    },
+    "color_2": {
+      "before": 0.5592245458696097,
+      "after": 0.4983241224618477,
+      "lower": 20,
+      "higher": 0,
+      "minimum": -0.1749292339222931,
+      "maximum": -0.0026981803356532774,
+      "old_losses": 0,
+      "recovered": 0,
+      "worse_than_best": 0
+    }
+  },
+  "matched": {
+    "light_local_error": {
+      "before": 0.717479376715489,
+      "after": 1.2969935227221607,
+      "lower": 8,
+      "higher": 12,
+      "minimum": -0.09027314286623767,
+      "maximum": 2.1142954953581268
+    },
+    "light_local_projection": {
+      "before": 0.8455379690779964,
+      "after": 0.6014921478858382,
+      "lower": 14,
+      "higher": 6,
+      "minimum": -0.6617733146443218,
+      "maximum": 0.011203899839018705
+    },
+    "color_local_error": {
+      "before": 0.5355283552281739,
+      "after": 0.5759299745773016,
+      "lower": 8,
+      "higher": 12,
+      "minimum": -0.013606504643208117,
+      "maximum": 0.11101713868757268
+    },
+    "color_local_projection": {
+      "before": 0.8058069698454802,
+      "after": 0.5810470459036574,
+      "lower": 13,
+      "higher": 7,
+      "minimum": -0.49195607637053973,
+      "maximum": 0.018568816826221246
+    }
+  },
+  "blocks": 4506,
+  "audit": {
+    "blocks": 4506,
+    "tiles": 7104,
+    "better_tiles": 6597,
+    "worse_tiles": 507,
+    "strong_pixels": 3135708,
+    "better_pixels": 2508511,
+    "worse_pixels": 624374,
+    "same_canvas": {
+      "light": {
+        "before": 1.549048925401717,
+        "after": 0.914289842256195,
+        "lower": 20,
+        "higher": 0,
+        "minimum": -1.882277065831639,
+        "maximum": -0.053462485707245044
+      },
+      "color": {
+        "before": 0.6120150060369737,
+        "after": 0.5274740122691972,
+        "lower": 20,
+        "higher": 0,
+        "minimum": -0.20011290777102797,
+        "maximum": -0.004864172599592431
+      }
+    },
+    "independent_matches": {
+      "light": {
+        "before": 0.7174793767156088,
+        "after": 0.7577317393329348,
+        "lower": 9,
+        "higher": 11,
+        "minimum": -0.10529131971005667,
+        "maximum": 0.36324053912972865
+      },
+      "color": {
+        "before": 0.53552835523069,
+        "after": 0.5197720703144039,
+        "lower": 18,
+        "higher": 2,
+        "minimum": -0.055504260638791325,
+        "maximum": 0.010381628264473752
+      }
+    }
+  }
+}

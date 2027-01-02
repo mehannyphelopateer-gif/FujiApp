@@ -6,8 +6,9 @@ import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 
+const edges=process.argv.includes('--edges')
 const balanced=process.argv.includes('--relight')
-const dir=resolve('checkpoints/private-fuji',balanced?'relight-dev':'guided-dev')
+const dir=resolve('checkpoints/private-fuji',edges?'edges-dev':balanced?'relight-dev':'guided-dev')
 const rows=JSON.parse(await readFile(dir+'/scores.json'))
 const delta=JSON.parse(await readFile(dir+'/display-color.json'))
 assert.equal(rows.length,15)
@@ -50,7 +51,7 @@ function show(i){
  main.replaceChildren()
  for(const j of [3,4,5]){
   const f=document.createElement('figure'),cap=document.createElement('figcaption'),a=new Image(),c=document.createElement('canvas')
-  const title=[${balanced?"'Guided color'":"'Previous correction'"},index<12?${balanced?"'Balanced light'":"'Guided color'"}:'Unchanged','Fuji reference'][j-3]
+  const title=[${edges?"'Balanced light'":balanced?"'Guided color'":"'Previous correction'"},index<12?${edges?"'Edge correction'":balanced?"'Balanced light'":"'Guided color'"}:'Unchanged','Fuji reference'][j-3]
   cap.textContent=title
   if(j<5){
    const [l,r]=rows[index][j]
